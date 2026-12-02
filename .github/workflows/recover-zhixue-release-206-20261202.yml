@@ -1,0 +1,39 @@
+name: Recover stalled Zhixue pre-migration installer
+on:
+  push:
+    branches: [codex/recover-release-206-20261202]
+    paths: [.github/workflows/recover-zhixue-release-206-20261202.yml]
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: recover-zhixue-release-206-20261202
+  cancel-in-progress: false
+jobs:
+  cancel-only-confirmed-stalled-install:
+    if: github.repository == 'PTamako/it-study-platform'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Recheck exact run and pre-write stage before cancelling a stalled installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: '46811687347'
+          EXPECTED_SHA: 7835dda0aaa8a5e8c46ba01beb77dc86f6f64e80
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$REPO/git/ref/heads/main" --jq '.object.sha')" = "$EXPECTED_SHA"
+          gh api "repos/$REPO/actions/runs/$RUN_ID" > run.json
+          jq -e --arg sha "$EXPECTED_SHA" '.head_sha == $sha and .head_branch == "main" and .event == "workflow_dispatch" and .run_attempt == 1 and .path == ".github/workflows/deploy-cloudflare.yml" and .status == "in_progress"' run.json
+          gh api "repos/$REPO/actions/runs/$RUN_ID/jobs?filter=latest&per_page=100" > jobs.json
+          jq -e '
+            .jobs as $jobs |
+            [$jobs[].steps[] | select(.status == "in_progress")] as $active |
+            ($active | length) == 1 and
+            $active[0].name == "Install Chromium and WebKit with system dependencies" and
+            (now - ($active[0].started_at | fromdateiso8601)) >= 900 and
+            ([ $jobs[].steps[] | select(.name == "Capture production D1 pre-migration recovery bookmark" or .name == "Apply reviewed D1 migrations" or .name == "Deploy Worker and static assets") ] | length == 3 and all(.status == "pending"))
+          ' jobs.json
+          gh api --method POST "repos/$REPO/actions/runs/$RUN_ID/cancel"
+          echo 'Requested cancellation of the exact stalled installer before any production-write step. The reviewed release must be retried without skipping validation.'
