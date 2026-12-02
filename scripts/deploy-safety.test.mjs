@@ -52,6 +52,10 @@ test('full question execution and both browser engines remain required release g
     assert.ok(runners.length > 0, `${file}: validate every configured runner`)
     assert.ok(runners.every(runner => runner === 'ubuntu-24.04'), `${file}: all validation and release jobs must use Ubuntu 24.04`)
     assert.match(source, /run: npm test/)
+    const mirror = source.indexOf('run: sudo python3 scripts/use-ci-ubuntu-primary-archive.py')
+    const install = source.indexOf('run: npx playwright install --with-deps chromium webkit')
+    assert.ok(mirror > 0 && mirror < install, `${file}: scoped mirror preparation precedes complete browser installation`)
+    assert.equal(source.match(/run: sudo python3 scripts\/use-ci-ubuntu-primary-archive.py/g)?.length, 1)
     assert.match(source, /run: npx playwright install --with-deps chromium webkit/)
     assert.match(source, /- name: Install Chromium and WebKit with system dependencies\n\s+timeout-minutes: 15\n\s+run: npx playwright install --with-deps chromium webkit\n/,
       `${file}: browser installation must fail within 15 minutes, keeping both engines and all system dependencies`)

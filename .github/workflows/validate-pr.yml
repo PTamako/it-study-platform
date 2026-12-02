@@ -197,6 +197,10 @@ jobs:
           VITE_APP_VERSION: ${{ github.sha }}
         run: npm run build
 
+      - name: Use the official Ubuntu primary archive for the observed slow mirror
+        timeout-minutes: 1
+        run: sudo python3 scripts/use-ci-ubuntu-primary-archive.py
+
       - name: Install Chromium and WebKit with system dependencies
         timeout-minutes: 15
         run: npx playwright install --with-deps chromium webkit
