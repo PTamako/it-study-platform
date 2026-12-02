@@ -7,6 +7,7 @@ const data=JSON.parse(readFileSync(new URL('./data/fe-2022-official-samples-part
 const migrationKind=readFileSync(new URL('../migrations/0121_fe_official_sample_kind.sql',import.meta.url),'utf8')
 const migrationData=readFileSync(new URL('../migrations/0122_fe_ipa_2022_sample_training_batch1.sql',import.meta.url),'utf8')
 const worker=readFileSync(new URL('../worker/index.ts',import.meta.url),'utf8')
+const sourceFilters=readFileSync(new URL('../worker/question-source-filters.ts',import.meta.url),'utf8')
 const app=readFileSync(new URL('../src/App.vue',import.meta.url),'utf8')
 const A={1:'d',7:'b',8:'c',9:'d',11:'c',13:'d',15:'d',18:'d',19:'d',20:'d',21:'a',23:'a',25:'a',26:'d',27:'b',28:'d',29:'a',30:'a',31:'d',32:'a',36:'a',37:'d',38:'b',39:'b',40:'b',46:'d',48:'b',49:'a',53:'d',54:'d',55:'b',56:'d'}
 const B={1:'f',3:'f',4:'d',5:'e',6:'a',7:'f'}
@@ -70,9 +71,9 @@ test('schema change and source-tagged inserts remain idempotent, preserve existi
 test('official samples are separately selectable across practice, wrong review, mocks, sections, year and counters',()=>{
  assert.match(worker,/sample_question_count/)
  assert.match(worker,/question_kind = 'official_sample'/)
- assert.match(worker,/q\.question_kind = 'official_sample'/)
+ assert.match(sourceFilters,/\$\{prefix\}question_kind = 'official_sample'/)
  assert.match(worker,/source_type = 'licensed' AND question_kind = 'standard'/)
- assert.match(worker,/q\.source_type = 'licensed' AND q\.question_kind = 'standard'/)
+ assert.match(sourceFilters,/\$\{prefix\}source_type = 'licensed' AND \$\{prefix\}question_kind = 'standard'/)
  assert.match(worker,/question_kind,?\s+(?:exam_origin,?\s+)?exam_section/)
  assert.match(app,/source: 'sample'|source === 'sample'/)
  assert.match(app,/sample_question_count/)
