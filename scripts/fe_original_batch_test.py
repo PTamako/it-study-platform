@@ -8,7 +8,7 @@ import unittest
 from audit_question_bank import audit
 from fe_original_numeric_proofs import verify
 from question_bank_similarity import duplicate_candidates
-from review_fe_original_batch import migration, validate_question
+from review_fe_original_batch import MAX_SQL_STATEMENT_BYTES, migration, validate_question
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,6 +18,19 @@ BANKS = {
     'foundations': (140, '0231_fe_ai_original_foundations.sql'),
     'projects': (60, '0232_fe_ai_projects_20261202.sql'),
 }
+
+
+def sql_statements(source):
+    """Split at complete SQLite statements, respecting quoted newlines/semicolons."""
+    statements, pending = [], ''
+    for line in source.splitlines(keepends=True):
+        pending += line
+        if sqlite3.complete_statement(pending):
+            statements.append(pending)
+            pending = ''
+    if pending.strip():
+        raise AssertionError('incomplete SQL statement')
+    return statements
 
 
 class OriginalBatchTest(unittest.TestCase):
@@ -64,14 +77,18 @@ class OriginalBatchTest(unittest.TestCase):
             verify(corrupted)
 
     def test_sql_matches_reviewed_json_is_additive_and_idempotent(self):
+        db = sqlite3.connect(':memory:')
+        db.row_factory = sqlite3.Row
+        self.addCleanup(db.close)
+        self.db.backup(db)
         combined = ''
         for name,(_,filename) in BANKS.items():
             generated = migration(self.banks[name],[self.files[name]])
             actual = (ROOT/'migrations'/filename).read_text(encoding='utf-8')
             self.assertEqual(generated,actual,name+' migration is stale: regenerate after content review')
             combined += actual+'\n'
-        self.db.executescript(combined)
-        after = {row['id']:dict(row) for row in self.db.execute('SELECT * FROM questions')}
+        db.executescript(combined)
+        after = {row['id']:dict(row) for row in db.execute('SELECT * FROM questions')}
         for original in self.existing:
             self.assertEqual(original,after[original['id']],original['id']+' existing row changed')
         inserted = [after[row['id']] for row in self.rows]
@@ -81,9 +98,9 @@ class OriginalBatchTest(unittest.TestCase):
             self.assertIn('人手査読未実施',row['source_reference'])
             self.assertIn('IPA公式過去問ではありません',row['source_reference'])
             self.assertTrue(row['prompt'].startswith('【AI補助作成・オリジナル】'))
-        before = self.db.total_changes
-        self.db.executescript(combined)
-        self.assertEqual(0,self.db.total_changes-before)
+        before = db.total_changes
+        db.executescript(combined)
+        self.assertEqual(0,db.total_changes-before)
         fe = [row for row in after.values() if row['track_id']=='exam-fe']
         self.assertEqual(3032,len(fe))
         self.assertEqual(1892,sum(row['exam_section']=='A' for row in fe))
@@ -91,6 +108,47 @@ class OriginalBatchTest(unittest.TestCase):
         report = audit(list(after.values()))
         self.assertEqual([],report['violations'])
         self.assertEqual({'executed':993,'human_review_required':147},report['fe_b_summary'])
+
+    def test_sql_statement_bytes_and_oversized_single_question(self):
+        self.assertLess(MAX_SQL_STATEMENT_BYTES,100_000)
+        for name,(_,filename) in BANKS.items():
+            statements = sql_statements((ROOT/'migrations'/filename).read_text(encoding='utf-8'))
+            self.assertGreater(len(statements),1,name+' should require more than one bounded statement')
+            for statement in statements:
+                self.assertLessEqual(len(statement.encode('utf-8')),MAX_SQL_STATEMENT_BYTES,name)
+        oversized = copy.deepcopy(self.rows[0])
+        oversized['explanation_ja'] = 'あ'*21_000
+        # A character-count implementation incorrectly accepts this multibyte row.
+        self.assertLess(len(json.dumps(oversized,ensure_ascii=False)),MAX_SQL_STATEMENT_BYTES)
+        with self.assertRaisesRegex(ValueError,'one complete question exceeds'):
+            migration([oversized],[self.files['tech']])
+        with self.assertRaisesRegex(ValueError,'empty question migration'):
+            migration([],[self.files['tech']])
+
+    def test_partial_batches_resume_without_overwriting_or_duplicate_questions(self):
+        db = sqlite3.connect(':memory:')
+        db.row_factory = sqlite3.Row
+        self.addCleanup(db.close)
+        self.db.backup(db)
+        scripts = [(ROOT/'migrations'/filename).read_text(encoding='utf-8') for _,filename in BANKS.values()]
+        for script in scripts:
+            db.executescript(sql_statements(script)[0])
+        partially_inserted = db.execute("SELECT COUNT(*) FROM questions WHERE id LIKE 'fe-ai-20261202-%'").fetchone()[0]
+        self.assertGreater(partially_inserted,0)
+        self.assertLess(partially_inserted,400)
+        # Simulate a stopped import after complete batches, then replay all files.
+        with self.assertRaises(sqlite3.OperationalError):
+            db.execute('INSERT INTO missing_import_target VALUES (1)')
+        for script in scripts:
+            db.executescript(script)
+        after = {row['id']:dict(row) for row in db.execute('SELECT * FROM questions')}
+        for original in self.existing:
+            self.assertEqual(original,after[original['id']])
+        self.assertEqual(400,sum(ident.startswith('fe-ai-20261202-') for ident in after))
+        before = db.total_changes
+        for script in scripts:
+            db.executescript(script)
+        self.assertEqual(0,db.total_changes-before)
 
 
 class SimilarityTest(unittest.TestCase):

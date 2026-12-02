@@ -2,6 +2,7 @@
 -- Reviewed source: fe-original-20261202-foundations.json
 -- Source content SHA-256: 84fa5ee75be2d7dfa768856243328dd3b6c66cc7cef82c721f5a617746181337
 -- Stable IDs: append only. Existing question rows and learning history are preserved.
+-- Each complete SQL statement is limited to 60000 UTF-8 bytes (D1 maximum: 100000).
 INSERT OR IGNORE INTO questions (id,track_id,topic,difficulty,question_type,prompt,options_json,answer_json,explanation,source_type,source_reference,language,exam_section,exam_section_method,question_kind,exam_origin) VALUES
 ('fe-ai-20261202-foundations-001','exam-fe','基礎理論・許可条件の論理式','standard','single_choice','【AI補助作成・オリジナル】入室を許可するのは、有効な社員証を持つ場合、又は来訪予約と担当者の承認の両方がある場合だけである。社員証をP、予約をQ、承認をRとすると、許可条件はどれか。','[{"id":"a","text":"P ∨ (Q ∧ R)"},{"id":"b","text":"P ∧ (Q ∨ R)"},{"id":"c","text":"(P ∨ Q) ∧ R"},{"id":"d","text":"P ∨ Q ∨ R"}]','"a"','社員証による許可と、予約かつ承認による許可を論理和で結ぶ。社員証だけでも許可される。
 
@@ -158,7 +159,8 @@ INSERT OR IGNORE INTO questions (id,track_id,topic,difficulty,question_type,prom
 中文解析：括号嵌套遵循后开先闭，因此使用栈；单纯计数无法识别([)]这类交叉错误。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: アルゴリズムとプログラミング。参照: https://xlinux.nist.gov/dads/','ja','A','explicit','standard','general'),
 ('fe-ai-20261202-foundations-052','exam-fe','アルゴリズム・安定ソート','standard','single_choice','【AI補助作成・オリジナル】注文を「顧客番号を主キー、注文時刻を副キー」の昇順に並べたい。安定ソートを2回使うときの順序はどれか。','[{"id":"a","text":"任意の順に2回整列すれば必ず同じになる"},{"id":"b","text":"注文時刻で整列してから顧客番号で整列する"},{"id":"c","text":"顧客番号で整列してから注文時刻で整列する"},{"id":"d","text":"注文時刻を逆順にしてから顧客番号を無視する"}]','"b"','後の安定ソートは同じ顧客番号の要素の相対順を保つため、先に副キーの時刻順を作る。
 
-中文解析：先按次关键字排序，再稳定地按主关键字排序，可保留同一客户内部的时间顺序。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: アルゴリズムとプログラミング。参照: https://xlinux.nist.gov/dads/','ja','A','explicit','standard','general'),
+中文解析：先按次关键字排序，再稳定地按主关键字排序，可保留同一客户内部的时间顺序。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: アルゴリズムとプログラミング。参照: https://xlinux.nist.gov/dads/','ja','A','explicit','standard','general');
+INSERT OR IGNORE INTO questions (id,track_id,topic,difficulty,question_type,prompt,options_json,answer_json,explanation,source_type,source_reference,language,exam_section,exam_section_method,question_kind,exam_origin) VALUES
 ('fe-ai-20261202-foundations-053','exam-fe','アルゴリズム・クイックソートの最悪分割','standard','single_choice','【AI補助作成・オリジナル】相異なるキーを毎回「最小値」と「残り全て」に分割するクイックソートで、比較回数が二次になる理由はどれか。','[{"id":"a","text":"常に左右が半分になる"},{"id":"b","text":"残りn−1、n−2、…個に対する走査を繰り返す"},{"id":"c","text":"どの要素も一回しか比較されない"},{"id":"d","text":"再帰呼出しが全く起こらない"}]','"b"','不均等な分割で深さが線形となり、n+(n−1)+…の仕事が積み上がってO(n²)になる。
 
 中文解析：最坏情况下每次只减少一个元素，各层扫描量累加形成算术级数。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: アルゴリズムとプログラミング。参照: https://xlinux.nist.gov/dads/','ja','A','explicit','standard','general'),
@@ -308,7 +310,8 @@ INSERT OR IGNORE INTO questions (id,track_id,topic,difficulty,question_type,prom
 中文解析：只需读取的任务应只获所需数据的读权限；程序约定不写入或隐藏按钮不能代替权限控制。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: セキュリティ。参照: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html','ja','A','explicit','standard','general'),
 ('fe-ai-20261202-foundations-102','exam-fe','セキュリティ・オブジェクト単位の認可','standard','single_choice','【AI補助作成・オリジナル】請求書閲覧APIはログインの有無を確認しているが、URLで指定した請求書がその利用者のものか確認していない。追加すべき対策はどれか。','[{"id":"a","text":"請求書番号を長くすれば権限検査を省略する"},{"id":"b","text":"一覧画面だけで他人の請求書を非表示にする"},{"id":"c","text":"各請求書への閲覧権限をサーバ側で検査する"},{"id":"d","text":"URLを画面上でコピーできなくする"}]','"c"','認証済みであっても他人の請求書を読む権限はない。要求された資源に対する認可を処理ごとに行う。
 
-中文解析：登录证明身份，不代表能访问所有对象；后端必须把当前身份与目标发票的权限关系核对。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: セキュリティ。参照: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html','ja','A','explicit','standard','general'),
+中文解析：登录证明身份，不代表能访问所有对象；后端必须把当前身份与目标发票的权限关系核对。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: セキュリティ。参照: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html','ja','A','explicit','standard','general');
+INSERT OR IGNORE INTO questions (id,track_id,topic,difficulty,question_type,prompt,options_json,answer_json,explanation,source_type,source_reference,language,exam_section,exam_section_method,question_kind,exam_origin) VALUES
 ('fe-ai-20261202-foundations-103','exam-fe','セキュリティ・テナント分離','standard','single_choice','【AI補助作成・オリジナル】複数企業が共有する業務APIで、要求本文にtenant_idが含まれる。企業間のデータ分離を保つ設計はどれか。','[{"id":"a","text":"企業ごとの画面色を変えるだけで分離する"},{"id":"b","text":"表示名が似ている企業なら同じデータを返す"},{"id":"c","text":"認証済み利用者の所属を検証し、その企業の範囲で照会する"},{"id":"d","text":"本文のtenant_idを本人の所属と無条件にみなす"}]','"c"','要求にある企業IDは変更できる入力である。信頼できる認証情報と所属・権限の照合から照会範囲を決める。
 
 中文解析：租户ID来自客户端时不能直接充当授权依据；查询条件必须绑定已验证的成员关系。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: セキュリティ。参照: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html','ja','A','explicit','standard','general'),

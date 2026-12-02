@@ -12966,10 +12966,11 @@
     "environment": "fresh local SQLite; not a production count",
     "schema_migration_count": 225,
     "migration_through": "0233_restore_reviewed_sg_2017_sources.sql",
-    "database_sha256": "6a5db107d4a616d9938f8f06eb5a6e5e2aa4525f97ec2d76d93ecd20b3e86568",
-    "migration_sequence_sha256": "b2f6a857743079489635dc5446744b83e81916f7036a893cca9d67d3e4f5eda0",
+    "database_sha256": "022877254705547a8cc491f62a7264b8b2529b45b136a79224c0214ce06eba68",
+    "migration_sequence_sha256": "b15ec74013dd114da245766a858b6de4036890a3566923a6969944447e98c9ba",
     "integrity_check": "ok",
-    "foreign_key_check": []
+    "foreign_key_check": [],
+    "new_question_migrations_use_bounded_utf8_statements": true
   },
   "production_difference_note": "Production SG has 1399 questions; a fresh local migration has 1404 because five original starter questions sg-gen-0001..0005 remain in the initial seed history. Migration 0233 restores two reviewed historical official SG rows to fresh databases and does not add rows to production. No user histories or existing production questions are deleted."
 }

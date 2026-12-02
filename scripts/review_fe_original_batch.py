@@ -31,6 +31,10 @@ AREAS = {
 }
 PROVENANCE = ('知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。'
               '構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。')
+# D1 permits at most 100,000 bytes per SQL statement, including statements
+# inside a batch. Leave headroom and count UTF-8 bytes, not Python characters.
+# https://developers.cloudflare.com/d1/platform/limits/
+MAX_SQL_STATEMENT_BYTES = 60_000
 
 
 def validate_question(row):
@@ -65,12 +69,16 @@ def quote(value):
 
 def migration(rows, files):
     source_sha = hashlib.sha256(json.dumps(rows, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
-    result = ['-- AI-assisted independent FE A originals; no human review or IPA official provenance claimed.',
+    header = ['-- AI-assisted independent FE A originals; no human review or IPA official provenance claimed.',
               '-- Reviewed source: ' + ', '.join(path.name for path in files),
               '-- Source content SHA-256: ' + source_sha,
               '-- Stable IDs: append only. Existing question rows and learning history are preserved.',
-              'INSERT OR IGNORE INTO questions (id,track_id,topic,difficulty,question_type,prompt,options_json,answer_json,explanation,source_type,source_reference,language,exam_section,exam_section_method,question_kind,exam_origin) VALUES']
+              '-- Each complete SQL statement is limited to 60000 UTF-8 bytes (D1 maximum: 100000).']
+    insert = 'INSERT OR IGNORE INTO questions (id,track_id,topic,difficulty,question_type,prompt,options_json,answer_json,explanation,source_type,source_reference,language,exam_section,exam_section_method,question_kind,exam_origin) VALUES\n'
+    prefix = '\n'.join(header) + '\n' + insert
+    statements = []
     values = []
+    size = len(prefix.encode('utf-8')) + len(';\n'.encode('utf-8'))
     for row in rows:
         options = [{'id': key, 'text': row['options'][key]} for key in 'abcd']
         reference = PROVENANCE + ' 知識領域: ' + row['syllabus_area'] + '。参照: ' + ' '.join(row['reference_urls'])
@@ -78,8 +86,23 @@ def migration(rows, files):
         record = [row['id'], 'exam-fe', row['topic'], row['difficulty'], 'single_choice',
                   '【AI補助作成・オリジナル】' + row['prompt'], json.dumps(options, ensure_ascii=False, separators=(',', ':')),
                   json.dumps(row['answer']), explanation, 'generated', reference, 'ja', 'A', 'explicit', 'standard', 'general']
-        values.append('(' + ','.join(quote(value) for value in record) + ')')
-    return '\n'.join(result) + '\n' + ',\n'.join(values) + ';\n'
+        value = '(' + ','.join(quote(value) for value in record) + ')'
+        value_bytes = len(value.encode('utf-8'))
+        separator_bytes = 2 if values else 0
+        if values and size + separator_bytes + value_bytes > MAX_SQL_STATEMENT_BYTES:
+            statements.append(prefix + ',\n'.join(values) + ';\n')
+            prefix, values = insert, []
+            size = len(prefix.encode('utf-8')) + 2
+            separator_bytes = 0
+        if size + separator_bytes + value_bytes > MAX_SQL_STATEMENT_BYTES:
+            raise ValueError(row['id'] + ': one complete question exceeds the SQL statement byte limit')
+        values.append(value)
+        size += separator_bytes + value_bytes
+    if values:
+        statements.append(prefix + ',\n'.join(values) + ';\n')
+    if not statements:
+        raise ValueError('refusing to generate an empty question migration')
+    return ''.join(statements)
 
 
 def main(argv=None):

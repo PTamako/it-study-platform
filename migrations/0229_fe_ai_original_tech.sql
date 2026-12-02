@@ -2,6 +2,7 @@
 -- Reviewed source: fe-original-20261202-tech.json
 -- Source content SHA-256: b1c06dfd4cc5d3e8829d992cad7d428930a03ea5414da1b92c841b903d4fdad5
 -- Stable IDs: append only. Existing question rows and learning history are preserved.
+-- Each complete SQL statement is limited to 60000 UTF-8 bytes (D1 maximum: 100000).
 INSERT OR IGNORE INTO questions (id,track_id,topic,difficulty,question_type,prompt,options_json,answer_json,explanation,source_type,source_reference,language,exam_section,exam_section_method,question_kind,exam_origin) VALUES
 ('fe-ai-20261202-tech-001','exam-fe','データベース・NULLと件数','standard','single_choice','【AI補助作成・オリジナル】研修表のscore列に80、NULL、0の3行がある。SELECT COUNT(*), COUNT(score) FROM training の結果はどれか。','[{"id":"a","text":"3、2"},{"id":"b","text":"2、2"},{"id":"c","text":"2、1"},{"id":"d","text":"3、3"}]','"a"','COUNT(*)は全行を数え、COUNT(score)はNULLでない値を数える。0は値なので後者にも含まれる。
 
@@ -137,7 +138,8 @@ INSERT OR IGNORE INTO questions (id,track_id,topic,difficulty,question_type,prom
 中文解析：每个事件都要求10ms内开始时，平均2ms不能抵消个别50ms延迟。必须检查最坏或规定比例的时延指标是否满足约束。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: システム構成要素。参照: https://www.ipa.go.jp/shiken/syllabus/gaiyou.html','ja','A','explicit','standard','general'),
 ('fe-ai-20261202-tech-045','exam-fe','ソフトウェア・メッセージ所有権','standard','single_choice','【AI補助作成・オリジナル】二つの処理が可変バッファを共有し、一方の変更中に他方が読んで不整合になる。送信時に整合した内容の独立コピーを作り、受信側だけがそのコピーを所有する設計の効果はどれか。','[{"id":"a","text":"送信後の元バッファ変更が受信側の複製を直接変えなくなる"},{"id":"b","text":"コピー後も全バイトが必ず同じ物理位置を共有する"},{"id":"c","text":"コピー費用がどんなサイズでも必ずゼロになる"},{"id":"d","text":"通信順序の問題を全て自動解決する"}]','"a"','所有権を分離した独立コピーなら元と複製の書込み競合を避けられる。一方、コピー費用やメッセージ順序は別に検討する。
 
-中文解析：独立副本能隔离发送端后续修改，降低共享可变数据竞争。但仍有复制成本，也不自动保证消息顺序或业务一致性。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: ソフトウェア。参照: https://www.ipa.go.jp/shiken/syllabus/gaiyou.html','ja','A','explicit','standard','general'),
+中文解析：独立副本能隔离发送端后续修改，降低共享可变数据竞争。但仍有复制成本，也不自动保证消息顺序或业务一致性。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: ソフトウェア。参照: https://www.ipa.go.jp/shiken/syllabus/gaiyou.html','ja','A','explicit','standard','general');
+INSERT OR IGNORE INTO questions (id,track_id,topic,difficulty,question_type,prompt,options_json,answer_json,explanation,source_type,source_reference,language,exam_section,exam_section_method,question_kind,exam_origin) VALUES
 ('fe-ai-20261202-tech-046','exam-fe','コンピュータ構成要素・ポーリングと割込み','standard','single_choice','【AI補助作成・オリジナル】低頻度で完了するI/Oを、CPUが短い間隔で確認し続け多くの時間を消費している。完了時に通知を受ける方式へ変える主な期待はどれか。','[{"id":"a","text":"通知方式なら割込み処理のCPU負担が完全になくなる"},{"id":"b","text":"完了していない間の反復確認を減らせる"},{"id":"c","text":"装置の物理的なI/O時間そのものが必ず短くなる"},{"id":"d","text":"高頻度のI/Oを含め、どの負荷でも必ずポーリングより速くなる"}]','"b"','割込みなどの通知を使うと不要な状態確認を減らせる。ただし割込み処理の費用があり、装置の処理速度や故障まで変えるわけではない。
 
 中文解析：完成通知可减少空转轮询，让CPU在I/O未完成时处理其他工作。它仍有通知开销，也不会消除设备自身延迟或故障。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: コンピュータ構成要素。参照: https://www.ipa.go.jp/shiken/syllabus/gaiyou.html','ja','A','explicit','standard','general'),
@@ -269,7 +271,8 @@ INSERT OR IGNORE INTO questions (id,track_id,topic,difficulty,question_type,prom
 中文解析：矢量图根据路径与几何形状重新绘制，适合多尺寸的简单标志。它不保证照片压缩最小，也不能凭空恢复缺失细节。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: マルチメディア。参照: https://www.w3.org/TR/SVG2/','ja','A','explicit','standard','general'),
 ('fe-ai-20261202-tech-089','exam-fe','マルチメディア・可逆圧縮','standard','single_choice','【AI補助作成・オリジナル】細い文字と線を含む試験問題画像を、復号後に元の画素値と完全一致させたい。選ぶべき圧縮の性質はどれか。','[{"id":"a","text":"可逆圧縮"},{"id":"b","text":"元の値を一部捨てる不可逆圧縮"},{"id":"c","text":"画像の半分を削る保存"},{"id":"d","text":"強いぼかしをかけた上での保存"}]','"a"','可逆圧縮は復号後に元のデータを再構成できる。不可逆圧縮や画像加工で捨てた値は、同じものとして復元できる保証がない。
 
-中文解析：要求解码后逐像素完全一致时，应选无损压缩。模糊、裁切和有损编码都可能丢弃原始信息，不能保证恢复。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: マルチメディア。参照: https://www.w3.org/TR/png-3/','ja','A','explicit','standard','general'),
+中文解析：要求解码后逐像素完全一致时，应选无损压缩。模糊、裁切和有损编码都可能丢弃原始信息，不能保证恢复。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: マルチメディア。参照: https://www.w3.org/TR/png-3/','ja','A','explicit','standard','general');
+INSERT OR IGNORE INTO questions (id,track_id,topic,difficulty,question_type,prompt,options_json,answer_json,explanation,source_type,source_reference,language,exam_section,exam_section_method,question_kind,exam_origin) VALUES
 ('fe-ai-20261202-tech-090','exam-fe','マルチメディア・画素数と印刷寸法','standard','single_choice','【AI補助作成・オリジナル】1200×600画素の画像について、画素値を変えず印刷密度だけを300ppiから150ppiへ変更する。印刷上の縦横の長さはどうなるか。','[{"id":"a","text":"それぞれ2倍になる"},{"id":"b","text":"それぞれ半分になる"},{"id":"c","text":"元の画素の細部が必ず増える"},{"id":"d","text":"画素数が自動的に4倍になる"}]','"a"','長さは画素数を1インチ当たり画素数で割る。密度を半分にすると幅4インチから8インチ、高さ2インチから4インチとなる。
 
 中文解析：打印长度=像素数÷每英寸像素数。密度从300变150时，宽高均翻倍；元数据变化不会增加实际图像细节。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: マルチメディア。参照: https://www.ipa.go.jp/shiken/syllabus/gaiyou.html','ja','A','explicit','standard','general'),

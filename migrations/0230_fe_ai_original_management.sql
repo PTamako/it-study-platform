@@ -2,6 +2,7 @@
 -- Reviewed source: fe-original-20261202-management.json
 -- Source content SHA-256: 078d4637488adf6a84853c0564bbb6281fae9974a5523a4ab2972103aef7e0cd
 -- Stable IDs: append only. Existing question rows and learning history are preserved.
+-- Each complete SQL statement is limited to 60000 UTF-8 bytes (D1 maximum: 100000).
 INSERT OR IGNORE INTO questions (id,track_id,topic,difficulty,question_type,prompt,options_json,answer_json,explanation,source_type,source_reference,language,exam_section,exam_section_method,question_kind,exam_origin) VALUES
 ('fe-ai-20261202-management-001','exam-fe','経営戦略マネジメント・SWOTの外部環境','basic','single_choice','【AI補助作成・オリジナル】地方の教材会社は、多言語編集者を社内に持つ一方、営業網が狭い。海外の学校による日本語教材の需要増加をSWOT分析で分類すると、どれか。','[{"id":"a","text":"脅威"},{"id":"b","text":"強み"},{"id":"c","text":"機会"},{"id":"d","text":"弱み"}]','"c"','需要の増加は企業外部で起きる有利な変化なので機会である。社内の編集能力は強み、狭い営業網は弱みに分類する。
 
@@ -125,7 +126,8 @@ INSERT OR IGNORE INTO questions (id,track_id,topic,difficulty,question_type,prom
 中文解析：唯一瓶颈是机器时间，应比较每分钟贡献：X为300日元，Y为350日元。已给贡献毛益，无需再知道售价即可作此比较。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: 企業活動。参照: https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kpe-att/syllabus_fe_ver9_2.pdf','ja','A','explicit','standard','general'),
 ('fe-ai-20261202-management-041','exam-fe','企業活動・埋没費用','standard','single_choice','【AI補助作成・オリジナル】試作に既に200万円支出した。今後完成に80万円が必要で、完成後の追加収入は60万円、廃止時の回収額は0円である。将来の金銭損益だけで判断するならどれか。','[{"id":"a","text":"追加の20万円損失を避けるため廃止する"},{"id":"b","text":"過去の支出を無かったことにするため追加費用を記録しない"},{"id":"c","text":"追加収入60万円が正なので追加費用を無視して完成する"},{"id":"d","text":"過去200万円を必ず回収できるので完成する"}]','"a"','過去の200万円は判断によって変わらない埋没費用である。完成の追加収支は60−80=−20万円なので、この条件では廃止が有利である。
 
-中文解析：已经发生的200万不能由当前决策改变。继续完成新增收入60万、支出80万，会再亏20万；仅按未来现金损益应停止。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: 企業活動。参照: https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kpe-att/syllabus_fe_ver9_2.pdf','ja','A','explicit','standard','general'),
+中文解析：已经发生的200万不能由当前决策改变。继续完成新增收入60万、支出80万，会再亏20万；仅按未来现金损益应停止。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: 企業活動。参照: https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kpe-att/syllabus_fe_ver9_2.pdf','ja','A','explicit','standard','general');
+INSERT OR IGNORE INTO questions (id,track_id,topic,difficulty,question_type,prompt,options_json,answer_json,explanation,source_type,source_reference,language,exam_section,exam_section_method,question_kind,exam_origin) VALUES
 ('fe-ai-20261202-management-042','exam-fe','企業活動・正味現在価値','standard','single_choice','【AI補助作成・オリジナル】今100万円を支出すると1年後に110万円を受け取り、そのほかの収支はない。割引率が年10%のとき、正味現在価値は何万円か。','[{"id":"a","text":"10"},{"id":"b","text":"21"},{"id":"c","text":"0"},{"id":"d","text":"−10"}]','"c"','1年後の110万円の現在価値は110÷1.1=100万円である。初期支出100万円を引くと正味現在価値は0万円になる。
 
 中文解析：未来110万按10%折现为今天100万，再减去初始投资100万，净现值为零。不能直接把未来与当前金额相减。','generated','知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。 知識領域: 企業活動。参照: https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kpe-att/syllabus_fe_ver9_2.pdf','ja','A','explicit','standard','general'),

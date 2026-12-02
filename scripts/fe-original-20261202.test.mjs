@@ -9,7 +9,7 @@ test('400 AI cross-reviewed FE originals match SQL and pass full-bank and numeri
     maxBuffer: 2 * 1024 * 1024,
   })
   assert.equal(result.status, 0, result.stdout + '\n' + result.stderr + '\n' + (result.error?.message || ''))
-  assert.match(result.stderr, /Ran 7 tests/)
+  assert.match(result.stderr, /Ran 9 tests/)
 })
 
 test('37 tech questions pass content-bound SQLite, concurrency, numeric and mutation checks', () => {
