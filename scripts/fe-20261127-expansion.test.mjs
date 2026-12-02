@@ -27,7 +27,7 @@ const existing = [
 ]
 const migration = name => readFileSync(new URL(`../migrations/${name}`, import.meta.url), 'utf8')
 
-test('200 FE additions, official answers, references and existing attempts survive repeat migration', () => {
+test('FE additions cover all 80 January positions and preserve attempts on repeat migration', () => {
   const db = new DatabaseSync(':memory:')
   try {
     db.exec(`PRAGMA foreign_keys=ON;
@@ -42,17 +42,24 @@ test('200 FE additions, official answers, references and existing attempts survi
       CREATE TABLE study_attempts(id TEXT PRIMARY KEY,question_id TEXT REFERENCES questions(id));`)
     const insert = db.prepare('INSERT INTO questions(id,answer_json) VALUES(?,?)')
     for (const [id, answer] of existing) insert.run(id, JSON.stringify(answer))
-    db.prepare('INSERT INTO study_attempts VALUES(?,?)').run('keep',existing[0][0])
+    const certificateQuestion = 'fe-exempt-2021-20210725-q59'
+    insert.run(certificateQuestion, JSON.stringify('c'))
+    db.prepare('INSERT INTO study_attempts VALUES(?,?)').run('keep',certificateQuestion)
     const sql1 = migration('0222_fe_exemption_20230122_curated.sql')
     const sql2 = migration('0223_fe_original_practice_20261127.sql')
+    const completion = migration('0224_fe_exemption_20230122_complete.sql')
     assert.ok(sql2.split(';').every(statement => Buffer.byteLength(statement,'utf8') < 90_000),
       'each original-question INSERT must fit D1 statement-size limits')
-    db.exec(sql1); db.exec(sql2); db.exec(sql1); db.exec(sql2)
+    for (let pass = 0; pass < 2; pass++) {
+      db.exec(sql1)
+      db.exec(sql2)
+      db.exec(completion)
+    }
 
     const added = db.prepare("SELECT * FROM questions WHERE id LIKE 'fe-exempt-2022-20230122-q%' OR id LIKE 'fe-original-20261127-q%' ORDER BY id").all()
-    assert.equal(added.length, 200)
-    assert.equal(new Set(added.map(q => q.prompt)).size, 200)
-    assert.equal(added.filter(q => q.source_type === 'licensed').length, 39)
+    assert.equal(added.length, 208)
+    assert.equal(new Set(added.map(q => q.prompt)).size, added.length)
+    assert.equal(added.filter(q => q.source_type === 'licensed').length, 47)
     assert.equal(added.filter(q => q.source_type === 'generated').length, 161)
     for (const row of added) {
       const choices = JSON.parse(row.options_json), answer = JSON.parse(row.answer_json)
@@ -77,15 +84,19 @@ test('200 FE additions, official answers, references and existing attempts survi
     }
 
     const occ = db.prepare('SELECT o.*,q.answer_json FROM fe_exemption_occurrences o JOIN questions q ON q.id=o.canonical_question_id ORDER BY original_question').all()
-    assert.equal(occ.length,71)
+    assert.deepEqual(occ.map(row => row.original_question), Array.from({length: 80}, (_, i) => i + 1))
+    assert.equal(new Set(occ.map(row => row.canonical_question_id)).size, 80)
     for (const row of occ) {
+      assert.equal(row.sitting_date, '2023-01-22')
       assert.equal(row.official_answer,officialKeys[row.original_question-1], `IPA q${row.original_question}`)
       assert.equal(JSON.parse(row.answer_json),row.official_answer)
       assert.equal(row.fiscal_year,2022)
       assert.match(row.question_url,/tokurei_Mondai_20230122_FE\.pdf$/)
       assert.match(row.answer_url,/tokurei_ans_20230122_FE\.pdf$/)
     }
-    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM study_attempts').get().n,1)
+    const repeated = occ.find(row => row.original_question === 58)
+    assert.equal(repeated.canonical_question_id, certificateQuestion)
+    assert.equal(db.prepare("SELECT question_id FROM study_attempts WHERE id='keep'").get().question_id, repeated.canonical_question_id)
     assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[])
   } finally { db.close() }
 })
