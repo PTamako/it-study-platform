@@ -605,6 +605,7 @@ def unwrap_rows(data):
 
 
 def audit(rows):
+    from question_bank_similarity import duplicate_candidates
     rows = [row for row in rows if row.get('track_id') in ('exam-fe', 'exam-sg')]
     violations, reviews, execution = [], [], []
     exact, normalized, templates = defaultdict(list), defaultdict(list), defaultdict(list)
@@ -655,6 +656,10 @@ def audit(rows):
             record.update({'id': ident, 'topic': row['topic'], 'content_sha256': hashlib.sha256(
                 json.dumps([row['prompt'], row['options_json'], row['answer_json']], ensure_ascii=False).encode()).hexdigest()})
             execution.append(record)
+    near_duplicates = []
+    for track in ('exam-fe', 'exam-sg'):
+        _, candidates = duplicate_candidates([row for row in rows if row['track_id'] == track], [])
+        near_duplicates.extend(candidate for candidate in candidates if candidate['kind'] == 'near_duplicate')
     return {
         'schema_version': 1,
         'scope': 'actual input question rows; no remote mutation; structural pass is not semantic verification',
@@ -663,6 +668,8 @@ def audit(rows):
         'exact_duplicate_groups': [ids for ids in exact.values() if len(ids) > 1],
         'normalized_duplicate_groups': [ids for ids in normalized.values() if len(ids) > 1],
         'numeric_template_families': [ids for ids in templates.values() if len(ids) > 1],
+        'near_duplicate_candidates': near_duplicates,
+        'near_duplicate_scope': 'label-stripped character trigram Jaccard >= 0.82; candidates require review and do not justify deleting history',
         'fe_b_summary': dict(Counter(record['status'] for record in execution)),
         'fe_b_results': execution, 'human_review_queue': reviews,
     }
@@ -687,7 +694,7 @@ def main(argv=None):
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         with args.output.with_suffix('.human-review.csv').open('w', newline='', encoding='utf-8') as handle:
-            writer = csv.DictWriter(handle, fieldnames=['id', 'reason'])
+            writer = csv.DictWriter(handle, fieldnames=['id', 'reason'], lineterminator='\n')
             writer.writeheader()
             writer.writerows(report['human_review_queue'])
     summary = {key: report[key] for key in ('total_rows', 'inventory', 'fe_b_summary')}
@@ -696,6 +703,7 @@ def main(argv=None):
         'exact_duplicate_groups': len(report['exact_duplicate_groups']),
         'normalized_duplicate_groups': len(report['normalized_duplicate_groups']),
         'numeric_template_families': len(report['numeric_template_families']),
+        'near_duplicate_candidates': len(report['near_duplicate_candidates']),
         'human_review_count': len(report['human_review_queue']),
     })
     print(json.dumps(summary, ensure_ascii=False, indent=2))

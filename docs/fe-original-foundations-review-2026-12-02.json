@@ -1,0 +1,1875 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-02",
+  "source_file": "scripts/data/fe-original-20261202-foundations.json",
+  "source_sha256": "ce532b72c8df0683f3ba5d8609c4644c62d31ae480226f39a5da976811f19ba3",
+  "review_method": "Independent AI review of all 140 prompts, all choices, keys, Japanese explanations and Chinese explanations. This is not human expert approval. Primary source references were collected by the authoring agent; logical and boundary review is recorded here.",
+  "count": 140,
+  "numeric_models": 18,
+  "findings": [
+    {
+      "id": "fe-ai-20261202-foundations-001",
+      "category": "counterexample detail",
+      "resolution": "Specified complete Boolean valuations for each distractor.",
+      "answer_key_changed": false
+    },
+    {
+      "id": "fe-ai-20261202-foundations-042",
+      "category": "ambiguous optimization domain",
+      "resolution": "Added positive edge weights so arbitrary negative cycles cannot beat a spanning tree.",
+      "answer_key_changed": false
+    },
+    {
+      "id": "fe-ai-20261202-foundations-061",
+      "category": "boundary premise",
+      "resolution": "Made the nonnegative sum limit explicit.",
+      "answer_key_changed": false
+    },
+    {
+      "id": "fe-ai-20261202-foundations-062",
+      "category": "index bounds",
+      "resolution": "Added 0 <= l <= r <= n to the prompt.",
+      "answer_key_changed": false
+    },
+    {
+      "id": "fe-ai-20261202-foundations-079",
+      "category": "ambiguous option category",
+      "resolution": "Replaced a normative application recommendation with an observed TCP-level consequence.",
+      "answer_key_changed": false
+    },
+    {
+      "id": "fe-ai-20261202-foundations-122",
+      "category": "incomplete scenario",
+      "resolution": "Expanded a short MFA label question into a self-contained login scenario.",
+      "answer_key_changed": false
+    },
+    {
+      "id": "fe-ai-20261202-foundations-135",
+      "category": "cross-bank concept overlap",
+      "resolution": "Replaced dependency pinning with a private/public package dependency-confusion scenario.",
+      "answer_key_changed": false
+    }
+  ],
+  "items": [
+    {
+      "id": "fe-ai-20261202-foundations-001",
+      "answer": "a",
+      "prompt_options_sha256": "37e6a59551acdaab4279ecf99fdba228a81cb9a2a2e94a95c7a55d161ce0429a",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-002",
+      "answer": "b",
+      "prompt_options_sha256": "42aef1dc854470c84edc2ed45d909404f3ceed3a088b99394228e958253ba896",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-003",
+      "answer": "d",
+      "prompt_options_sha256": "076a0be6713e271ee0747b67c39596f150237a46550983e128da7b78f1c854bb",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-004",
+      "answer": "b",
+      "prompt_options_sha256": "d1b2d80ddb55ab7122375bd24342733f7b55ff29df6215495ceb45d423f924ec",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-005",
+      "answer": "c",
+      "prompt_options_sha256": "005bdf065c94d9c6e63f1bc1883c8bfd83ecd5d6662754e58dacaa7b7f0009c7",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-006",
+      "answer": "d",
+      "prompt_options_sha256": "b1edf480489e9a3bde77fa2ec3f9af1d155a0fbd76120f53b2a8a33e9e873ee6",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": true,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-007",
+      "answer": "c",
+      "prompt_options_sha256": "dd4b1998ac2eb20f2bfc9aa5c19a45239b0e6e9612162cee389e4ca0dfba840d",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-008",
+      "answer": "c",
+      "prompt_options_sha256": "ae18de19c3ff75f795f7d52d2247213fa388007ad3a71bc6666ba52c07fbf606",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-009",
+      "answer": "a",
+      "prompt_options_sha256": "516fc2c09b85f4b1345b9ddeac3a52718be00bcac4727b43869f81547c582dd5",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-010",
+      "answer": "a",
+      "prompt_options_sha256": "9d8f2607a4ecb59c2045e15b8577c3fff89bab925ee2b6516fab52a16fe306e7",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": true,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-011",
+      "answer": "d",
+      "prompt_options_sha256": "306f3e3177c5ed4a64b58389426dfd3e6ab54d1ae6759e38d15a2f92db002277",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-012",
+      "answer": "d",
+      "prompt_options_sha256": "3774e2f947138825481b16b48db0a5a3f5fda35cc64e582066bd40593f905340",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-013",
+      "answer": "c",
+      "prompt_options_sha256": "45703e4df94f67399563b47bb4c750e0943a3697ba038f2f0cccec9755aca97e",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": true,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-014",
+      "answer": "d",
+      "prompt_options_sha256": "0f51f381bd866ae3a94f6b37a3f71289aecc25b450ca120c8ae719c739f959a2",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-015",
+      "answer": "b",
+      "prompt_options_sha256": "462740fcb4ffe6a4284eb8f915433ba017621ae92ebb355c1a8f63a2c76f58ed",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": true,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-016",
+      "answer": "b",
+      "prompt_options_sha256": "6546683d46ff88e0024572a29ae75828f6f6fbcb445ae3ca15ab726af833bb44",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": true,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-017",
+      "answer": "c",
+      "prompt_options_sha256": "5da52d87ff506f72c62bf6edaec87ea46d6a67fd815d48ec3be0e94e888283cb",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-018",
+      "answer": "d",
+      "prompt_options_sha256": "b3273523ac06360cb87b04b8ee39bcfef0f1eb8f5a206f02604923f7ed78b7f6",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-019",
+      "answer": "a",
+      "prompt_options_sha256": "3b94040bd51bc9720fec27cd0533a350b2a1be8393d89a56be14ec2dbd8ac234",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-020",
+      "answer": "a",
+      "prompt_options_sha256": "83e9004be1d57e07782e0d4563da4d52700ed8a18571f23a691a9d2f6a96daf5",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-021",
+      "answer": "b",
+      "prompt_options_sha256": "b0f2af90dba5e17d111b82fdde979ad8c20676b684e83e53b020b5b196f4001a",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": true,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-022",
+      "answer": "a",
+      "prompt_options_sha256": "4787602d6277efc83b576808c21e61d8ddcd871f1b860e4ef2dbde38dd9b9faa",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": true,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-023",
+      "answer": "d",
+      "prompt_options_sha256": "405b5573c3f0a3dec0da2f8c8939eac03129c5add7f90fb42414223392a5c3ac",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": true,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-024",
+      "answer": "c",
+      "prompt_options_sha256": "9521fb410c44a8ac7bbd476150eee1c76c7b6b4a465180963650bed4aa9ec6ca",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-025",
+      "answer": "a",
+      "prompt_options_sha256": "4f5da2294167d1e50dfea7dcc602513dee8edba70346a2b143e35fc048f94987",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": true,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-026",
+      "answer": "b",
+      "prompt_options_sha256": "4438a3cc4701cc431748633ee2bd28655543d670a4be1abb468e7418a63c232a",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": true,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-027",
+      "answer": "b",
+      "prompt_options_sha256": "a0ac0b8a773aec38628077148085dde4be154eb934d3766ea00598f5a7296dc8",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": true,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-028",
+      "answer": "a",
+      "prompt_options_sha256": "3724bc54601bace9f25d909a3a1630312ff5be653c0347febfbde25a54b2cd57",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-029",
+      "answer": "c",
+      "prompt_options_sha256": "c4e74820ff78b7efda0f6a9b088645073cd43959bff71edac311d2de2110e153",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": true,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-030",
+      "answer": "c",
+      "prompt_options_sha256": "b52dd4ae04310ce0bf7cffe740b7766eb4b9ae492e599cdbf4e7674636ac8939",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": true,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-031",
+      "answer": "b",
+      "prompt_options_sha256": "b1874a77653505441cb5ba3e0cffabc705c24cf66aeb03c3fc418a0bb986224c",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-032",
+      "answer": "c",
+      "prompt_options_sha256": "2ac310e27983b6785a28792df2d8033a9841e1f94c65a1c984dbf444cec11f3b",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-033",
+      "answer": "a",
+      "prompt_options_sha256": "5a9c4ea072d4077a465a5b322fcb9643e2952f1fffb5ea9ecced5d836c89b6cc",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-034",
+      "answer": "c",
+      "prompt_options_sha256": "30adf90afaa18b591b97c54f3f7d687f85309ecf9fa1fbb7d37c66c8b766a637",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-035",
+      "answer": "c",
+      "prompt_options_sha256": "9a036c9924a9a88b5eb061f1692eb14b6eab7c281e39ea64d68333daa2f555a3",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": true,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-036",
+      "answer": "d",
+      "prompt_options_sha256": "b72b59ba8506a55f60ffaadb241fd115d68c0fcc4355aa0eba7762e1838299d1",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-037",
+      "answer": "d",
+      "prompt_options_sha256": "5b4ed4371e1d5ab4d98cdb44b4153f1f715f8c4b1095788b703190715e268df2",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-038",
+      "answer": "d",
+      "prompt_options_sha256": "48c60df2171593bcfcfa9e6e60c40f8936ee976f93d3bc280b01aa0fbd8fd4d7",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-039",
+      "answer": "c",
+      "prompt_options_sha256": "5240e0a2878b13607ff762bde83f6741c93bdfb539097b96f2e4614ad018aefa",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-040",
+      "answer": "d",
+      "prompt_options_sha256": "667db704b4453f2f7f0b080da0cd631e2ac3dffcc0185f041c28b95f389a320e",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-041",
+      "answer": "d",
+      "prompt_options_sha256": "13a11b0b1436f7ae10dceb437d1f7ab9d006ff84c8acdfc5e62ea3f4ca0806a1",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-042",
+      "answer": "b",
+      "prompt_options_sha256": "d6487e94f4aa2a3038a330c38735a742a75a0d9ef7a7701c75638f7748d50a26",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-043",
+      "answer": "c",
+      "prompt_options_sha256": "74c480b01a85fdbf43ac2b25edb1ad622abf8aa4056ed8d0eb002166553f09d4",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-044",
+      "answer": "c",
+      "prompt_options_sha256": "90b184e5274933cd62ef493820ead113b280773ce653feda1bc73aaf7b21ed30",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-045",
+      "answer": "a",
+      "prompt_options_sha256": "30745288029ae4239ad4d184ed2c93523b451c61bdc885e6a80a2d1da66558d4",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-046",
+      "answer": "b",
+      "prompt_options_sha256": "a16a137866362eb0042006a32f3b0d9d8571e0634c4bbd9c1eb2a188a695d8aa",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-047",
+      "answer": "a",
+      "prompt_options_sha256": "08634a136f746a96b38a9fcdc37dc04a491423632113fa058da0916c58b1bf30",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-048",
+      "answer": "d",
+      "prompt_options_sha256": "e62838a57c7faf6fe98f8053b7b4e83c5079112bbd368b0afc77b61b5dae6ddb",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-049",
+      "answer": "d",
+      "prompt_options_sha256": "5b6fb67256d2637455f93e641d537268857f85e8eebe1bb9bea0da7ed2a201ea",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-050",
+      "answer": "a",
+      "prompt_options_sha256": "f2dc256291e3e11d8d64f3f27eb7460c64b6c2f4b6596ead790faf28e6a82b38",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-051",
+      "answer": "c",
+      "prompt_options_sha256": "08ebc21bc377873db743b25bab716d5e1c95fe1e960844b37065fe3f157e270d",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-052",
+      "answer": "b",
+      "prompt_options_sha256": "e76d971b0629bb70ac2521e674cd4a456f085e93514ac2b49bc30cf1301c7055",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-053",
+      "answer": "b",
+      "prompt_options_sha256": "b503945a810ef928354fa8a7a11908f0aec334bea48049e81cf42f1f34b574da",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-054",
+      "answer": "c",
+      "prompt_options_sha256": "943b633237f5b40d3e2b18c133e292f1aa467274304654a0e036cbb33cf720f2",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-055",
+      "answer": "b",
+      "prompt_options_sha256": "3b5f012307c6f8401d1aad8d3e8e59cfbb9a0a6a24d91750806a70c6a019f3b3",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-056",
+      "answer": "b",
+      "prompt_options_sha256": "b6d19f76df1608049b4145875410b824952bd17a7acee6edd1eb8c6cdc304900",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-057",
+      "answer": "c",
+      "prompt_options_sha256": "0c0547bded3131342dc9bd132f593b987670dcbff08109bcc926e4b41a50b3d9",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-058",
+      "answer": "b",
+      "prompt_options_sha256": "ba42989c913d70af28cb6889e4b32aa0b1fe377c1a4a62d51eb23c20a5e9103a",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-059",
+      "answer": "a",
+      "prompt_options_sha256": "544d3b0f90cfb32db3590e5cd2ac28cd98cbf45d5389d687d3ee914966bf1030",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-060",
+      "answer": "d",
+      "prompt_options_sha256": "cac39b6334ae0ba74080736f624798f292ebc1cf23dda031c70bdf9582d47a1b",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-061",
+      "answer": "c",
+      "prompt_options_sha256": "522e5428b454a3da206b2bdf91fb7da0d87f36c2ed6cf21f40937783a55c9196",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-062",
+      "answer": "a",
+      "prompt_options_sha256": "0e8d50e74d588a9dee277802808fde36d7e69f7885f7e354ef7fef5587a620cb",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-063",
+      "answer": "d",
+      "prompt_options_sha256": "eade2f907297cc1cc37f2d852c0922132eaec13a348a40d24852fa27e9d0c55e",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-064",
+      "answer": "b",
+      "prompt_options_sha256": "33b678ca04f9aeeb7ca41129a166006b758abfbe3a0910a2ade1c9e42eb93a43",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-065",
+      "answer": "c",
+      "prompt_options_sha256": "a6f2dfc2d16c7eef74cf60b9b784a991a4bd11f158ae45b801a7d41dd4c7657a",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-066",
+      "answer": "b",
+      "prompt_options_sha256": "d00966e8da968c9d1c8f612ea9e085b90943e7388dd3f1d2e5369bf165ce527f",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": true,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-067",
+      "answer": "a",
+      "prompt_options_sha256": "7f73cf235e9e62871862b4796ecfb336ec4d29e539ab24eaea3af3ded005f01f",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": true,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-068",
+      "answer": "d",
+      "prompt_options_sha256": "a521eeedf5b1a36defed0495d1f0a287089e188f1a418a73423b36d851b09155",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-069",
+      "answer": "d",
+      "prompt_options_sha256": "7daded2914cbe86a3e2906b6201a18f175159e531e970acbc9649200413d9d7d",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-070",
+      "answer": "b",
+      "prompt_options_sha256": "8bc9275102c97e370303102dc600e461437569f6a4efa5d2d57c19b4008fe621",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-071",
+      "answer": "a",
+      "prompt_options_sha256": "b6764fe5d1853269b58c269438ea6872383c180183479ece4438705b009cf67c",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-072",
+      "answer": "a",
+      "prompt_options_sha256": "fcec6fcd2bad0925c3814589f9c473e7a073abcab2c04833d54d64b748c13773",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": true,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-073",
+      "answer": "d",
+      "prompt_options_sha256": "d18eaef8e076a6156563b18cfd70c5459417e4e0525648f44d9f5f951ac90810",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-074",
+      "answer": "b",
+      "prompt_options_sha256": "ffa8658e8b022932df0af06f400dbe3c11762c5651ee00e1491fc77af962f7c6",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-075",
+      "answer": "c",
+      "prompt_options_sha256": "a1dac65d4356a3196bbf4d948cf06b2e4d297286e94c6ff8d835e568903c6739",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-076",
+      "answer": "a",
+      "prompt_options_sha256": "c9a2ac977984490cb65701a8ea92b93ab5454f7df1719dc597ec70ce4dcbb35e",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-077",
+      "answer": "d",
+      "prompt_options_sha256": "7e72d2eb7d81ad9b599e55f69079663ec6340d31c4656af19bba605a28df8b87",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-078",
+      "answer": "b",
+      "prompt_options_sha256": "00b3c1f275a5e1709f7a07047ac1481a1b6ca24783839f71774e0f115c055652",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-079",
+      "answer": "a",
+      "prompt_options_sha256": "31061813b842c5bb1ee8f04a73529a12f227e0c8dee023899222b8169fc3e432",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-080",
+      "answer": "a",
+      "prompt_options_sha256": "ca9018d9e1ea00f87beeeadc0db4f80fe4207f19d6c44425039ec83fb836fd47",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-081",
+      "answer": "b",
+      "prompt_options_sha256": "eb6381861da41e9dfb2b721c0af9b422bd379f27cd7c7fc0c16154c09eea0d00",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-082",
+      "answer": "d",
+      "prompt_options_sha256": "3b3ee07839bfcf0e8915b4f3ff7583d72144c5e340d8bbbacd4c756ab876df05",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-083",
+      "answer": "b",
+      "prompt_options_sha256": "f72f830bb36439aa885c8f24d298e4ef0f52787846e10473452e1b097fcf3e6c",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-084",
+      "answer": "c",
+      "prompt_options_sha256": "6fe32d3f0eda084f5035a7b1e8137e834f2cc554d944be1ce2fb8dead83af746",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-085",
+      "answer": "c",
+      "prompt_options_sha256": "f647263b7a258428dde5e7d7a39c282490abdd6e87c5303a420c56df11494511",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-086",
+      "answer": "a",
+      "prompt_options_sha256": "c20427434cabce3a5bebd4ef3f88abf6f5d4671450413132ca7915c6ddc769c0",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-087",
+      "answer": "c",
+      "prompt_options_sha256": "32dda8aa0570dc83da840c984d9647b575f4ec4327dffcfec0ee237bd0a626e0",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-088",
+      "answer": "a",
+      "prompt_options_sha256": "a8befdb87c2584f2975741305a83418a92271b4c311e6ff582d0b8ec1d3c5248",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-089",
+      "answer": "d",
+      "prompt_options_sha256": "4869aa5e0ec97e0989000f2cb5de3ba53a49bd8712baede6383c100df2129b38",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-090",
+      "answer": "c",
+      "prompt_options_sha256": "150bb40f82bfe85b8d5cddef991cfbd5c6657067338166011fd6cd600e6d287d",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-091",
+      "answer": "b",
+      "prompt_options_sha256": "e8dfcc72971c385df357c3e7d267284902eeab62eafebc435d0a1dc31afac038",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-092",
+      "answer": "a",
+      "prompt_options_sha256": "b7a656fbaabe7b4a9e1217767825ea943a18f9d077a6e724116e75befdf7dd94",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-093",
+      "answer": "a",
+      "prompt_options_sha256": "5b88790a123ce20fb646bc2a64c97505925f318d36f9e1d6bdd2d8b72fb36f0c",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-094",
+      "answer": "c",
+      "prompt_options_sha256": "f41df06d16ed24c9d1d011d9e29853527ba2bdf4c45c1d82c5fab27cd342d312",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-095",
+      "answer": "b",
+      "prompt_options_sha256": "51c094694edeab81c1e743e39313241d803c3005946160ed4e72786e1c40b81b",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-096",
+      "answer": "a",
+      "prompt_options_sha256": "10d539b77f2391e6515024a063ec6c1b3ea45047cd6ac7394581cc9a2d87e948",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-097",
+      "answer": "d",
+      "prompt_options_sha256": "cb90e1d702b49275e8b21688b23daa99fcef278cdb73daaf73a7db8f30e5d89b",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-098",
+      "answer": "a",
+      "prompt_options_sha256": "31efb00088b7b5cba192f22c89d0d20220b4ea85c0764f13d113f8a714289043",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-099",
+      "answer": "a",
+      "prompt_options_sha256": "97f3accc67ffa91c85084b88d13eab2e1a3077e0da21ccc02fd943a81b751419",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": true,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-100",
+      "answer": "a",
+      "prompt_options_sha256": "98aeb1c1d5b7ffa50b03819417f157265860f16cdadc5e811b2cc4d3fda9e19f",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-101",
+      "answer": "c",
+      "prompt_options_sha256": "0d18027903869968c4c9dc83d4078abb10a3e253319e28e4af44798d9d671a90",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-102",
+      "answer": "c",
+      "prompt_options_sha256": "53791554904c04b34fb14e0d411f61114231aeb6afefacbb068fdb21a7487612",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-103",
+      "answer": "c",
+      "prompt_options_sha256": "006f11a00297149855fd57a051527200c8fd57104c7c7cf36b822342653db21f",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-104",
+      "answer": "d",
+      "prompt_options_sha256": "fc8b47766dfd53f50f05694d634516a4ecc3f908e6a6572761aef779a4aabf24",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-105",
+      "answer": "b",
+      "prompt_options_sha256": "bd2e961944694190571bbdcc95ba5f7e155e71e9395bc40c398a3b94afb31515",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-106",
+      "answer": "d",
+      "prompt_options_sha256": "d355aed063012ae163248eeb9c9535c9af7696c19ff436ae0c06cd8a5c7e48cc",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-107",
+      "answer": "d",
+      "prompt_options_sha256": "1ab458e9d2741fa7fc91a2b64f1065f9b8a28e31391ba3e8c13cd65ebc988d96",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-108",
+      "answer": "b",
+      "prompt_options_sha256": "e8e943aaf393b5bab6bd2b6ab13afe8f4e428d3bab124cc32d22d7822f404cba",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-109",
+      "answer": "a",
+      "prompt_options_sha256": "49d3bf257c04529e8fc76b2e9c0d1a216a5d8b6e65575e1473f73f5b6fb14a14",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-110",
+      "answer": "b",
+      "prompt_options_sha256": "66dd2c5da1bdf5516b94fb1d3aa99fd3126edc427bc4836f0bcab533e455b61f",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-111",
+      "answer": "b",
+      "prompt_options_sha256": "8ddc686e983902e270045df1364276c7733d96ba65196fd9dd72bb845b6cedcf",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-112",
+      "answer": "d",
+      "prompt_options_sha256": "de74ede0a425ae2e5726fa615a2a9105716809191f0c2a6bb42da5bb8554b52d",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-113",
+      "answer": "d",
+      "prompt_options_sha256": "dd6e0728a89d8380b698ed9f2ed378dc2681ed4c92277199cb26ca7393f4d458",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-114",
+      "answer": "c",
+      "prompt_options_sha256": "67bb180180034e55fe63bef05ef66d33d4e5a7e98e54eb288c112f5a799fedb2",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-115",
+      "answer": "b",
+      "prompt_options_sha256": "9b45ac3dea8e8f6204d54eaf84c8229f86cf329cf97cf56fe6c7230bbf961129",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-116",
+      "answer": "c",
+      "prompt_options_sha256": "caeb63883213501a9490750d0917f0a6e8245243e36453206e885aadb7a8a9b7",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-117",
+      "answer": "c",
+      "prompt_options_sha256": "ec248e058771268acfa1fa0a8230a16d47a5add9677a38a966038530cd6418b4",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-118",
+      "answer": "d",
+      "prompt_options_sha256": "b0c59102ddca1bfd08de43c105ab214aea944e530712f1fdd04559b4e6de796d",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-119",
+      "answer": "b",
+      "prompt_options_sha256": "15623111cdc4f3841d15ad7ab9cb8bbd554ba91994b1e971a9f85d2073cd14cd",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-120",
+      "answer": "d",
+      "prompt_options_sha256": "ec762225e05ecb5d578d60cde929dfb98833b0c6e6ca7c15f0173b5844708df8",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-121",
+      "answer": "c",
+      "prompt_options_sha256": "ea31da64e534231ee27e64ea64f54ff25774200320bc5524a131c83dedb067a8",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-122",
+      "answer": "c",
+      "prompt_options_sha256": "5e650a3a8553de2b9b0b2f140ae0708b8a08fadb5e82c912d33c482866b88426",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-123",
+      "answer": "a",
+      "prompt_options_sha256": "cb8141f6206f7968bae1ad1cb590925d5c1ba579d0da3b1a33a341f5ad351cce",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-124",
+      "answer": "b",
+      "prompt_options_sha256": "4939c4a61656a70ebff6e37e3ed20d1c3a88576c7bee5b181c0c80a9d34932cc",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-125",
+      "answer": "b",
+      "prompt_options_sha256": "2fd13f9d02fb72d0ed0a1d676660d3ed71356d7b9bfb052e012f9ecd1f084945",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-126",
+      "answer": "d",
+      "prompt_options_sha256": "f5f73c980d03c5db92d6906eab3cd303c6c7ecb92f30988be73a7d0250379bf2",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-127",
+      "answer": "d",
+      "prompt_options_sha256": "c82b0958a56d1493b647b867153f6b074a2d7f8cddd8b7f59e9822265237c538",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-128",
+      "answer": "c",
+      "prompt_options_sha256": "f7c4278993c520100aa58a2d0ad4fc35dddbd784b25321924a88a55aa70a20fc",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-129",
+      "answer": "a",
+      "prompt_options_sha256": "a61003c40c687d38904ce45c2784d07b19fbcff99f77a6076c5fa780d1531c9d",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-130",
+      "answer": "b",
+      "prompt_options_sha256": "01b97491b5287c5cdde7f93f0ceb4c31bc58a4fe59cf2c84a80355beb2e2743d",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-131",
+      "answer": "a",
+      "prompt_options_sha256": "ea93359990a5a197f25725d14e8864a18e2d8f157189cf87189525d117308fed",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-132",
+      "answer": "b",
+      "prompt_options_sha256": "5ad44b6e0af600d5c9b6e43b05ae9f384c3f608663461870901a0f7e74b400bf",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-133",
+      "answer": "d",
+      "prompt_options_sha256": "88c9e05108fa2fc10de178a76fdea16a2981802216407cca959ca03e03c5895c",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-134",
+      "answer": "b",
+      "prompt_options_sha256": "049fecbeabfcc50674ebfd620ac64b3adb5597709a15d93ad5f7cdc8e72912a0",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-135",
+      "answer": "d",
+      "prompt_options_sha256": "bb1413bb3927aef0665420c1d891a5fa4fbf079ff59da7d971b6f53d7af846f7",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-136",
+      "answer": "d",
+      "prompt_options_sha256": "cce1b8025456ef8d94404e483ae477aea981a0d7db87d4e652c1f5aca11d7225",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-137",
+      "answer": "a",
+      "prompt_options_sha256": "b298b0da715a1f0f0d0f3087a8cf701ab537369b150618315677b294c2d83cff",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-138",
+      "answer": "c",
+      "prompt_options_sha256": "d356b5b825d7605253daeb62fc7db87caed82367b061595dc5ecea606527fe30",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-139",
+      "answer": "a",
+      "prompt_options_sha256": "17705052c9a52df7381e6a711d33355cde3e2eb9492eaaf15970009b1911fa73",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-foundations-140",
+      "answer": "a",
+      "prompt_options_sha256": "86266fd01522a2c77ea9b3a36ac7b7aafecbeca7a9e1cfad23c1b047b0260157",
+      "checks": [
+        "stated premises",
+        "one best choice",
+        "distractor exclusion",
+        "Japanese and Chinese reasoning"
+      ],
+      "numeric_model": false,
+      "result": "AI cross-reviewed; human review pending"
+    }
+  ]
+}

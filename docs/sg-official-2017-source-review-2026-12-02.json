@@ -1,0 +1,34 @@
+{
+  "review_date": "2026-12-02",
+  "review_method": "AI visual comparison of IPA official question scan pages 19 and 21, and official answer PDF; no human approval claimed.",
+  "question_pdf_sha256": "4c5d2578cc71ae7cd64e7eb54f202ca3ffe827fe9e591fcd436bc5ef0adb6a28",
+  "source_urls": [
+    "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_sg_am_qs.pdf",
+    "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_sg_am_ans.pdf"
+  ],
+  "questions": [
+    {
+      "id": "sg-official-h29a-2017-q41",
+      "official_number": 41,
+      "answer": "b",
+      "matches_official_key": true,
+      "options": "Faithful abbreviated transcription, now explicitly labeled.",
+      "fresh_install_action": "INSERT OR IGNORE",
+      "production_action": "conditional provenance, topic and bilingual explanation repair only"
+    },
+    {
+      "id": "sg-official-h29a-2017-q44",
+      "official_number": 44,
+      "answer": "c",
+      "matches_official_key": true,
+      "options": "Faithful abbreviated transcription, now explicitly labeled.",
+      "fresh_install_action": "INSERT OR IGNORE",
+      "production_action": "conditional provenance, topic and bilingual explanation repair only"
+    }
+  ],
+  "history": {
+    "added_commit": "4b6d139",
+    "reverted_commit": "4a7bdd4f063194a9d5c8eba84f98505dfc37f229",
+    "known_remaining_drift": "Five generated starter questions exist only in fresh initial seed; production rows are not deleted or replaced to force equality."
+  }
+}

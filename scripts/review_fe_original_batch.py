@@ -18,6 +18,7 @@ import unicodedata
 from urllib.parse import urlsplit
 
 from audit_question_bank import unwrap_rows
+from question_bank_similarity import canonical, duplicate_candidates
 
 
 AREAS = {
@@ -30,21 +31,10 @@ AREAS = {
 }
 PROVENANCE = ('知学 AI補助作成のオリジナル問題（2026-12-02）。IPA公式過去問ではありません。'
               '構造・重複候補の自動検査とAIによる論理解説を実施。人手査読未実施。')
-
-
-def canonical(prompt):
-    value = unicodedata.normalize('NFKC', prompt)
-    value = re.sub(r'^(?:\s*【[^】]*】)+', '', value)
-    return re.sub(r'\s+', '', value).strip()
-
-
-def skeleton(prompt):
-    return re.sub(r'\d+(?:\.\d+)?', '#', canonical(prompt))
-
-
-def shingles(prompt):
-    value = canonical(prompt)
-    return {value[i:i+3] for i in range(max(1, len(value)-2))}
+# D1 permits at most 100,000 bytes per SQL statement, including statements
+# inside a batch. Leave headroom and count UTF-8 bytes, not Python characters.
+# https://developers.cloudflare.com/d1/platform/limits/
+MAX_SQL_STATEMENT_BYTES = 60_000
 
 
 def validate_question(row):
@@ -73,54 +63,22 @@ def validate_question(row):
     return errors
 
 
-def duplicate_candidates(new_rows, existing_rows, threshold=0.82):
-    corpus = [row for row in existing_rows if row.get('track_id') == 'exam-fe']
-    known_ids = {row['id'] for row in corpus}
-    new_ids = {row['id'] for row in new_rows}
-    duplicate_ids = known_ids & new_ids
-    all_rows = corpus + new_rows
-    sets = [shingles(row['prompt']) for row in all_rows]
-    inverted = defaultdict(list)
-    exact, numeric = defaultdict(list), defaultdict(list)
-    for i, row in enumerate(all_rows):
-        exact[canonical(row['prompt'])].append(i)
-        numeric[skeleton(row['prompt'])].append(i)
-        for shingle in sets[i]:
-            inverted[shingle].append(i)
-    output, seen = [], set()
-    for i in range(len(corpus), len(all_rows)):
-        overlaps = Counter(j for gram in sets[i] for j in inverted[gram] if j != i)
-        for j in exact[canonical(all_rows[i]['prompt'])] + numeric[skeleton(all_rows[i]['prompt'])]:
-            if j != i:
-                overlaps.setdefault(j, 0)
-        for j, overlap in overlaps.items():
-            pair = tuple(sorted((i, j)))
-            if pair in seen:
-                continue
-            seen.add(pair)
-            exact_match = canonical(all_rows[i]['prompt']) == canonical(all_rows[j]['prompt'])
-            numeric_match = skeleton(all_rows[i]['prompt']) == skeleton(all_rows[j]['prompt'])
-            union = len(sets[i]) + len(sets[j]) - overlap
-            score = overlap / union if union else 1.0
-            if exact_match or numeric_match or score >= threshold:
-                output.append({'id': all_rows[i]['id'], 'other_id': all_rows[j]['id'],
-                               'kind': 'exact' if exact_match else 'numeric_template' if numeric_match else 'near_duplicate',
-                               'trigram_jaccard': round(score, 4)})
-    return sorted(duplicate_ids), sorted(output, key=lambda r: (r['id'], r['other_id']))
-
-
 def quote(value):
     return "'" + str(value).replace("'", "''") + "'"
 
 
 def migration(rows, files):
     source_sha = hashlib.sha256(json.dumps(rows, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
-    result = ['-- AI-assisted independent FE A originals; no human review or IPA official provenance claimed.',
+    header = ['-- AI-assisted independent FE A originals; no human review or IPA official provenance claimed.',
               '-- Reviewed source: ' + ', '.join(path.name for path in files),
               '-- Source content SHA-256: ' + source_sha,
               '-- Stable IDs: append only. Existing question rows and learning history are preserved.',
-              'INSERT OR IGNORE INTO questions (id,track_id,topic,difficulty,question_type,prompt,options_json,answer_json,explanation,source_type,source_reference,language,exam_section,exam_section_method,question_kind,exam_origin) VALUES']
+              '-- Each complete SQL statement is limited to 60000 UTF-8 bytes (D1 maximum: 100000).']
+    insert = 'INSERT OR IGNORE INTO questions (id,track_id,topic,difficulty,question_type,prompt,options_json,answer_json,explanation,source_type,source_reference,language,exam_section,exam_section_method,question_kind,exam_origin) VALUES\n'
+    prefix = '\n'.join(header) + '\n' + insert
+    statements = []
     values = []
+    size = len(prefix.encode('utf-8')) + len(';\n'.encode('utf-8'))
     for row in rows:
         options = [{'id': key, 'text': row['options'][key]} for key in 'abcd']
         reference = PROVENANCE + ' 知識領域: ' + row['syllabus_area'] + '。参照: ' + ' '.join(row['reference_urls'])
@@ -128,8 +86,23 @@ def migration(rows, files):
         record = [row['id'], 'exam-fe', row['topic'], row['difficulty'], 'single_choice',
                   '【AI補助作成・オリジナル】' + row['prompt'], json.dumps(options, ensure_ascii=False, separators=(',', ':')),
                   json.dumps(row['answer']), explanation, 'generated', reference, 'ja', 'A', 'explicit', 'standard', 'general']
-        values.append('(' + ','.join(quote(value) for value in record) + ')')
-    return '\n'.join(result) + '\n' + ',\n'.join(values) + ';\n'
+        value = '(' + ','.join(quote(value) for value in record) + ')'
+        value_bytes = len(value.encode('utf-8'))
+        separator_bytes = 2 if values else 0
+        if values and size + separator_bytes + value_bytes > MAX_SQL_STATEMENT_BYTES:
+            statements.append(prefix + ',\n'.join(values) + ';\n')
+            prefix, values = insert, []
+            size = len(prefix.encode('utf-8')) + 2
+            separator_bytes = 0
+        if size + separator_bytes + value_bytes > MAX_SQL_STATEMENT_BYTES:
+            raise ValueError(row['id'] + ': one complete question exceeds the SQL statement byte limit')
+        values.append(value)
+        size += separator_bytes + value_bytes
+    if values:
+        statements.append(prefix + ',\n'.join(values) + ';\n')
+    if not statements:
+        raise ValueError('refusing to generate an empty question migration')
+    return ''.join(statements)
 
 
 def main(argv=None):
@@ -154,6 +127,10 @@ def main(argv=None):
     errors.extend({'id': ident, 'errors': ['duplicate new ID']} for ident, count in counts.items() if count > 1)
     collisions, candidates = duplicate_candidates(rows, existing)
     report = {'schema_version': 1, 'new_count': len(rows), 'existing_fe_count': sum(row.get('track_id') == 'exam-fe' for row in existing),
+              'bank_sources': [{'file': path.name, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()} for path in args.bank],
+              'baseline_fe_prompt_sha256': hashlib.sha256(json.dumps(
+                  sorted((row['id'],row['prompt']) for row in existing if row.get('track_id') == 'exam-fe'),
+                  ensure_ascii=False,separators=(',', ':')).encode()).hexdigest(),
               'structural_errors': errors, 'existing_id_collisions': collisions, 'duplicate_candidates': candidates,
               'syllabus_coverage': dict(Counter(row.get('syllabus_area') for row in rows)),
               'review_scope': 'Structural and lexical duplicate checks only; AI reasoning is recorded in source, no human review claimed.',

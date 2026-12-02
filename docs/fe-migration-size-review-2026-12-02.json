@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "finding": "PR 206 Wrangler complete-migration CI and local Wrangler reproduction failed with statement too long: SQLITE_TOOBIG. Python SQLite alone did not enforce the D1-specific statement limit.",
+  "official_reference": "https://developers.cloudflare.com/d1/platform/limits/",
+  "d1_maximum_sql_statement_bytes": 100000,
+  "generator_maximum_utf8_statement_bytes": 60000,
+  "repair": "Split complete INSERT OR IGNORE rows into bounded statements, preserving JSON sources, stable IDs and existing rows; reject any individual row that cannot fit.",
+  "migrations": [
+    {
+      "file": "migrations/0229_fe_ai_original_tech.sql",
+      "source_sha256": "f19917fdfaa7679326a1ff75da61cd030280bf86df8c7b05b0163526b986ec7c",
+      "row_count": 130,
+      "statement_count": 3,
+      "statement_bytes": [
+        59217,
+        59721,
+        57424
+      ]
+    },
+    {
+      "file": "migrations/0230_fe_ai_original_management.sql",
+      "source_sha256": "bf8834d2e24c3636255c6488430d90cfbfadb0b33676f3844a94b1b753224b48",
+      "row_count": 70,
+      "statement_count": 2,
+      "statement_bytes": [
+        59268,
+        39590
+      ]
+    },
+    {
+      "file": "migrations/0231_fe_ai_original_foundations.sql",
+      "source_sha256": "ce532b72c8df0683f3ba5d8609c4644c62d31ae480226f39a5da976811f19ba3",
+      "row_count": 140,
+      "statement_count": 3,
+      "statement_bytes": [
+        58924,
+        59327,
+        51909
+      ]
+    },
+    {
+      "file": "migrations/0232_fe_ai_projects_20261202.sql",
+      "source_sha256": "e205d54109b1e0b9eadc08bc79d7af4ba1b8c8816d74993962af591522fbc2a8",
+      "row_count": 60,
+      "statement_count": 2,
+      "statement_bytes": [
+        59785,
+        33691
+      ]
+    }
+  ],
+  "regression_tests": {
+    "node_tests_passed": 4,
+    "python_new_bank_tests_passed": 9,
+    "numeric_models_passed": 58,
+    "additional_tech_execution_models_passed": 37,
+    "content_invariants": [
+      "All four source JSON byte hashes unchanged",
+      "Each complete generated SQL statement is at most 60000 UTF-8 bytes",
+      "A 21000-character multibyte row is rejected rather than accepted by character count",
+      "Partial batches followed by a failed statement can be safely retried without duplicate IDs or old-row changes",
+      "Reapplying all four migrations changes zero rows"
+    ]
+  },
+  "fresh_local_replay": {
+    "migration_count": 225,
+    "questions": 4436,
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "audit_violations": 0,
+    "fe_b_summary": {
+      "executed": 993,
+      "human_review_required": 147
+    }
+  },
+  "wrangler_runtime_gate": {
+    "command": "node@22 node_modules/wrangler/bin/wrangler.js d1 migrations apply it-study-platform-db --local --persist-to .wrangler/state",
+    "exit_code": 0,
+    "applied_migrations": [
+      "0229_fe_ai_original_tech.sql",
+      "0230_fe_ai_original_management.sql",
+      "0231_fe_ai_original_foundations.sql",
+      "0232_fe_ai_projects_20261202.sql",
+      "0233_restore_reviewed_sg_2017_sources.sql"
+    ],
+    "ci_status": "Rerun required on the new PR head before merge"
+  }
+}

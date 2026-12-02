@@ -1,0 +1,2606 @@
+[
+  {
+    "id": "fe-ai-20261202-tech-001",
+    "topic": "データベース・NULLと件数",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "研修表のscore列に80、NULL、0の3行がある。SELECT COUNT(*), COUNT(score) FROM training の結果はどれか。",
+    "options": {
+      "a": "3、2",
+      "b": "2、2",
+      "c": "2、1",
+      "d": "3、3"
+    },
+    "answer": "a",
+    "explanation_ja": "COUNT(*)は全行を数え、COUNT(score)はNULLでない値を数える。0は値なので後者にも含まれる。",
+    "explanation_zh": "COUNT(*)统计3行；COUNT(score)只排除NULL，因此80与0共2个。零分不是缺失值。",
+    "reference_urls": [
+      "https://www.sqlite.org/lang_aggfunc.html"
+    ],
+    "review_notes": "非NULL値は80と0の2件。2,2は全行件数を誤り、3,3はNULLを値として数え、2,1は0を除外している。SQLite集計仕様で再現可能。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-002",
+    "topic": "データベース・外部結合の条件",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "顧客を全員表示し、今月の注文だけを付けたい。Customer c LEFT JOIN Orders o を使うとき、今月という条件を置く場所として最も適切なのはどれか。",
+    "options": {
+      "a": "ON句は顧客IDだけにし、WHEREでo.order_monthを今月に限定する",
+      "b": "LEFT JOINをINNER JOINへ変え、ON句へ今月の条件を置く",
+      "c": "顧客ID一致と共にON句へ置く",
+      "d": "Customerを使わず今月のOrdersだけを取得する"
+    },
+    "answer": "c",
+    "explanation_ja": "右表の絞込みをON句へ置けば、該当注文がない顧客もNULL補完行として残る。WHEREで右表の月を限定するとその行が除外される。",
+    "explanation_zh": "将订单月份条件放入ON，可保留没有当月订单的客户。若放入WHERE，NULL补齐的客户行无法满足月份条件而被过滤。",
+    "reference_urls": [
+      "https://www.sqlite.org/lang_select.html"
+    ],
+    "review_notes": "全顧客保持が要件。WHEREでは注文なしが落ち、ORDER BYは絞込みでなく並べ替え、注文表のみでは未注文顧客を表現できない。 独立AI交差点検：OrdersだけやINNER JOINでは今月注文のない顧客を保持できない。右表条件だけのWHEREもNULL補完行を除外する。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-003",
+    "topic": "データベース・NOT INと三値論理",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "禁止番号を返す副問合せの結果が1とNULLだった。番号2の行に WHERE id NOT IN (副問合せ) を適用した結果はどれか。標準的なSQLのNULL規則に従う。",
+    "options": {
+      "a": "NULLが自動的に0へ変わるので選択される",
+      "b": "NOT INが構文エラーになる",
+      "c": "2は1と異なるので必ず選択される",
+      "d": "条件がUNKNOWNとなり行は選択されない"
+    },
+    "answer": "d",
+    "explanation_ja": "2<>1はTRUEだが2<>NULLはUNKNOWNであり、そのANDもUNKNOWNになる。WHEREが選ぶのはTRUEの行だけである。",
+    "explanation_zh": "NOT IN需与所有候选都不相等。与NULL的比较为UNKNOWN，整体不是TRUE，因此不选中。NULL不会自动转换成0。",
+    "reference_urls": [
+      "https://www.sqlite.org/lang_expr.html"
+    ],
+    "review_notes": "TRUE AND UNKNOWN=UNKNOWNを使う。NULL入り集合は有効なSQLであり構文エラーではない。返す番号の非一致だけを確認する誤答を区別した。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-004",
+    "topic": "データベース・集計前後の絞込み",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "売上明細から返品行を除き、店舗別合計が10万円以上の店舗を求める。返品除外と合計条件の配置はどれか。",
+    "options": {
+      "a": "店舗別ではなく全店舗を一グループにしてHAVINGを使う",
+      "b": "返品除外をWHERE、SUM金額の条件をHAVINGに置く",
+      "c": "返品条件と合計条件を両方WHEREへ置き、SUMもそこで判定する",
+      "d": "返品行も含めて集計してから、その店舗の先頭行が返品かだけを見る"
+    },
+    "answer": "b",
+    "explanation_ja": "WHEREは集計前の明細を絞り、HAVINGはGROUP BY後の各店舗の集計値を絞る。店舗ごとのグループ化も必要である。",
+    "explanation_zh": "先用WHERE排除退货明细，再GROUP BY门店，最后HAVING判断汇总金额。排序和行数上限无法代替这些条件。",
+    "reference_urls": [
+      "https://www.sqlite.org/lang_select.html"
+    ],
+    "review_notes": "処理段階を独立に評価。ORDER BYは順序、LIMITは件数を制御する。店舗単位集計なしでは店舗ごとの合計条件を表現できない。 独立AI交差点検：集計前の返品除外と店舗ごとの集計後条件を分ける。全店集計や先頭行だけの判定では必要な店舗別売上を得ない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-005",
+    "topic": "データベース・UNION ALL",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "二つの販売窓口が、商品コードだけを1販売につき1行記録する。同じ商品が複数回売れた回数を保ったまま表を縦につなぐ演算はどれか。",
+    "options": {
+      "a": "UNIONによる重複排除",
+      "b": "二表を商品コードで内部結合する",
+      "c": "共通商品だけを残すINTERSECT",
+      "d": "UNION ALL"
+    },
+    "answer": "d",
+    "explanation_ja": "UNION ALLは両方の結果行を重複も含めて連結する。同一コードでも別の販売実績なので重複除去は情報を失う。",
+    "explanation_zh": "UNION ALL保留两端的全部行。相同商品代码代表多笔销售，去重会错误减少销售次数；连接还可能放大行数。",
+    "reference_urls": [
+      "https://www.sqlite.org/lang_select.html"
+    ],
+    "review_notes": "窓口間の販売重複ではなく別イベントという前提。UNIONは重複販売を消し、INTERSECTは共通値に限定、JOINは横結合なので要件に合わない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-006",
+    "topic": "データベース・条件付き集計",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "出席表には1行以上あり、statusは出席、欠席、未入力のいずれかである。WHEREで行を除外せず、出席行にだけ1を与えて出席件数を集計する式はどれか。",
+    "options": {
+      "a": "SUM(CASE WHEN status='出席' THEN 0 ELSE 1 END)",
+      "b": "SUM(CASE WHEN status='出席' THEN 1 ELSE 0 END)",
+      "c": "COUNT(*)だけを使う",
+      "d": "COUNT(status)だけを使う"
+    },
+    "answer": "b",
+    "explanation_ja": "出席行を1、その他を0として足せば出席件数になる。入力済み行数や全行数とは対象が異なる。",
+    "explanation_zh": "把出席行映射为1，其他状态映射为0后求和，即为出席数。统计所有行或非NULL值会把其他状态也算入。",
+    "reference_urls": [
+      "https://www.sqlite.org/lang_aggfunc.html",
+      "https://www.sqlite.org/lang_expr.html"
+    ],
+    "review_notes": "出席3、欠席2、未入力1なら正答は3。逆のCASEは3になり得るが出席1/欠席2/未入力1なら3となり破綻する。COUNT系は状態を区別しない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-007",
+    "topic": "データベース・順位の決定性",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "同じ点数の受験者にも毎回同じ表示順を与えたい。idは一意で、scoreはNULLを含まない。ORDER BYとして十分なのはどれか。",
+    "options": {
+      "a": "score DESC, score ASC",
+      "b": "score DESC, id ASC",
+      "c": "score DESCだけ",
+      "d": "score DESC, RANDOM()"
+    },
+    "answer": "b",
+    "explanation_ja": "点数で並べた後、一意なidで同点を解消すると全順序が決まる。同点時の順序は点数だけでは保証されない。",
+    "explanation_zh": "按分数降序后再按唯一ID升序，能明确处理同分并稳定排序。只指定分数不能保证同分用户之间的次序。",
+    "reference_urls": [
+      "https://www.sqlite.org/lang_select.html"
+    ],
+    "review_notes": "一意IDとNULLなしの前提を明示。scoreのみには同値があり、定数は全行同値、ランダムは再現性を満たさない。番号だけの暗黙順序には依存しない。 独立AI交差点検：同じscoreを再指定しても同点を分離できない。乱数による同点解消は毎回同じ順序を保証しない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-008",
+    "topic": "データベース・EXISTS",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "購入履歴が1件以上ある顧客だけを1人1行で取得したい。注文が多い顧客でも顧客行を増やさない書き方はどれか。",
+    "options": {
+      "a": "顧客を注文へLEFT JOINし、注文IDがNULLでない全行の顧客列を返す",
+      "b": "顧客と注文を内部結合し、DISTINCTなしで顧客列を返す",
+      "c": "顧客表に対して注文の存在をEXISTSで調べる",
+      "d": "顧客表と注文表をCROSS JOINする"
+    },
+    "answer": "c",
+    "explanation_ja": "EXISTSは副問合せが行を返すかだけを判定する。外側の顧客行を注文件数だけ増やす結合を行わない。",
+    "explanation_zh": "EXISTS只判断是否至少存在一条匹配订单，不按订单数量复制外层客户。交叉连接或重复拼接会增加行数。",
+    "reference_urls": [
+      "https://www.sqlite.org/lang_expr.html"
+    ],
+    "review_notes": "顧客主キーが一意である前提。EXISTS真偽は注文1件でも100件でも同じ。残る三案はいずれも行数増幅を起こし、存在判定にならない。 独立AI交差点検：内部結合・注文ありLEFT JOINはいずれも複数注文で顧客行が増える。EXISTSは存在の真偽だけを外側行に対応させる。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-009",
+    "topic": "データベース・最大値と同率",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "scoreが90、90、70の3人について、最高点の人を全員取りたい。適切な条件はどれか。",
+    "options": {
+      "a": "score = (SELECT MAX(score) FROM result)",
+      "b": "ORDER BY score DESC LIMIT 1だけを使う",
+      "c": "score > (SELECT MAX(score) FROM result)",
+      "d": "score = (SELECT MIN(score) FROM result)"
+    },
+    "answer": "a",
+    "explanation_ja": "最高値90との等値比較は該当する2人を返す。LIMIT 1では同点首位の一方を失い、最大値より大きい点数は存在しない。",
+    "explanation_zh": "与MAX(score)=90比较能选出两名并列第一。LIMIT 1只取一人，严格大于最大值无结果，MIN则选最低分。",
+    "reference_urls": [
+      "https://www.sqlite.org/lang_select.html",
+      "https://www.sqlite.org/lang_aggfunc.html"
+    ],
+    "review_notes": "3行の具体的な反例で誤答を検証できる。問題は最初の1人ではなく全首位者を要求し、NULL点数は対象例に存在しない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-010",
+    "topic": "データベース・複合一意制約",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "予約表に同じ部屋・同じ開始時刻の予約を二重登録させたくない。ただし一つの部屋を別時刻に使え、別室を同時刻に使える。両列はNOT NULLである。適切な制約はどれか。",
+    "options": {
+      "a": "start_at単独をUNIQUEにする",
+      "b": "UNIQUE(room_id, start_at)",
+      "c": "両列の重複を自由に認める",
+      "d": "room_id単独をUNIQUEにする"
+    },
+    "answer": "b",
+    "explanation_ja": "二列の組合せを一意にすれば、禁止する部屋と時刻の同時一致だけを拒否する。各列単独の一意制約は許可すべき予約も拒む。",
+    "explanation_zh": "对房间ID与开始时间的组合加唯一约束，只禁止同房间同时间。单列唯一会误禁止同房间不同时间或不同房间同时间。",
+    "reference_urls": [
+      "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    ],
+    "review_notes": "時間帯の重なり一般は扱わず開始時刻一致だけが要件。NOT NULLでNULL例外を排除し、三つの誤答は過剰制約または未制約となる。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-011",
+    "topic": "データベース・推移的従属",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "社員表(社員番号,部署番号,部署名)で、社員番号が主キー、部署番号から部署名が一意に決まる。部署名変更時の多行更新を避ける分解はどれか。",
+    "options": {
+      "a": "社員表に部署名の索引だけを追加する",
+      "b": "部署番号を削除して部署名を社員ごとに繰り返し保持する",
+      "c": "社員(社員番号,部署番号)と部署(部署番号,部署名)に分ける",
+      "d": "社員表を部署名順に並べ替え、列構成はそのままにする"
+    },
+    "answer": "c",
+    "explanation_ja": "部署の属性を部署表へ分けると部署名を一箇所で管理できる。社員表は部署番号を通じて参照し、推移的な依存を分離する。",
+    "explanation_zh": "部门名依赖部门编号而非员工本身。拆出部门表后改名只更新一行，员工表通过部门编号关联，避免重复维护。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "社員番号→部署番号→部署名を明示した論理推導。誤答は同じ値の複製、識別子喪失、社員主キーの重複であり変更異常を解消しない。 独立AI交差点検：整列や索引は部署名の反復保存を除かない。部署名のみへの置換も変更対象行数を減らさない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-012",
+    "topic": "データベース・多対多の関連",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "学生は複数講座を履修し、講座にも複数学生が所属する。同じ学生が同じ講座を二重履修できないモデルとして適切なのはどれか。",
+    "options": {
+      "a": "学生表に講座名をカンマ区切りで一列保存する",
+      "b": "学生IDだけを履修表の主キーにする",
+      "c": "講座表に学生IDを一つだけ保存する",
+      "d": "履修(学生ID,講座ID)を作り、この組を主キーにする"
+    },
+    "answer": "d",
+    "explanation_ja": "関連を独立した履修表にし、二つのIDを参照させる。複合主キーが同じ組の重複を防ぎ、多対多の関係も表現できる。",
+    "explanation_zh": "建立学生与课程的关联表，组合主键阻止重复选课，同时允许一个学生多门课、一门课多个学生。",
+    "reference_urls": [
+      "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    ],
+    "review_notes": "単一学生/単一講座キーでは片側が一件に制限される。カンマ区切り列は個別の参照整合性や重複制約を直接表現しにくい。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-013",
+    "topic": "データベース・ビューと列公開",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "業務アプリには社員番号と氏名だけを見せたい。元の社員表には給与もある。DB権限を適切に設定する前提で、公開する列を限定する仕組みはどれか。",
+    "options": {
+      "a": "全列を返すビューを作り、画面だけ給与を非表示にする",
+      "b": "必要な二列を選択したビューを公開する",
+      "c": "元表への全列参照権限を残したまま給与列の別名を変える",
+      "d": "給与列を含むSELECT *を返し、クライアントで値を捨てる"
+    },
+    "answer": "b",
+    "explanation_ja": "ビューの投影で公開列を限定し、利用者に元表への権限を与えなければ不要列の直接参照を抑えられる。画面上の隠蔽だけでは不十分である。",
+    "explanation_zh": "用只含员工号和姓名的视图配合数据库权限控制，减少暴露列。视觉隐藏或改列名并不能限制实际数据访问。",
+    "reference_urls": [
+      "https://www.sqlite.org/lang_createview.html",
+      "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    ],
+    "review_notes": "ビューだけで全権限を無効化できるとは主張せず元表権限を制限する前提。残りは表示/命名変更であり給与データの取得を防がない。 独立AI交差点検：表示での削除・列の別名・クライアント破棄はいずれも取得可能な給与列を減らさない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-014",
+    "topic": "データベース・在庫の原子的更新",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "idが主キーの在庫表で、残数1個の商品を二人が同時購入しようとする。単一SQLの実行は原子的である。売越しを防ぎ、購入成立を更新行数で確認する方法はどれか。",
+    "options": {
+      "a": "常に購入成立として後で負の在庫を許可する",
+      "b": "UPDATE stock SET qty=qty-1 WHERE id=? AND qty>=1 を実行し更新1行なら成立とする",
+      "c": "在庫確認を画面表示時の一回だけにする",
+      "d": "在庫を別々に読んでから各自qty=0を保存する"
+    },
+    "answer": "b",
+    "explanation_ja": "条件付き減算を一つの原子的更新に含めると、先の更新後に残数0となり後の更新は対象外になる。更新件数で成功を区別できる。",
+    "explanation_zh": "把检查与减库存合并为原子SQL。第一个事务更新后库存变0，第二个更新影响0行，应判定售罄，不能仅靠旧快照。",
+    "reference_urls": [
+      "https://www.postgresql.org/docs/current/transaction-iso.html"
+    ],
+    "review_notes": "1個/2要求という競合を推演。別読取後の同値保存は二人を成立させ得る。画面確認は時間差があり、負数許容は要件違反。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-015",
+    "topic": "データベース・欠損とゼロ",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "amountがNOT NULLの売上表を集計する。対象0行のSUM(amount)はNULLを返すDBで、その場合だけ画面に0を表示したい。適切な式はどれか。",
+    "options": {
+      "a": "SUM(amount)+NULL",
+      "b": "COUNT(amount)を売上金額として表示する",
+      "c": "常に0を表示して集計を行わない",
+      "d": "COALESCE(SUM(amount),0)"
+    },
+    "answer": "d",
+    "explanation_ja": "COALESCEは最初の非NULL値を返す。合計が存在すればその値、存在せずNULLなら0となり、件数と金額を混同しない。",
+    "explanation_zh": "COALESCE保留非NULL的汇总值，仅在空集合产生NULL时用0替代。加NULL仍是NULL，COUNT是数量而非金额。",
+    "reference_urls": [
+      "https://www.sqlite.org/lang_aggfunc.html",
+      "https://www.sqlite.org/lang_expr.html"
+    ],
+    "review_notes": "空集合のSUM仕様を明示し製品差を避けた。金額100の1行ならCOUNT=1で誤り、常時0では実売上を失う反例がある。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-016",
+    "topic": "データベース・複合索引の順序",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "B木索引を部署番号、入社日の順に並べる。特定部署のある期間の社員を探すとき、索引順序を直接利用しやすい条件はどれか。",
+    "options": {
+      "a": "入社日の月だけを取り出し、部署番号を条件に含めない",
+      "b": "部署番号を等値、入社日を範囲で絞る",
+      "c": "部署番号を指定せず、索引にない氏名だけを部分一致で調べる",
+      "d": "部署番号と入社日を文字列連結した値だけに任意の部分一致を使う"
+    },
+    "answer": "b",
+    "explanation_ja": "先頭の部署番号を固定すると、その部署内で入社日が連続して並ぶため期間範囲を探しやすい。実際の利用可否や費用は実行計画でも確認する。",
+    "explanation_zh": "先确定索引第一列的部门，再利用第二列入职日期的有序区间进行查找。是否采用索引仍由具体执行计划决定。",
+    "reference_urls": [
+      "https://www.postgresql.org/docs/current/indexes-multicolumn.html"
+    ],
+    "review_notes": "速度を無条件保証せず並び順との適合だけを問う。条件なしは選択性がなく、画像変換や氏名操作は提示索引の列順を直接利用しない。 独立AI交差点検：先頭列の等値によって部署内の第2列の連続範囲へ限定する。関数化や別列条件はこの二列の並びを直接使う条件ではない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-017",
+    "topic": "データベース・索引更新費用",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "照会の少ない履歴表に十個の二次索引を追加したら、大量INSERTが遅くなった。説明として最も妥当なのはどれか。",
+    "options": {
+      "a": "索引を追加するとINSERTでも全既存行の値が必ず更新される",
+      "b": "二次索引は照会時だけ作られINSERTでは維持されない",
+      "c": "行追加時に各索引のエントリも維持する費用が増えた",
+      "d": "索引が増えるほどINSERTで更新する構造は必ず少なくなる"
+    },
+    "answer": "c",
+    "explanation_ja": "索引は検索を助ける一方、挿入・削除・対象列更新で保守が必要になる。利用頻度と更新負荷を測って必要な索引を選ぶ。",
+    "explanation_zh": "新增行时还要维护多个索引，因此写入成本和存储量通常增加。应结合查询收益与写入负担决定索引数量。",
+    "reference_urls": [
+      "https://www.postgresql.org/docs/current/indexes-multicolumn.html"
+    ],
+    "review_notes": "原因の一例として索引保守を提示し全遅延を断定しない。他案のNULL化・無関係・必ず省容量は索引の通常動作と矛盾する。 独立AI交差点検：追加行の索引エントリ保守が原因候補。全既存行の必須更新は過大で、索引が書込みと無関係又は更新対象を減らすとの説明も誤り。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-018",
+    "topic": "データベース・未コミット読取",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "処理T1が残高を仮更新した後、処理T2がその値を読み、最後にT1がロールバックした。T2が読んだ現象はどれか。",
+    "options": {
+      "a": "デッドロック",
+      "b": "ノンリピータブルリード",
+      "c": "ファントムリード",
+      "d": "ダーティリード"
+    },
+    "answer": "d",
+    "explanation_ja": "他のトランザクションが確定していない変更を読むのがダーティリードである。後から取り消された値を業務判断に使う危険がある。",
+    "explanation_zh": "T2读到了T1尚未提交、后来回滚的数据，这就是脏读。它与压缩、主键生成或仅仅读取已提交数据无关。",
+    "reference_urls": [
+      "https://www.postgresql.org/docs/current/transaction-iso.html"
+    ],
+    "review_notes": "未コミットという時点と後のrollbackを明記。同一行再読取差分を示す必要はなく、他の現象の定義と混同しない。 独立AI交差点検：同一行の再読取差や集合への追加は示されておらず、待ちの循環もない。他者の未確定値を読んだ点がダーティリードの定義。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-019",
+    "topic": "データベース・書込みスキュー",
+    "syllabus_area": "データベース",
+    "difficulty": "advanced",
+    "prompt": "当番は最低1人必要で、AとBが別行に「当番中」と記録される。両処理が同じ過去の状態を読み、それぞれ相手が当番だと判断して自分の行だけを解除した。両方コミットできたときの問題はどれか。",
+    "options": {
+      "a": "別の行を更新するので複数行にまたがる業務条件も必ず維持される",
+      "b": "同じ行への書込みの衝突だけで必ず片方が取り消される",
+      "c": "異なる行の更新でも、当番が最低1人という複数行の条件が破れる",
+      "d": "片方が他方と同じ残高を上書きするロストアップデートだけが起きる"
+    },
+    "answer": "c",
+    "explanation_ja": "各行の書込み衝突がなくても、二行を横断する制約は破れる。直列化可能な制御や共通資源のロックなどで全体条件を守る必要がある。",
+    "explanation_zh": "两个事务各改不同的行也可能同时撤岗，最后无人值班。这是跨行约束的写偏差，单行无冲突不等于全局一致。",
+    "reference_urls": [
+      "https://www.postgresql.org/docs/current/transaction-iso.html"
+    ],
+    "review_notes": "両処理が古い2名当番を見てそれぞれ0へ変える具体例。主キー重複や行削除はなく、条件違反だけが必然する。 独立AI交差点検：提示例では更新行が異なり、同一行の上書きではない。両commitという前提の下で横断制約が破れる。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-020",
+    "topic": "データベース・ログ先行書込み",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "障害復旧用ログを使うDBで、変更済みデータページを永続化する前に対応ログを永続化する主な狙いはどれか。",
+    "options": {
+      "a": "ログの永続化を省き、主記憶だけに復旧記録を置く",
+      "b": "データとログのどちらが先に永続化されても常に同じ復旧保証になる",
+      "c": "障害後の復旧に必要な変更記録が先に残るようにする",
+      "d": "ログより先にページを保存し、必要な復旧記録は後で推測する"
+    },
+    "answer": "c",
+    "explanation_ja": "データだけが先に残り対応する復旧情報がない状態を避ける。復旧方式に応じてログとコミット状態に基づき必要な処理を行う。",
+    "explanation_zh": "先持久化日志，确保数据页落盘前恢复所需信息已经存在。实际恢复步骤由日志方案和事务提交状态决定。",
+    "reference_urls": [
+      "https://www.postgresql.org/docs/current/wal-intro.html"
+    ],
+    "review_notes": "WALの順序の論理を問う。先行記録から全読取禁止や無ログは導けず、主キー表現とも無関係。大綱は領域根拠、解説は復旧条件からの推論。 独立AI交差点検：順序が逆又はログが揮発のみだと、保存済みデータに対応する復旧根拠を失い得る。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-021",
+    "topic": "データベース・非同期複製",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "注文確定は主DBで成功したが、直後に非同期レプリカから読むと注文が見つからなかった。最初に考えるべき原因はどれか。",
+    "options": {
+      "a": "複製の反映が読取りに追い付いていない",
+      "b": "非同期複製では確定した注文は仕様上永久に複製されない",
+      "c": "主DBで確定すれば非同期レプリカにも同時反映済みと保証される",
+      "d": "レプリカへのSELECTが主DBの注文をロールバックした"
+    },
+    "answer": "a",
+    "explanation_ja": "非同期複製には反映遅延があり得る。直後の読取り一貫性が必要なら主DBへ読む等、要件に合った経路を選ぶ。",
+    "explanation_zh": "异步副本可能暂时落后于主库。需要写后立即读到自己订单时，可选择主库读取等能满足一致性的策略。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "非同期という明示前提から遅延が可能。必ず同期済みという誤答は前提と矛盾し、通常SELECTは削除や全体rollbackを行わない。 独立AI交差点検：非同期とは常に欠落する意味でも同時反映する意味でもない。読み取りが主DBの確定を取り消すとの動作はない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-022",
+    "topic": "データベース・ページ送り",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "新しい行が先頭へ追加される一覧を created_at DESC, id DESC で表示する。idは一意で、両列はNULLでなく変更されない。前ページ末尾の二値をカーソルにし、その後ろだけを読む利点はどれか。",
+    "options": {
+      "a": "並べ替え条件が不要になる",
+      "b": "どのような更新・削除があっても完全な同一スナップショットになる",
+      "c": "idの一意性が不要になる",
+      "d": "先頭への追加で位置番号がずれても、同じ末尾を基準に続きを取得できる"
+    },
+    "answer": "d",
+    "explanation_ja": "位置OFFSETでは追加で境界がずれる。安定した一意順序の値を使うカーソルは追加による位置ずれを抑えるが、別途スナップショット保証まで与えない。",
+    "explanation_zh": "基于最后一条的排序键继续读取，可减轻顶部插入导致OFFSET偏移的问题。但这不自动保证整个翻页过程使用同一快照。",
+    "reference_urls": [
+      "https://www.sqlite.org/lang_select.html"
+    ],
+    "review_notes": "並び順が二値で一意という前提。更新/削除の全面保証、ORDER BY不要、識別子不要は過剰な主張として排除した。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-023",
+    "topic": "データベース・セーブポイント",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "一つのトランザクション内で作業Aを終えSAVEPOINT sを置き、作業Bだけ失敗した。Bを取り消し、Aを保持して続行したいときの操作はどれか。",
+    "options": {
+      "a": "全トランザクションをROLLBACKする",
+      "b": "ROLLBACK TO s",
+      "c": "RELEASE sを行えばBだけが自動的に取り消される",
+      "d": "新しいSAVEPOINTをBの後に置けばBが自動的に取り消される"
+    },
+    "answer": "b",
+    "explanation_ja": "セーブポイントへのロールバックはその後の変更を戻す。トランザクション開始前へ戻す全体rollbackとは保持範囲が異なる。",
+    "explanation_zh": "回滚到保存点只撤销其后的B，保留之前的A。整个事务回滚会把A也取消，初始化数据库更不符合局部恢复需求。",
+    "reference_urls": [
+      "https://www.sqlite.org/lang_savepoint.html"
+    ],
+    "review_notes": "設問がSAVEPOINT対応DBと有効なsを前提。全rollbackのA喪失、無条件commitの誤り、初期化のデータ喪失を区別する。 独立AI交差点検：RELEASEは保存点を除く操作でBの取消しではない。B後の保存点も過去変更を戻さず、全rollbackはAも失う。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-024",
+    "topic": "データベース・一意キーと再送",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "決済通知は同じ通知IDで複数回届くことがある。通知処理済み表と残高更新を同一トランザクションにする。二重反映を防ぐ鍵となる制約はどれか。",
+    "options": {
+      "a": "処理済み表の通知IDを一意にする",
+      "b": "通知ごとに新しい乱数IDへ置き換える",
+      "c": "到着時刻だけを一意にする",
+      "d": "通知本文の長さを常に同じにする"
+    },
+    "answer": "a",
+    "explanation_ja": "同じ通知IDの登録を一度だけ成功させ、その成功と残高更新を原子的に扱う。再送でIDを変えると同一処理であることを判定できない。",
+    "explanation_zh": "用稳定的通知ID做唯一键，并将去重记录与余额更新放在同一事务。重复通知不能再次插入，从而避免重复记账。",
+    "reference_urls": [
+      "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    ],
+    "review_notes": "到着時刻は再送ごとに変わる。長さは同一性を示さず、乱数化は同一IDの重複検出を壊す。別々のトランザクションでも十分とは述べない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-025",
+    "topic": "データベース・参照列の必須性",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "注文には必ず既存顧客が必要である。customer_idに外部キーだけを設定したがNULL行が登録できた。追加すべき制約はどれか。",
+    "options": {
+      "a": "customer_idにDEFAULT 0だけを追加する",
+      "b": "customer_idのNOT NULL",
+      "c": "customer_idにUNIQUEだけを追加する",
+      "d": "customer_idにCHECK(customer_id>=0)だけを追加する"
+    },
+    "answer": "b",
+    "explanation_ja": "外部キーは非NULL値が参照先に存在すること等を制御する。NULLを許さない要件にはNOT NULLを併用する。",
+    "explanation_zh": "外键约束与必填是不同要求。要确保每笔订单都有客户，除了引用现存客户的外键，还应对customer_id加NOT NULL。",
+    "reference_urls": [
+      "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    ],
+    "review_notes": "一般的な単列外部キーのNULL許容を前提。色・行削除・並べ替えはいずれも列の必須性を表さず、外部キーだけで十分という誤認を避けた。 独立AI交差点検：一意性・デフォルト・NULLがUNKNOWNになる比較だけでは明示的なNULLを禁止できない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-026",
+    "topic": "データベース・CHECKのNULL評価",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "SQL標準の三値論理に従い、CHECKがFALSEだけを拒否するDBを使う。price>=0のCHECKだけでは、priceが必ず入力済みで非負となるか。",
+    "options": {
+      "a": "必ずなる。NULL>=0はFALSEだからである",
+      "b": "ならないのでUNIQUEだけを付ければNULLも必ず拒否できる",
+      "c": "ならない。NULLを拒むにはNOT NULLも必要である",
+      "d": "必ずなる。CHECKは値を0へ自動変換する"
+    },
+    "answer": "c",
+    "explanation_ja": "NULLとの比較はUNKNOWNで、設問のCHECKはそれを拒否しない。非負条件と非NULL条件はそれぞれ明示する。",
+    "explanation_zh": "NULL>=0的结果是UNKNOWN，题设CHECK仅拒绝FALSE，因此还需要NOT NULL。CHECK不会自动把缺失值填成零。",
+    "reference_urls": [
+      "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    ],
+    "review_notes": "DBのCHECK仕様を明示し実装差を避ける。UNKNOWN/FALSEの混同、自動補完の誤解、無関係な主キー削除を区別する。 独立AI交差点検：列の非NULL要件はNOT NULLで表現する。UNIQUEは存在必須とは別の制約。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-027",
+    "topic": "データベース・履歴価格",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "注文時の単価を再現する必要があるが、商品マスタ価格は毎月変わる。明細設計で適切なのはどれか。",
+    "options": {
+      "a": "過去請求も常に現在のマスタ価格で再計算する",
+      "b": "価格改定のたびに過去の注文日時を書き換える",
+      "c": "注文時に確定した単価を明細へ記録する",
+      "d": "注文数だけ記録し単価を保存しない"
+    },
+    "answer": "c",
+    "explanation_ja": "取引時点の単価は現在の商品属性とは意味が異なる。明細へ確定価格を残せば、価格改定後も当時の請求を再現できる。",
+    "explanation_zh": "成交价是交易发生时的事实，不等于当前商品价格。保存订单时确定的单价，可在以后调价后正确还原历史账单。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "履歴再現という要件から導く。現在価格再計算と単価欠落では当時額が失われ、注文日時の改変は監査事実を壊す。正規化の機械適用を避けた。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-028",
+    "topic": "データベース・集合の直積",
+    "syllabus_area": "データベース",
+    "difficulty": "basic",
+    "prompt": "重複のない色3行とサイズ2行から、全ての色・サイズ組合せを作る。CROSS JOINの結果行数はどれか。",
+    "options": {
+      "a": "3",
+      "b": "6",
+      "c": "2",
+      "d": "5"
+    },
+    "answer": "b",
+    "explanation_ja": "直積では各色に各サイズを組み合わせる。したがって3×2=6行であり、行数の加算ではない。",
+    "explanation_zh": "每种颜色与两种尺寸各组合一次，因此共有3×2=6行。直积不是把两张表的行数相加。",
+    "reference_urls": [
+      "https://www.sqlite.org/lang_select.html"
+    ],
+    "review_notes": "全組合せを(色1,サイズ1/2),(色2,1/2),(色3,1/2)と列挙可能。5は和、3と2は一方だけを数えた誤り。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-029",
+    "topic": "データベース・分析用集計の鮮度",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "毎晩更新する売上集計表を朝の画面で使う。営業担当が当日朝の売上も即座に見たいと言った。最初に確認する設計上の差はどれか。",
+    "options": {
+      "a": "集計表の更新時点と利用者が求めるデータ鮮度",
+      "b": "画面に表示する金額の小数桁数だけ",
+      "c": "集計表の行の並び順だけ",
+      "d": "売上列の別名の付け方だけ"
+    },
+    "answer": "a",
+    "explanation_ja": "事前集計には更新頻度に応じた遅延がある。即時性が必要なら更新方式や参照経路を見直す。表示装飾で更新時点は変わらない。",
+    "explanation_zh": "夜间汇总表天然不含次日新交易，应先确认刷新频率能否满足实时性需求，再调整更新或查询设计。界面颜色无法修复数据滞后。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "原因を性能不足と断定せず更新時点の差を問う。他の三項目は売上反映時刻を変えず、鮮度要件の解決にならない。 独立AI交差点検：並び・表示精度・別名は新しい売上が集計表へ入る時刻を変えない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-030",
+    "topic": "データベース・実行計画と根拠",
+    "syllabus_area": "データベース",
+    "difficulty": "standard",
+    "prompt": "特定SQLの遅さを改善したい。索引をむやみに追加する前に確認する情報として最も直接的なのはどれか。",
+    "options": {
+      "a": "問い合わせと無関係な画面の描画時間だけ",
+      "b": "SQL文に現れるキーワードの個数だけ",
+      "c": "SQLが使わない表の索引数だけ",
+      "d": "実行計画と実測した行数・時間"
+    },
+    "answer": "d",
+    "explanation_ja": "実行計画で走査や結合の方法を把握し、実測との差や読み過ぎを調べると改善箇所の根拠を得られる。索引追加にも更新費用がある。",
+    "explanation_zh": "先检查执行计划及实际扫描行数、耗时，才能定位扫描过多或连接方式等原因，而非无依据增加索引。",
+    "reference_urls": [
+      "https://www.postgresql.org/docs/current/using-explain.html"
+    ],
+    "review_notes": "設計選択の診断情報を問う独立ケース。実行計画のみで速度を保証するとは言わず実測も要求。残る選択肢はDB処理費用を説明しない。 独立AI交差点検：対象SQLの実行根拠が必要であり、字数や無関係な索引・画面測定だけでは走査・結合費用を診断できない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-031",
+    "topic": "ソフトウェア・仮想アドレス空間",
+    "syllabus_area": "ソフトウェア",
+    "difficulty": "standard",
+    "prompt": "二つのプロセスが同じ仮想アドレス0x1000を使っても、互いの変数を上書きしない。一般的な仮想記憶OSで、その理由となる仕組みはどれか。",
+    "options": {
+      "a": "仮想アドレスは必ず全プロセスで一対一に同じ物理位置へ対応する",
+      "b": "仮想アドレスが同じなら共有メモリ設定なしでも同じ変数になる",
+      "c": "プロセスごとの対応表で別の物理ページへ変換できる",
+      "d": "同じ変数名の領域だけをOSが文字列比較で分離する"
+    },
+    "answer": "c",
+    "explanation_ja": "仮想アドレスはアドレス空間と組み合わせて解釈される。同じ数値でもページ表の対応が異なれば物理位置は異なる。",
+    "explanation_zh": "同一个虚拟地址在不同进程的页表中可映射到不同物理页。地址数字相同不意味着共享变量；程序变量名不参与CPU的地址翻译。",
+    "reference_urls": [
+      "https://docs.kernel.org/admin-guide/mm/concepts.html"
+    ],
+    "review_notes": "独立アドレス空間という通常の前提を置き、明示的な共有メモリは対象外。変数名での解決や仮想記憶への書込み禁止は誤り。 独立AI交差点検：仮想アドレス値だけでは物理位置が決まらず、アドレス空間ごとの変換が関係する。変数名での分離ではない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-032",
+    "topic": "ソフトウェア・コピーオンライト",
+    "syllabus_area": "ソフトウェア",
+    "difficulty": "standard",
+    "prompt": "同じ内容のページを複数プロセスが読み取り専用で共有し、一方が書き込む時だけそのプロセス用の複製を作る方式の効果はどれか。",
+    "options": {
+      "a": "共有を始める前に全プロセスへ常に全ページを複製する",
+      "b": "読むだけでも必ず毎回全ページを別に複製する",
+      "c": "一方が書くと共有元も必ず同じ内容に変更する",
+      "d": "書込みがない間は不要な複製を避けられる"
+    },
+    "answer": "d",
+    "explanation_ja": "コピーオンライトは変更が必要になるまで同じ内容を共有する。書込む側へ別コピーを用意して、他プロセスの見え方を保てる。",
+    "explanation_zh": "写时复制让未修改页面保持共享，只在需要写入时创建私有副本，节约不必要的初始复制，同时保留其他进程的数据视图。",
+    "reference_urls": [
+      "https://docs.kernel.org/admin-guide/mm/concepts.html"
+    ],
+    "review_notes": "方式を題干で定義したので製品固有実装に依存しない。同時変更は分離を壊し、常時三重保存や読取削除は定義に反する。 独立AI交差点検：書込み時にだけ複製する定義なので、共有元の同時変更・前もって全複製・読取ごとの複製は方式に合わない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-033",
+    "topic": "コンピュータ構成要素・ページ内変位",
+    "syllabus_area": "コンピュータ構成要素",
+    "difficulty": "basic",
+    "prompt": "ページサイズを4KiBとし、アドレスの下位ビットをページ内変位に使う。変位を表すビット数はいくつか。1KiB=1024バイト、1バイト単位のアドレスとする。",
+    "options": {
+      "a": "12ビット",
+      "b": "4ビット",
+      "c": "32ビット",
+      "d": "10ビット"
+    },
+    "answer": "a",
+    "explanation_ja": "4KiB=4096=2^12バイトなので、ページ内の全位置を区別するのに12ビット必要である。ページ番号の幅とは別である。",
+    "explanation_zh": "4KiB等于4096字节，即2的12次方。按字节寻址时，需要12位表示页内偏移，不能把4KiB的数字4直接当位数。",
+    "reference_urls": [
+      "https://docs.kernel.org/admin-guide/mm/concepts.html"
+    ],
+    "review_notes": "0から4095まで4096通りを表現する最小幅を計算。10ビットは1KiB、4ビットは16通り、32ビットは全アドレス幅との混同。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-034",
+    "topic": "ソフトウェア・TLBミスと主記憶常駐",
+    "syllabus_area": "ソフトウェア",
+    "difficulty": "standard",
+    "prompt": "アドレス変換キャッシュに対象ページの対応がなかったが、ページ表ではそのページは主記憶に常駐していた。必ず必要とはいえない処理はどれか。",
+    "options": {
+      "a": "得た変換情報を使ってアクセスする",
+      "b": "外部記憶から対象ページの内容を読み込む",
+      "c": "ページ表の対応を確認する",
+      "d": "物理アドレスを求める"
+    },
+    "answer": "b",
+    "explanation_ja": "変換情報のキャッシュミスだけではページ内容の不在を意味しない。常駐ページならディスクからの読込みは不要である。",
+    "explanation_zh": "TLB未命中仅表示没有缓存地址映射，不等于页面不在内存。页表显示驻留时，通常无需从外存读取页面内容。",
+    "reference_urls": [
+      "https://docs.kernel.org/admin-guide/mm/concepts.html"
+    ],
+    "review_notes": "常駐を明示してページフォールトとの混同を排除。キャッシュ補充の実装細部は問わず、アドレス決定に必要な対応参照との違いを問う。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-035",
+    "topic": "ソフトウェア・置換と局所性",
+    "syllabus_area": "ソフトウェア",
+    "difficulty": "standard",
+    "prompt": "三つのページ枠があり、最初は空である。参照順A,B,C,A,DでLRU置換を行うとき、Dを入れるため追い出すページはどれか。",
+    "options": {
+      "a": "D",
+      "b": "C",
+      "c": "B",
+      "d": "A"
+    },
+    "answer": "c",
+    "explanation_ja": "直前の利用時点はAが4番目、Cが3番目、Bが2番目である。最も長く使われていないBを追い出す。",
+    "explanation_zh": "LRU根据最近使用时间，而非最初装入时间。访问A后，B成为最久未访问页面，所以加载D时替换B。",
+    "reference_urls": [
+      "https://docs.kernel.org/admin-guide/mm/concepts.html"
+    ],
+    "review_notes": "参照列を一回だけ定義し実際の最終位置で独立追跡。AはFIFOとの混同、Cは直前順の誤り、Dはまだ枠に入っていない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-036",
+    "topic": "ソフトウェア・内部断片化",
+    "syllabus_area": "ソフトウェア",
+    "difficulty": "basic",
+    "prompt": "メモリは8KiBの固定ブロック単位で確保する。5KiBの要求を一つ満たしたとき、この割当て内部の未使用領域はどれだけか。",
+    "options": {
+      "a": "3KiB",
+      "b": "13KiB",
+      "c": "8KiB",
+      "d": "5KiB"
+    },
+    "answer": "a",
+    "explanation_ja": "割り当てた8KiBのうち使用する5KiBを引いた3KiBが内部断片化となる。別ブロック間に散在する空きの問題とは異なる。",
+    "explanation_zh": "申请5KiB但固定块分配了8KiB，块内剩下3KiB无法被该申请使用，这属于内部碎片，而不是块之间的外部碎片。",
+    "reference_urls": [
+      "https://docs.kernel.org/admin-guide/mm/concepts.html"
+    ],
+    "review_notes": "一件の割当てという前提。必要量5を無駄と数える誤答、全量8、和13を排除し差だけが成立する。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-037",
+    "topic": "ソフトウェア・スレッド共有",
+    "syllabus_area": "ソフトウェア",
+    "difficulty": "standard",
+    "prompt": "同一プロセスの二つのスレッドが同じヒープ上のカウンタを更新する。通常、それぞれ独立に持つものはどれか。",
+    "options": {
+      "a": "実行中の呼出し履歴を保持するスタック",
+      "b": "同じプロセスのグローバル変数領域",
+      "c": "同じプロセスの実行コード領域",
+      "d": "プロセスのヒープ全体"
+    },
+    "answer": "a",
+    "explanation_ja": "スレッドは通常それぞれの実行状態とスタックを持つが、同一プロセスのアドレス空間やヒープを共有するので同期が必要になる。",
+    "explanation_zh": "同一进程的线程通常共享堆和地址空间，但各自保存执行栈。共享计数器仍需同步，不能以为每个线程都有独立堆副本。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "一般的なOSスレッドを対象とし特殊な協調モデルを含めない。ヒープ/ディスク/利用者アカウントがスレッドごとに自動複製されるという誤解を排除。 独立AI交差点検：通常のスレッドはヒープ・コード・グローバル領域を共有し、実行スタックは個別である。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-038",
+    "topic": "ソフトウェア・読取変更書込み競合",
+    "syllabus_area": "ソフトウェア",
+    "difficulty": "standard",
+    "prompt": "共有値x=0に対して、二つのスレッドが読取・1加算・書戻しを各一回行う。両方が0を読んでから書き戻したとき、最終xとして起こり得る値はどれか。",
+    "options": {
+      "a": "必ず2",
+      "b": "必ず4",
+      "c": "1",
+      "d": "必ず0"
+    },
+    "answer": "c",
+    "explanation_ja": "両スレッドが各自0+1を計算して1を保存するため、後の書込みが前の書込みと同じ値になり一回分が失われる。",
+    "explanation_zh": "两个线程都先读到0，各算出1再写回，最终可能是1。这说明一次逻辑上的加一若分成读改写，不能自动保证原子性。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "実行順を明示したlost updateの追跡問題。1を書き込む操作しかなく0や4は残らず、2は原子的増分と誤認した場合の値。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-039",
+    "topic": "ソフトウェア・ロック解放経路",
+    "syllabus_area": "ソフトウェア",
+    "difficulty": "standard",
+    "prompt": "共有表をロックした後に例外が発生すると、後続処理がずっと待つ不具合がある。最も直接的な修正はどれか。",
+    "options": {
+      "a": "例外を記録するだけで解放は成功時に限定する",
+      "b": "待機側の確認頻度だけを増やす",
+      "c": "成功時だけ解放する現状を維持する",
+      "d": "正常・異常の両経路でロックを解放する構造にする"
+    },
+    "answer": "d",
+    "explanation_ja": "例外で解放処理を飛ばさないよう、finallyやスコープ終了時の資源解放を利用する。待ち表示の変更では保持中のロックは解放されない。",
+    "explanation_zh": "应保证正常结束和异常退出都会释放锁，例如使用finally或作用域资源管理。隐藏等待信息或改变量名不会解除锁。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "ロック保持が原因と観測済みという前提。finally自体の未実行など極端なプロセス停止は対象外。異常経路を保護する案のみ原因を除く。 独立AI交差点検：待機側の頻度やログだけでは保持中のロックを解放しない。例外経路の解放を保証する必要がある。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-040",
+    "topic": "ソフトウェア・資源取得順序",
+    "syllabus_area": "ソフトウェア",
+    "difficulty": "standard",
+    "prompt": "処理Aは資源Xを取ってYを待ち、処理BはYを取ってXを待つことがある。両処理の設計でこの循環待ちを防ぐ方針はどれか。",
+    "options": {
+      "a": "同じ二資源を使うが、AとBで取得順序を逆に統一する",
+      "b": "資源を保持したまま相手を無期限に待つ",
+      "c": "両処理の取得順序を実行ごとに独立してランダムにする",
+      "d": "どちらもXの後にYを取得する統一順序にする"
+    },
+    "answer": "d",
+    "explanation_ja": "全処理が同じ資源順序で取得すれば、Xを待つ処理がYを先に保持する循環を作れなくなる。単に待ち続けることでは解消しない。",
+    "explanation_zh": "统一按X再Y的顺序申请资源，能够破坏题设的循环等待。无限等待或永不释放会加剧问题，随机改名也不会改变依赖顺序。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "二資源かつ全取得箇所が順序を守る前提を明示的に使用。あらゆる障害の防止ではなく、この循環待ちを防ぐという範囲に限定。 独立AI交差点検：両方で同じ全順序を守ることが要点。独立乱択や逆順では循環が残り、無期限待ちは予防にならない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-041",
+    "topic": "ソフトウェア・優先度逆転",
+    "syllabus_area": "ソフトウェア",
+    "difficulty": "advanced",
+    "prompt": "低優先度Lがロックを持ち、高優先度Hがそれを待つ間、中優先度MがLより先に動き続ける。Hの待ちを短くする代表的な対策はどれか。",
+    "options": {
+      "a": "ロックを保持するLに、解放するまでHの優先度を一時的に継承させる",
+      "b": "Mの優先度だけをHより高くする",
+      "c": "Lのロックを強制解放し、保護中データの更新を途中で打ち切る",
+      "d": "待っているHだけの優先度をさらに上げ、Lは低いままにする"
+    },
+    "answer": "a",
+    "explanation_ja": "優先度継承により、Hを待たせるLがMに妨げられず進める。保護区間を終えれば通常の優先度へ戻す。",
+    "explanation_zh": "优先级继承暂时提高锁持有者L的优先级，使它能尽快释放H所需的锁；释放后再恢复原优先级，避免中优先级持续干扰。",
+    "reference_urls": [
+      "https://docs.kernel.org/locking/rt-mutex.html"
+    ],
+    "review_notes": "L/H/Mの依存関係を具体化した。優先度継承はデッドロック全般を解くと主張しない。他案はHの待ちの原因を除かない。 独立AI交差点検：待ち手Hだけを上げてもロック所有者Lは進めない。M増強は悪化し、無条件の強制解放は整合性を壊す。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-042",
+    "topic": "ソフトウェア・飢餓とエージング",
+    "syllabus_area": "ソフトウェア",
+    "difficulty": "standard",
+    "prompt": "短い仕事だけを優先し続けるスケジューラで、長い仕事がいつまでも実行されない。長時間待った仕事の優先度を段階的に上げる方法の狙いはどれか。",
+    "options": {
+      "a": "各仕事の待ち時間を測定対象から外す",
+      "b": "特定の仕事が永久に後回しになる飢餓を抑える",
+      "c": "長い仕事の必要CPU時間そのものを必ず短くする",
+      "d": "一度実行を始めた仕事は永久にCPUを占有させる"
+    },
+    "answer": "b",
+    "explanation_ja": "待ち時間に応じた優先度上昇は、後回しの仕事にも実行機会を与えるための対策である。仕事そのものの計算量は変えない。",
+    "explanation_zh": "老化机制随着等待时间增加提升优先级，让长期等待的任务获得运行机会。它不会把实际计算需求变成零，也不是丢弃任务。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "待ち時間の不公平と必要実行時間を区別。短い仕事のみ受付は前提の長い仕事を処理できず、削除は完遂要件を満たさない。 独立AI交差点検：エージングは実行機会の公平性の調整であり、必要仕事量の短縮や無期限占有・測定停止ではない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-043",
+    "topic": "ソフトウェア・プリエンプション",
+    "syllabus_area": "ソフトウェア",
+    "difficulty": "standard",
+    "prompt": "実行中のプログラムが自発的に制御を返さなくても、タイマ割込みでOSが別のプログラムへCPUを切り替えられる方式はどれか。",
+    "options": {
+      "a": "実行中の仕事が終了するまで切り替えない非プリエンプティブ方式",
+      "b": "主記憶と外部記憶の間でページを移すページング方式",
+      "c": "プリエンプティブなスケジューリング",
+      "d": "自発的に制御を返すことだけに依存する協調方式"
+    },
+    "answer": "c",
+    "explanation_ja": "プリエンプションはOS等が実行を中断してCPUを他へ割り当てる仕組みである。自発的譲渡のみの方式とは異なる。",
+    "explanation_zh": "抢占式调度允许OS通过定时器等机制中断当前任务并切换CPU。协作式调度则依赖程序主动让出执行权。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "タイマ割込みで強制切替という動作定義を明示。CPU切替とメモリ容量を混同させず、終了まで占有や協調方式は条件に合わない。 独立AI交差点検：強制中断で切替える点を明確化。自発的譲渡や終了待ちを前提とする選択肢はタイマによる切替えに当たらない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-044",
+    "topic": "システム構成要素・応答時間の上限",
+    "syllabus_area": "システム構成要素",
+    "difficulty": "standard",
+    "prompt": "機器の制御イベントには10ms以内の処理開始が必要である。平均開始時間は2msでも、一部が50msになる実装をどう評価するのが適切か。",
+    "options": {
+      "a": "平均が小さくても指定された最悪側の時間要件は満たさない",
+      "b": "50msが少数であれば、全件期限という仕様でも無条件に許容できる",
+      "c": "平均2msなら全イベントに対する10ms期限も保証できる",
+      "d": "単位時間の処理件数が多ければ一件の開始期限は評価しなくてよい"
+    },
+    "answer": "a",
+    "explanation_ja": "期限の要件は平均値とは別である。10msを超える開始が起きる以上、全イベントに対する期限保証はできていない。",
+    "explanation_zh": "每个事件都要求10ms内开始时，平均2ms不能抵消个别50ms延迟。必须检查最坏或规定比例的时延指标是否满足约束。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "全イベントの開始期限という前提を明確化。平均、単位の見せ方、処理量の大小はいずれも一件の期限超過を消せない。 独立AI交差点検：全件に対する開始期限と平均・処理量を分離し、稀な遅延を要件外として除外しない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-045",
+    "topic": "ソフトウェア・メッセージ所有権",
+    "syllabus_area": "ソフトウェア",
+    "difficulty": "standard",
+    "prompt": "二つの処理が可変バッファを共有し、一方の変更中に他方が読んで不整合になる。送信時に整合した内容の独立コピーを作り、受信側だけがそのコピーを所有する設計の効果はどれか。",
+    "options": {
+      "a": "送信後の元バッファ変更が受信側の複製を直接変えなくなる",
+      "b": "コピー後も全バイトが必ず同じ物理位置を共有する",
+      "c": "コピー費用がどんなサイズでも必ずゼロになる",
+      "d": "通信順序の問題を全て自動解決する"
+    },
+    "answer": "a",
+    "explanation_ja": "所有権を分離した独立コピーなら元と複製の書込み競合を避けられる。一方、コピー費用やメッセージ順序は別に検討する。",
+    "explanation_zh": "独立副本能隔离发送端后续修改，降低共享可变数据竞争。但仍有复制成本，也不自动保证消息顺序或业务一致性。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "深い独立コピーを題干で想定。共有位置・無条件ゼロ費用は矛盾し、順序保証は所有権分離からは導けない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-046",
+    "topic": "コンピュータ構成要素・ポーリングと割込み",
+    "syllabus_area": "コンピュータ構成要素",
+    "difficulty": "standard",
+    "prompt": "低頻度で完了するI/Oを、CPUが短い間隔で確認し続け多くの時間を消費している。完了時に通知を受ける方式へ変える主な期待はどれか。",
+    "options": {
+      "a": "通知方式なら割込み処理のCPU負担が完全になくなる",
+      "b": "完了していない間の反復確認を減らせる",
+      "c": "装置の物理的なI/O時間そのものが必ず短くなる",
+      "d": "高頻度のI/Oを含め、どの負荷でも必ずポーリングより速くなる"
+    },
+    "answer": "b",
+    "explanation_ja": "割込みなどの通知を使うと不要な状態確認を減らせる。ただし割込み処理の費用があり、装置の処理速度や故障まで変えるわけではない。",
+    "explanation_zh": "完成通知可减少空转轮询，让CPU在I/O未完成时处理其他工作。它仍有通知开销，也不会消除设备自身延迟或故障。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "低頻度という条件で頻繁なポーリングの費用を比較。常に割込みの方が速いとは言わず、削減できる操作を限定している。 独立AI交差点検：通知が減らすのは未完了時の反復確認。装置速度や通知費用、全負荷での優位性までは保証しない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-047",
+    "topic": "コンピュータ構成要素・DMAの役割分担",
+    "syllabus_area": "コンピュータ構成要素",
+    "difficulty": "standard",
+    "prompt": "大量データを装置から主記憶へ移すとき、DMAを利用する。CPUの役割として適切なのはどれか。",
+    "options": {
+      "a": "転送条件を設定し、完了や異常を処理する",
+      "b": "CPUが転送する全バイトを一つずつ命令でコピーする",
+      "c": "転送するたびにCPUがI/O装置の代わりに全データを演算する",
+      "d": "DMAを使えばCPUによる転送条件の指定も異常処理も不要になる"
+    },
+    "answer": "a",
+    "explanation_ja": "DMAコントローラ等が転送を担当し、CPUは開始設定や完了処理を行う。CPUが全データを逐次コピーする負担を減らせる。",
+    "explanation_zh": "DMA负责大块数据搬运，CPU主要设定源、目标、长度并处理完成或异常，不必逐字节执行复制指令。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "CPUの完全不関与とは述べない。全バイト命令コピーはDMAの狙いと異なり、転送禁止やCPU永久停止もDMAの役割ではない。 独立AI交差点検：DMAでも設定と完了処理は必要で、CPUの逐次コピー負担を減らすことが役割分担。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-048",
+    "topic": "ソフトウェア・I/O待ちとCPU使用率",
+    "syllabus_area": "ソフトウェア",
+    "difficulty": "standard",
+    "prompt": "一つの要求処理が外部装置の応答を待って眠っている。他に実行可能な仕事があるとき、OSができる有効な利用はどれか。",
+    "options": {
+      "a": "待つ要求がある限り、他の実行可能な仕事も停止させる",
+      "b": "装置応答の確認なしに待機中の要求を完了扱いにする",
+      "c": "待機中の同じ要求へCPUを割り当て続ければ、必ず装置応答が速くなる",
+      "d": "待っている間に別の仕事へCPUを割り当てる"
+    },
+    "answer": "d",
+    "explanation_ja": "I/O待ちで実行できない仕事を眠らせ、実行可能な別の仕事を動かすことでCPUの空き時間を利用できる。待ちと実行は異なる。",
+    "explanation_zh": "任务阻塞等待I/O时，CPU可调度其他就绪任务，不需要空转。不能把等待时间等同CPU计算时间，更不能伪造成功结果。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "他に実行可能仕事があるという必要条件を明記。一つの仕事の待ち短縮そのものではなくCPUの活用を問う。 独立AI交差点検：実行可能な別仕事の活用が目的。待機をCPUへ割り当てても装置の外部応答は必ず早まらず、完了の偽装も不可。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-049",
+    "topic": "システム構成要素・並列化の限界",
+    "syllabus_area": "システム構成要素",
+    "difficulty": "standard",
+    "prompt": "処理時間の半分は順次実行が必須で、残り半分だけを何台でも並列化できる。通信費用を無視して台数を無限に増やしたとき、全体の高速化率の上限はどれか。",
+    "options": {
+      "a": "0.5倍",
+      "b": "台数に比例して無限大",
+      "c": "2倍",
+      "d": "元の順次部分も消えるので100倍"
+    },
+    "answer": "c",
+    "explanation_ja": "元の時間を1とすると順次部分0.5が残り、並列部分だけが0へ近づく。高速化率は1/0.5=2に近づく。",
+    "explanation_zh": "将原时间设为1，无法并行的0.5永远保留，其余部分理想情况下趋近0，因此整体最多趋近2倍加速。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "台数や数値の単純替えでなく無限台数の上限を問う。通信費用なしでも順次部分は消えず、0.5は時間割合と加速率の混同。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-050",
+    "topic": "システム構成要素・パイプラインの律速",
+    "syllabus_area": "システム構成要素",
+    "difficulty": "standard",
+    "prompt": "1件ずつ処理する三段階の装置を並列動作させる。各段階は1件を2秒、5秒、3秒で処理し、段間バッファは十分ある。段間搬送時間を無視した定常状態の完成間隔の下限はどれか。",
+    "options": {
+      "a": "10秒に必ず1件",
+      "b": "5秒に1件",
+      "c": "3秒に1件",
+      "d": "2秒に1件"
+    },
+    "answer": "b",
+    "explanation_ja": "各段階が重なって動いても5秒の段階が毎5秒に1件しか処理できない。最初の1件の所要10秒と定常的な完成間隔を区別する。",
+    "explanation_zh": "稳态吞吐由最慢的5秒阶段限制。第一件经历三阶段需10秒，但流水线填满后可以每5秒完成一件。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "独立装置、十分なバッファ、段間搬送無視という条件からボトルネックを導く。2/3は速い段だけ、10は応答時間との混同。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-051",
+    "topic": "システム構成要素・平均と遅延分布",
+    "syllabus_area": "システム構成要素",
+    "difficulty": "standard",
+    "prompt": "APIの平均応答時間は変わらないが、利用者の一部から長い待ちが増えたと報告された。追加確認に最も役立つのはどれか。",
+    "options": {
+      "a": "95・99パーセンタイルなど応答時間分布の上側",
+      "b": "全要求数だけを見て時間を測らない",
+      "c": "最も速い一件だけを記録する",
+      "d": "平均値だけをもう一度丸める"
+    },
+    "answer": "a",
+    "explanation_ja": "平均では少数の遅い要求を隠すことがある。上位パーセンタイルや分布を見ると、遅い側の利用体験を調べられる。",
+    "explanation_zh": "平均值可能掩盖少量长尾慢请求。检查95或99百分位和分布，有助于判断部分用户长时间等待是否增加。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "全ユーザが速くなる保証ではなく観測情報の適切さを問う。丸めた平均、件数、最速値はいずれも遅い側の程度を十分に示さない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-052",
+    "topic": "システム構成要素・バッファ上限",
+    "syllabus_area": "システム構成要素",
+    "difficulty": "standard",
+    "prompt": "イベントは毎秒120件到着し、消費側は毎秒100件を処理できる。この状態が長く続き、投入を制限しない場合に必要な設計判断はどれか。",
+    "options": {
+      "a": "キュー長は必ず毎秒20件減る",
+      "b": "差分が蓄積するため、容量増強や流量制御などを検討する",
+      "c": "平均到着率が処理率を上回っても蓄積は起こらない",
+      "d": "有限バッファを一度倍にすれば永久に解決する"
+    },
+    "answer": "b",
+    "explanation_ja": "毎秒20件の未処理分が増えるので、有限バッファを増やすだけでは満杯までの時間を延ばすにすぎない。継続的な処理能力との差を解消する。",
+    "explanation_zh": "每秒多到20件，积压会持续增长。扩大有限缓冲只能延迟耗尽，需提升处理能力、限流或采用明确的丢弃策略。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "継続する定常流量という前提。120-100=20増であり減ではない。短期バースト対策と恒久的な処理能力不足を区別する。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-053",
+    "topic": "システム構成要素・バックプレッシャ",
+    "syllabus_area": "システム構成要素",
+    "difficulty": "standard",
+    "prompt": "下流の処理が遅くキューが上限に近づいた。上流へ一時停止・減速を知らせ、受入可能量に合わせる仕組みを採る目的はどれか。",
+    "options": {
+      "a": "全ての処理順序を自動的に逆転させる",
+      "b": "失敗したイベントを無条件で成功扱いにする",
+      "c": "遅い下流の能力を通知だけで無限に増やす",
+      "d": "無制限の蓄積による資源枯渇を抑える"
+    },
+    "answer": "d",
+    "explanation_ja": "バックプレッシャは消費能力に合わせて生産を抑える。資源使用を制御できる一方、遅延や受付制限の扱いは別途設計する。",
+    "explanation_zh": "背压让生产速度适应消费能力，降低内存或队列被无限积压耗尽的风险。它并不提升下游的物理处理上限，也不是伪造成功。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "題干で仕組みを定義して用語の暗記に依存しない。能力増大、順序反転、成功偽装は受入流量制御から導けない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-054",
+    "topic": "ソフトウェア・資源の寿命",
+    "syllabus_area": "ソフトウェア",
+    "difficulty": "standard",
+    "prompt": "ファイルを開く処理を反復すると、内容は正しく読めるのに新しいファイルを開けなくなる。処理終了時にcloseしていないことが判明した。最も妥当な対策はどれか。",
+    "options": {
+      "a": "ファイル名を変え、各回で別のハンドルを追加し続ける",
+      "b": "成功・失敗を問わず不要になったハンドルを確実に閉じる",
+      "c": "読取結果をキャッシュするだけで既存の未解放ハンドルは放置する",
+      "d": "開いたハンドルを後で確認できるよう永久に保持する"
+    },
+    "answer": "b",
+    "explanation_ja": "ファイルハンドルは有限な資源であり、不要になったら解放する。例外時も解放する構造にして、反復に伴う漏れを防ぐ。",
+    "explanation_zh": "未关闭的句柄占用有限资源，应在成功或失败后都保证释放。改文件名或文本内容不解决句柄泄漏，永久保存还会加剧问题。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "原因を未closeと特定した事例。文字内容/命名の変更は資源数を減らさず、永久保持は逆効果。OSの具体的上限数には依存しない。 独立AI交差点検：不要ハンドルの寿命を終える必要があり、参照保持・結果キャッシュ・別名での追加は既存漏れを解放しない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-055",
+    "topic": "システム構成要素・共有障害点",
+    "syllabus_area": "システム構成要素",
+    "difficulty": "standard",
+    "prompt": "二台の処理サーバを冗長化したが、両方が一台だけの共有電源装置に依存している。この構成の説明として適切なのはどれか。",
+    "options": {
+      "a": "共有電源の故障で二台とも停止する単一障害点が残る",
+      "b": "各サーバの稼働率を掛ければ共通原因故障を常に無視できる",
+      "c": "サーバが二台なら電源装置の故障は影響しない",
+      "d": "サーバ台数を増やすだけで共有電源の冗長化も自動的に完了する"
+    },
+    "answer": "a",
+    "explanation_ja": "処理装置だけを増やしても、共通する依存先が一つならそこが全体停止の原因となる。障害独立性を含めて構成を評価する。",
+    "explanation_zh": "冗余服务器共享单一电源时，电源仍是单点故障。必须检查共同依赖和故障相关性，不能只按服务器数量判断可用性。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "共有電源が唯一という具体前提。独立故障の確率公式を共通原因にそのまま使わず、冗長化対象の範囲を確認させる。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-056",
+    "topic": "ハードウェア・バイト順",
+    "syllabus_area": "ハードウェア",
+    "difficulty": "basic",
+    "prompt": "32ビット値0x12345678を、下位バイトから低いアドレスへ置く方式で保存する。アドレスが小さい順に並ぶ4バイトはどれか。選択肢の各バイトは16進表記とする。",
+    "options": {
+      "a": "78、56、34、12",
+      "b": "21、43、65、87",
+      "c": "12、34、56、78",
+      "d": "87、65、43、21"
+    },
+    "answer": "a",
+    "explanation_ja": "低位バイトは0x78であり、次が0x56、0x34、0x12となる。各バイト内部のビット順まで逆にする操作ではない。",
+    "explanation_zh": "小端存储从最低有效字节0x78开始，因此低地址到高地址是78、56、34、12。它不是把每个字节的十六进制数字也反转。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "题干已定义字节序，无需假设特定CPU。大端顺序、每字节倒位及完全倒位分别作为可区分误答。手工拆分32位值可独立验证。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-057",
+    "topic": "コンピュータ構成要素・空間局所性",
+    "syllabus_area": "コンピュータ構成要素",
+    "difficulty": "standard",
+    "prompt": "行単位で連続格納された大きな二次元配列を全要素読む。各行の隣接要素を順に読む設計がキャッシュ利用に有利になりやすい理由はどれか。",
+    "options": {
+      "a": "各要素が異なるキャッシュラインへ分散するほど再利用が増える",
+      "b": "行を順に読むと全ての要素が同じアドレスへ変換される",
+      "c": "同じキャッシュラインに入る近隣要素を続けて使える",
+      "d": "連続格納であれば初回読取でもキャッシュミスは全く起こらない"
+    },
+    "answer": "c",
+    "explanation_ja": "一度に取得したキャッシュライン内の隣接データを再利用できるため、空間局所性が高くなる。配列全体の常駐やミスゼロを保証するわけではない。",
+    "explanation_zh": "按行访问连续元素，能更充分使用一次载入的缓存行，提高空间局部性。并不意味着所有值相同或完全没有缓存未命中。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "行連続格納という条件が重要で、列連続の形式へ一般化しない。CPU周波数やデータ値の変更を性能原因と誤認する選択肢を排除。 独立AI交差点検：近隣データをまとめて取り込む効果であり、分散配置・初回ミスゼロ・同一アドレス化ではない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-058",
+    "topic": "コンピュータ構成要素・書戻しキャッシュ",
+    "syllabus_area": "コンピュータ構成要素",
+    "difficulty": "standard",
+    "prompt": "書戻し方式のキャッシュに、最新の変更を含むラインがある。他に最新内容のコピーがなく、主記憶へ未反映のままそのラインを捨てると何が問題になるか。",
+    "options": {
+      "a": "主記憶の内容が自動的に最新へ変わる",
+      "b": "キャッシュの読み取り回数だけが必ず倍増する",
+      "c": "変更を失うのは書込みを行わなかったラインだけである",
+      "d": "そのラインだけにある最新の変更を失う"
+    },
+    "answer": "d",
+    "explanation_ja": "書戻しでは更新をキャッシュ内に一時保持する。変更済みラインを置換する前に適切に書き戻さないと、主記憶には古い値しか残らない。",
+    "explanation_zh": "写回缓存可能暂存最新修改。若脏缓存行尚未写回就被直接丢弃，内存仍是旧值，会丢失该修改。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "未反映という前提を明示しライトスルーと区別。無変更ラインでは主記憶と同内容であり、問題の中心は読取回数ではなく最新値の保全。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-059",
+    "topic": "コンピュータ構成要素・命令間依存",
+    "syllabus_area": "コンピュータ構成要素",
+    "difficulty": "standard",
+    "prompt": "命令1でr1に計算結果を入れ、直後の命令2がr1を入力として使う。パイプラインで命令2が古いr1を使わないために扱う依存はどれか。",
+    "options": {
+      "a": "二つの命令が同じ資源を同時利用できない構造上の競合だけ",
+      "b": "先行命令の結果を後続命令が読むデータ依存",
+      "c": "分岐先が未確定という制御依存だけ",
+      "d": "後続の書込みを先行の読取りが待つWAR依存"
+    },
+    "answer": "b",
+    "explanation_ja": "後続命令が先行命令の書込み結果を必要とするRAW依存である。結果の転送や待機などで正しい値を使わせる。",
+    "explanation_zh": "这是先写后读的数据相关：第二条指令必须取得第一条的结果。可用转发或停顿处理，不能随意使用旧寄存器值。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "r1の読書き順から直接判定し並列実行能力の大小とは別問題。命令文字列・表示・ファイル名はレジスタ値の依存を表さない。 独立AI交差点検：r1への先行書込みを後続が読むRAWである。WAR・資源競合・分岐依存とは方向又は原因が異なる。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-060",
+    "topic": "コンピュータ構成要素・分岐予測失敗",
+    "syllabus_area": "コンピュータ構成要素",
+    "difficulty": "standard",
+    "prompt": "CPUが分岐先を予測して命令を先行実行したが、予測が外れた。通常の設計で必要となる処理はどれか。",
+    "options": {
+      "a": "誤経路の計算結果も全てプログラムの正式な結果として確定する",
+      "b": "正しい分岐先が判明しても予測先の実行を継続する",
+      "c": "誤った経路の未確定結果を捨て、正しい経路へ進む",
+      "d": "分岐条件の評価を取り消し、以後は常に最初の予測を採用する"
+    },
+    "answer": "c",
+    "explanation_ja": "予測は性能上の推測であり、プログラムの意味を変えてよいわけではない。誤った経路を取り消して正しい実行へ戻す必要がある。",
+    "explanation_zh": "分支预测用于提高效率，不能改变程序语义。预测错误时应丢弃错误路径尚未提交的结果，并执行正确路径。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "外部への可視的確定前という通常の投機実行を前提。誤経路確定・条件無視・ソース改変はいずれもプログラムの正しさを壊す。 独立AI交差点検：投機は意味を変更できず、正しい経路の判明後に未確定の誤結果を破棄する。マイクロアーキテクチャ上の全影響消去までは主張しない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-061",
+    "topic": "コンピュータ構成要素・SIMD適性",
+    "syllabus_area": "コンピュータ構成要素",
+    "difficulty": "standard",
+    "prompt": "多数の画素それぞれに同じ明るさ補正式を、互いに独立して適用する。SIMDを使いやすい特徴はどれか。",
+    "options": {
+      "a": "入力データが一件しかなく並列部分がない",
+      "b": "同一演算を複数のデータにまとめて適用できる",
+      "c": "画素ごとに全く異なる長い手続が必要である",
+      "d": "次の画素の処理内容が毎回未確定の前の結果だけで決まる"
+    },
+    "answer": "b",
+    "explanation_ja": "同じ演算を独立した画素群へ適用できる処理は、複数要素を一命令で扱うSIMDと相性がよい。分岐や逐次依存が強い処理とは異なる。",
+    "explanation_zh": "多个独立像素执行同一种公式，适合单指令多数据并行。强顺序依赖或每项执行完全不同的流程，会降低这种适配性。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "同じ式・独立要素を明示。SIMDで必ず何倍速くなるとは言わず適用しやすさだけを判断し、他案は依存や分岐で不向き。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-062",
+    "topic": "ハードウェア・FPGA",
+    "syllabus_area": "ハードウェア",
+    "difficulty": "standard",
+    "prompt": "出荷後も用途に合わせて論理回路の接続を再構成したい。ソフトウェアが命令を実行することと、回路構成そのものを設定することを区別したとき、代表的なデバイスはどれか。",
+    "options": {
+      "a": "FPGA",
+      "b": "命令列だけを変更できる汎用CPU",
+      "c": "データだけを書換えるEEPROM",
+      "d": "固定論理だけで再構成機構のないASIC"
+    },
+    "answer": "a",
+    "explanation_ja": "FPGAは構成情報によって論理ブロックや接続を設定できる。固定回路のASICや記憶媒体、整流素子とは役割が異なる。",
+    "explanation_zh": "FPGA可通过配置逻辑资源及互连实现不同电路。固定逻辑ASIC、光盘和整流二极管并不具备这一用途的可重构逻辑能力。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "出荷後の回路再構成という要件で一意化。CPUへのプログラム変更を回路再配線と混同させない。全ASICに可変機構が皆無とは一般化しない。 独立AI交差点検：回路構成の再設定と、固定回路による命令実行・データ記録を分ける。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-063",
+    "topic": "ハードウェア・DRAMリフレッシュ",
+    "syllabus_area": "ハードウェア",
+    "difficulty": "basic",
+    "prompt": "DRAMは読み書きの要求がない時間にも、格納内容を保つため周期的な操作を行う。その理由として適切なのはどれか。",
+    "options": {
+      "a": "記憶内容を定期的に外部記憶へ書けばDRAM内部の電荷を補充しなくてよい",
+      "b": "蓄えた電荷が時間とともに失われるため補う必要がある",
+      "c": "SRAMと同じく電荷の漏れがなく、内容保持とは無関係な操作だけを行う",
+      "d": "CPUキャッシュとの整合性を保つため、必ず全アドレスを変える"
+    },
+    "answer": "b",
+    "explanation_ja": "DRAMセルは電荷の状態で情報を保持し、漏れを補うリフレッシュが必要である。アドレス変化や磁気ヘッドの操作ではない。",
+    "explanation_zh": "DRAM单元通过电荷表示信息，电荷会泄漏，因此需定期刷新。该过程不是磁头寻道，也不是把数据改成其他值。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "電源ありでも電荷保持が有限である点を問う。アドレス操作/磁気部品/暗号変換はDRAM内容保持の直接理由ではない。 独立AI交差点検：DRAMセルの電荷保持という物理理由を確認。アドレス変更や外部への保存だけでは内部情報の保持を代替しない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-064",
+    "topic": "ハードウェア・フラッシュ消去単位",
+    "syllabus_area": "ハードウェア",
+    "difficulty": "standard",
+    "prompt": "フラッシュメモリでは、書込みより大きいブロック単位の消去が必要なことがある。小さなデータの更新でも追加処理が生じる理由として適切なのはどれか。",
+    "options": {
+      "a": "フラッシュの更新は磁気ヘッドのシーク待ちが主な原因になる",
+      "b": "書込む単位と消去する単位は必ず同じ大きさなので追加処理はない",
+      "c": "同じ消去ブロック内の有効データを保ちながら更新する必要がある",
+      "d": "小さい更新でも装置全体を毎回必ず消去しなければならない"
+    },
+    "answer": "c",
+    "explanation_ja": "小さい更新でも、消去単位に同居する他データを退避・移動しなければならない場合がある。論理書込み量と物理書込み量が異なる原因になる。",
+    "explanation_zh": "擦除粒度大于修改粒度时，需要保留同块其他有效数据，可能产生搬移与额外写入。逻辑上的小修改不一定对应同量物理写入。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "フラッシュ実装の一般的特性を仮定し全更新で必ず移動すると断定しない。容量倍増・書込み不能・磁気機構は媒体の性質と合わない。 独立AI交差点検：設問はブロック内データ保持の費用であり、全装置消去という過大化・消去粒度の混同・磁気媒体との混同を排除する。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-065",
+    "topic": "ハードウェア・誤り訂正の保証範囲",
+    "syllabus_area": "ハードウェア",
+    "difficulty": "standard",
+    "prompt": "あるメモリのECCは1ビット誤りを訂正し、2ビット誤りは検出だけできる仕様である。2ビット誤りが報告された際の判断として適切なのはどれか。",
+    "options": {
+      "a": "1ビット誤りも検出できないと確定する",
+      "b": "検出済みでも元の値へ自動訂正できたとは限らない",
+      "c": "全ての3ビット以上の誤りも必ず訂正する",
+      "d": "検出できれば必ず正しい値へ訂正済みである"
+    },
+    "answer": "b",
+    "explanation_ja": "誤りの検出能力と訂正能力は別である。提示仕様では2ビットは検出対象であって訂正保証はなく、復旧手順が必要になる。",
+    "explanation_zh": "检测与纠正是两种能力。题设对双比特错误只保证检测，不能把报警等同于数据已修复，也不能推断更大错误都能纠正。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "ECC一般の全実装を断定せず、仕様を明示して推論。三つの誤答はいずれも保証範囲を越える、又は1ビット訂正仕様と矛盾。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-066",
+    "topic": "ハードウェア・ミラーと容量",
+    "syllabus_area": "ハードウェア",
+    "difficulty": "standard",
+    "prompt": "4TBと6TBのディスクを、両方に同じ内容を全て持たせる二重化に使う。管理領域を無視し余剰領域を別用途に使わないとき、冗長化できる最大データ容量はどれか。",
+    "options": {
+      "a": "4TB",
+      "b": "6TB",
+      "c": "10TB",
+      "d": "24TB"
+    },
+    "answer": "a",
+    "explanation_ja": "全内容が小さい方にも収まる必要があるため4TBが上限である。二台分を足した10TBは同じ内容の複製ではない。",
+    "explanation_zh": "完整镜像要求较小磁盘也能存下全部数据，因此可冗余保存的上限是4TB。两块容量相加不属于镜像的有效容量。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "異容量と未使用領域の扱いを明示。6は小さい方へ収まらず、10は合計、24は容量の積で次元も意味を持たない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-067",
+    "topic": "ハードウェア・SSDと機械的遅延",
+    "syllabus_area": "ハードウェア",
+    "difficulty": "standard",
+    "prompt": "HDDからSSDへ置き換えた際、小さいランダム読取りが改善しやすい主な理由はどれか。",
+    "options": {
+      "a": "SSDは揮発性キャッシュだけを使い電源断で全保存データが必ず消える",
+      "b": "SSDなら読み出すサイズに関係なく全転送が同じ時間で終わる",
+      "c": "SSDではCPUのキャッシュミスも全てなくなる",
+      "d": "SSDでは磁気ヘッドの移動や円盤の回転待ちがない"
+    },
+    "answer": "d",
+    "explanation_ja": "SSDは半導体の記憶装置で、HDDの機械的な位置合わせ待ちがない。制御や転送には時間がかかり、故障や寿命も別に考慮する。",
+    "explanation_zh": "SSD没有HDD的机械寻道和旋转等待，随机小读通常更有利。但访问仍需控制和传输时间，也仍有寿命和故障风险。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "主な改善要因に限定し全負荷での性能優位を保証しない。レジスタ保存・遅延ゼロ・故障ゼロはいずれも過大な説明。 独立AI交差点検：媒体の機械的待ちの有無が要点であり、全転送時間一定・揮発性のみ・CPUミス消滅ではない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-068",
+    "topic": "ハードウェア・量子化分解能",
+    "syllabus_area": "ハードウェア",
+    "difficulty": "basic",
+    "prompt": "0V以上4V未満を16等区間に分け、各区間に一つのコードを割り当てるA/D変換器がある。1区間の幅はどれか。",
+    "options": {
+      "a": "4V",
+      "b": "16V",
+      "c": "0.0625V",
+      "d": "0.25V"
+    },
+    "answer": "d",
+    "explanation_ja": "全幅4Vを16区間へ等分するので4/16=0.25Vである。コード数と電圧幅を逆にしたり混同したりしない。",
+    "explanation_zh": "4伏范围等分16份，每份4/16=0.25伏。注意这里已直接给出16个区间，不是16位精度。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "区間定義を題干に明示し端点や量子化規約の曖昧さを除く。1/16は全幅1Vとの混同、4と16は未除算。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-069",
+    "topic": "ハードウェア・入力チャタリング",
+    "syllabus_area": "ハードウェア",
+    "difficulty": "standard",
+    "prompt": "機械式ボタンを一回押すと、短時間の接点の揺れが複数回の押下として検出される。対策として適切なのはどれか。",
+    "options": {
+      "a": "押下時刻だけを記録し、同じ押下内の接点変化を区別しないまま加算する",
+      "b": "一定時間安定した入力を確認して一回の操作として扱う",
+      "c": "入力を観測する回数だけ増やし、全変化を別押下として採用する",
+      "d": "全ての短い接点変化を独立した押下イベントとして採用する"
+    },
+    "answer": "b",
+    "explanation_ja": "デバウンス処理で短い不安定な変化を除き、安定した状態変化を採用する。確認時間は必要な応答性と合わせて設計する。",
+    "explanation_zh": "防抖处理通过确认短时间内状态稳定，将机械触点抖动归并为一次操作。时间参数需兼顾可靠性和响应速度。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "機械接点による原因を特定。ソフトウェアの二重クリック一般やネットワーク再送とは区別し、応答を無期限に遅らせる案ではない。 独立AI交差点検：検出を増やすだけで状態安定性を確認しなければ、短い揺れを複数の操作として数える問題は残る。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-070",
+    "topic": "ハードウェア・フィードバック制御",
+    "syllabus_area": "ハードウェア",
+    "difficulty": "standard",
+    "prompt": "温度目標との差をセンサで繰り返し測り、その差に応じてヒータ出力を調整する制御の特徴はどれか。",
+    "options": {
+      "a": "将来の温度を正確に知ることだけが必要である",
+      "b": "実際の結果を測って制御入力へ戻している",
+      "c": "温度を測れば出力を変えなくても必ず目標になる",
+      "d": "設定した時間だけ加熱し実温度を一切参照しない"
+    },
+    "answer": "b",
+    "explanation_ja": "出力である実温度を観測し、目標との差を次の入力へ反映するのがフィードバックである。安定性や応答性は別に設計する。",
+    "explanation_zh": "根据实际温度与目标的偏差不断调整加热，是反馈控制。测量本身不会让温度自动达标，仍需执行器和合适的控制规则。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "構成を題干で定義し、開ループの時間加熱と区別。必ず安定するという過剰保証や未来値の完全予知は必要条件としない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-071",
+    "topic": "ヒューマンインタフェース・入力欄のラベル",
+    "syllabus_area": "ヒューマンインタフェース",
+    "difficulty": "standard",
+    "prompt": "申込画面の氏名欄は、入力前だけ薄い案内文字が見え、入力後は何の欄か分かりにくい。改善として最も適切なのはどれか。",
+    "options": {
+      "a": "入力後も見える氏名ラベルを置き入力欄と関連付ける",
+      "b": "placeholderを唯一の項目名のままにし、入力後は表示しない",
+      "c": "氏名欄の意味を入力済みの氏名そのものだけで推測させる",
+      "d": "フォーカスが当たった間だけ項目名を非表示にする"
+    },
+    "answer": "a",
+    "explanation_ja": "placeholderだけに項目名を任せず、持続するラベルを設ける。視覚表示とプログラム上の関連付けをそろえると操作の理解を助ける。",
+    "explanation_zh": "不能只依赖输入后消失的占位提示。应使用持续可见并与控件关联的姓名标签，避免用户输入后失去字段上下文。",
+    "reference_urls": [
+      "https://www.w3.org/WAI/tutorials/forms/labels/"
+    ],
+    "review_notes": "項目の意味を維持する要件。さらに薄くするのは視認性低下、入力削除はデータ喪失、同名化は識別困難を増す。 独立AI交差点検：持続する項目識別が必要であり、入力・フォーカスによる消失や値からの推測依存を解消する。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-072",
+    "topic": "ヒューマンインタフェース・色以外の手掛かり",
+    "syllabus_area": "ヒューマンインタフェース",
+    "difficulty": "standard",
+    "prompt": "試験結果を正解は緑、不正解は赤の色だけで区別している。色の識別が難しい利用者にも結果を伝える改善はどれか。",
+    "options": {
+      "a": "文字を付けず、全結果を同じ形の赤又は緑の印だけで示す",
+      "b": "色の凡例だけを付け、各結果に色以外の区別を付けない",
+      "c": "赤と緑の色相だけを少し変え、結果は色のみで示す",
+      "d": "色に加えて正解・不正解の文字や識別可能な印を付ける"
+    },
+    "answer": "d",
+    "explanation_ja": "情報を色だけに依存させず、文字や形でも表せば複数の知覚手段で区別できる。色を入れ替えるだけでは依存を解消しない。",
+    "explanation_zh": "用文字或不同图形同时表达对错，让无法区分颜色的人也能理解结果。仅交换红绿或删除文字不会解决单一颜色编码。",
+    "reference_urls": [
+      "https://www.w3.org/TR/WCAG22/"
+    ],
+    "review_notes": "色覚だけでなくモノクロ表示にも有効な冗長手掛かりを問う。形が違うだけで説明不要とはせず識別可能な印という条件。 独立AI交差点検：色を使い続けてもよいが、情報自体は文字や区別可能な形にも載せる。色の凡例だけでは個々の色判別への依存が残る。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-073",
+    "topic": "ヒューマンインタフェース・装飾画像",
+    "syllabus_area": "ヒューマンインタフェース",
+    "difficulty": "standard",
+    "prompt": "本文の内容を補足せず単なる飾りとして同じ花模様を何度も表示する。HTMLの画像で読み上げの雑音を減らす適切な対応はどれか。",
+    "options": {
+      "a": "画像のファイル名を読み上げ内容にする",
+      "b": "全画像に花模様という長い説明を繰り返す",
+      "c": "重要な本文まで画像と一緒に隠す",
+      "d": "装飾画像として空のaltを設定する"
+    },
+    "answer": "d",
+    "explanation_ja": "内容を伝えない装飾画像は空のaltで支援技術に装飾であることを伝えられる。意味のある図まで同様に省くわけではない。",
+    "explanation_zh": "纯装饰图使用空alt可避免读屏反复朗读无关信息。该规则不能套用于承载题目信息的图，正文也不应一起隐藏。",
+    "reference_urls": [
+      "https://www.w3.org/WAI/tutorials/images/decorative/"
+    ],
+    "review_notes": "装飾に限定した設問。alt属性の欠落と空文字を区別。長い反復説明やファイル名は情報理解を妨げ、本文隠蔽は要件外。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-074",
+    "topic": "ヒューマンインタフェース・グラフの代替情報",
+    "syllabus_area": "ヒューマンインタフェース",
+    "difficulty": "standard",
+    "prompt": "成績グラフから各月の数値と増減傾向を読み取らせたい。グラフを見られない利用者向けに適切なのはどれか。",
+    "options": {
+      "a": "数値や傾向の代わりにグラフの色名だけを列挙する",
+      "b": "傾向の説明と月別数値の表を利用できるようにする",
+      "c": "グラフのタイトルだけをテキストで用意し、値や傾向は提供しない",
+      "d": "全数値をaltに図という一語でまとめる"
+    },
+    "answer": "b",
+    "explanation_ja": "短い画像名だけではデータを伝えられない。概要を文章で示し、詳細値を表として提供すると目的に応じて確認できる。",
+    "explanation_zh": "仅说“图片”不能传递图中趋势和数值。应提供趋势文字说明与月度数据表，让读屏或其他方式也能访问同等信息。",
+    "reference_urls": [
+      "https://www.w3.org/TR/WCAG22/"
+    ],
+    "review_notes": "数値と傾向の両方が学習目的であると明示。色増加は非視覚利用を補わず、画像へ埋込みだけでは表データが取得できない。 独立AI交差点検：設問が要求する月別数値と増減の両方を提供する必要があり、名称・題名・色名だけは等価情報にならない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-075",
+    "topic": "ヒューマンインタフェース・ドラッグの代替",
+    "syllabus_area": "ヒューマンインタフェース",
+    "difficulty": "standard",
+    "prompt": "課題をドラッグして順番変更する画面で、キーボードしか使えない利用者も同じ操作を行いたい。改善として適切なのはどれか。",
+    "options": {
+      "a": "Tabで項目を選べるようにするが、移動はドラッグ専用のままにする",
+      "b": "キーボードでは位置を読み上げるだけで順序を変えられないようにする",
+      "c": "課題の削除操作だけをキーボードで使えるようにする",
+      "d": "選んだ課題を上へ・下へ移す操作をキーボードからも提供する"
+    },
+    "answer": "d",
+    "explanation_ja": "同じ結果へ到達できる代替操作を設ければ、ドラッグが困難な人も並べ替えられる。操作手段の違いでデータ機能を失わせない。",
+    "explanation_zh": "提供可通过键盘执行的上移、下移等替代操作，使不能拖拽的人也能完成相同排序。要求更快拖拽不解决输入方式限制。",
+    "reference_urls": [
+      "https://www.w3.org/TR/WCAG22/"
+    ],
+    "review_notes": "同機能への代替経路を問う。課題削除は順序変更とは異なり、ポインタ限定や速度要求は利用条件を満たさない。 独立AI交差点検：フォーカスできる又は位置を知るだけでは並べ替え機能への代替経路にならない。削除も順序変更と異なる。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-076",
+    "topic": "ヒューマンインタフェース・ダイアログのフォーカス",
+    "syllabus_area": "ヒューマンインタフェース",
+    "difficulty": "standard",
+    "prompt": "モーダルな確認ダイアログを開くと、キーボード操作が背後のページへ移ってしまい、確認ボタンへ戻れない。改善として適切なのはどれか。",
+    "options": {
+      "a": "最初だけフォーカスを移し、その後はモーダル背後へ無制限に移せるままにする",
+      "b": "ダイアログ内のボタンをTab順序から全て除く",
+      "c": "閉じた後は常にページ先頭へ移し、元の操作位置を忘れる",
+      "d": "開いているダイアログ内へフォーカスを管理し、閉じたら元の操作位置へ戻す"
+    },
+    "answer": "d",
+    "explanation_ja": "ダイアログの意味と操作範囲に合わせてフォーカスを管理し、閉じた後の文脈も保つ。見た目だけを重ねる設計では操作対象が不明瞭になる。",
+    "explanation_zh": "模态框打开后应合理管理内部焦点，关闭时回到触发位置，保留操作上下文。隐藏焦点或要求重载无法修复键盘流程。",
+    "reference_urls": [
+      "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+    ],
+    "review_notes": "閉じる手段を確保した上でのモーダル管理であり永久トラップを推奨しない。見える焦点を消すことやクリック限定は逆効果。 独立AI交差点検：モーダル中の操作範囲と終了後の文脈の双方を管理する。入口の一度だけの移動やTab対象除去では要件を満たさない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-077",
+    "topic": "ヒューマンインタフェース・タッチ対象の余白",
+    "syllabus_area": "ヒューマンインタフェース",
+    "difficulty": "standard",
+    "prompt": "スマートフォンで隣接する小さな削除ボタンを押し間違える。主な改善策はどれか。",
+    "options": {
+      "a": "操作対象を大きくし、隣の対象との間隔を確保する",
+      "b": "押下範囲を表示より極端に小さくする",
+      "c": "削除処理を利用者に見えない場所へ移すだけにする",
+      "d": "ボタンをさらに密集させる"
+    },
+    "answer": "a",
+    "explanation_ja": "対象の大きさと間隔を改善すると、指で狙う際の許容範囲を確保できる。危険な操作では取消し等も併せて検討する。",
+    "explanation_zh": "增大触控区域并留出间距，有助减少手指误触。还可为删除提供撤销，但仅隐藏按钮或缩小点击区会恶化操作。",
+    "reference_urls": [
+      "https://www.w3.org/TR/WCAG22/"
+    ],
+    "review_notes": "特定端末のピクセル数を断定せず操作上の要因を問う。密集・縮小は誤押下を増やし、位置隠蔽では対象の識別と到達が難しくなる。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-078",
+    "topic": "ヒューマンインタフェース・小画面の表",
+    "syllabus_area": "ヒューマンインタフェース",
+    "difficulty": "standard",
+    "prompt": "幅の広い比較表を含む学習ページをスマートフォンへ対応させたい。表の関係を保ちつつ本文を読みやすくする案はどれか。",
+    "options": {
+      "a": "ページ全体の文字を読めないほど縮小する",
+      "b": "全本文を一行のまま横へ延ばす",
+      "c": "表の領域だけ横スクロールでき、本文は画面幅に収まるようにする",
+      "d": "表の右半分の列を無条件に削る"
+    },
+    "answer": "c",
+    "explanation_ja": "二次元の関係が必要な表は専用のスクロール領域に収め、通常の本文は折り返すと両方の可読性を保ちやすい。",
+    "explanation_zh": "对必须保持二维结构的表格单独横向滚动，正文正常折行，可兼顾数据关系与小屏阅读。不能为了适配直接删掉半张表。",
+    "reference_urls": [
+      "https://www.w3.org/TR/WCAG22/"
+    ],
+    "review_notes": "表の意味を保つ要件と本文リフローを分ける。全体縮小は可読性低下、列削除は情報欠落、本文一行は通常読みにくい。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-079",
+    "topic": "ヒューマンインタフェース・入力エラー回復",
+    "syllabus_area": "ヒューマンインタフェース",
+    "difficulty": "standard",
+    "prompt": "住所の郵便番号形式だけが不正で送信に失敗した。修正しやすい画面の振る舞いはどれか。",
+    "options": {
+      "a": "郵便番号が誤ったまま保存成功と表示する",
+      "b": "フォームを全消去し、郵便番号の形式だけを説明する",
+      "c": "一般的な失敗メッセージだけを出し、誤り欄も形式も示さない",
+      "d": "他の入力を保持し、郵便番号欄に問題と修正方法を示す"
+    },
+    "answer": "d",
+    "explanation_ja": "利用者が正しく入力した内容を保持し、誤りの箇所と必要な形式を示すと修正範囲を理解できる。成功表示の偽装は復旧を妨げる。",
+    "explanation_zh": "保留已填写的其他内容，明确指出邮编字段及正确格式，可让用户只改错误部分。清空表单或伪报成功会造成重复劳动或数据丢失。",
+    "reference_urls": [
+      "https://www.w3.org/TR/WCAG22/"
+    ],
+    "review_notes": "郵便番号だけのエラーという既知の状況。保持してよい一般住所入力を対象とし、秘密値の再表示を要求する設問ではない。 独立AI交差点検：修正可能な他入力を保持して対象欄と方法を説明する。全消去・虚偽成功・特定情報不足では回復を助けない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-080",
+    "topic": "ヒューマンインタフェース・非同期状態通知",
+    "syllabus_area": "ヒューマンインタフェース",
+    "difficulty": "standard",
+    "prompt": "単語を保存した結果が画面の一部だけ更新される。読み上げ利用者にも保存完了を伝えたいが、入力中のフォーカスは奪いたくない。適切なのはどれか。",
+    "options": {
+      "a": "通知文を画面には出すが支援技術から隠す",
+      "b": "背景色だけを変えて完了を示す",
+      "c": "適切な状態通知領域で保存完了を伝える",
+      "d": "保存のたびに通知文へ強制的にフォーカスを移す"
+    },
+    "answer": "c",
+    "explanation_ja": "支援技術が認識できるstatus等の通知を用いれば、必要な状態変化を伝えつつ入力位置を維持できる。表示色だけでは十分でない。",
+    "explanation_zh": "使用可被辅助技术识别的状态消息通知保存结果，可保留当前输入焦点。每次跳页或抢焦点会中断操作，仅闪色也不足以传达。",
+    "reference_urls": [
+      "https://www.w3.org/TR/WCAG22/"
+    ],
+    "review_notes": "緊急警告ではない通常の完了状態。全変更を割込みアナウンスするのではなく適切な通知優先度を選ぶ前提を示す。 独立AI交差点検：現在の入力を中断せず、支援技術にも認識可能な状態通知を行う。強制移動・非公開・色のみは要件を満たさない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-081",
+    "topic": "ヒューマンインタフェース・動きの低減",
+    "syllabus_area": "ヒューマンインタフェース",
+    "difficulty": "standard",
+    "prompt": "学習者から画面遷移の大きなズーム動作で気分が悪くなると報告された。学習機能を保った改善はどれか。",
+    "options": {
+      "a": "ズームを残したまま文字の色だけを変える",
+      "b": "アニメーションを止める際に結果の文字情報まで削除する",
+      "c": "動き低減の設定に関係なくズームを必ず再生する",
+      "d": "動きを低減する設定に応じ、必要のない遷移アニメーションを省く"
+    },
+    "answer": "d",
+    "explanation_ja": "本質的な情報を保ちながら装飾的な動きを減らすと、動きに敏感な利用者の負担を抑えられる。学習結果の情報を失わせる必要はない。",
+    "explanation_zh": "可根据减少动态效果设置省略非必要的缩放动画，同时保留学习信息和结果。加快动画或禁用账号并非功能等价的改善。",
+    "reference_urls": [
+      "https://www.w3.org/TR/WCAG22/"
+    ],
+    "review_notes": "医学診断ではなくUIの代替表示設計。不可欠な動作の全面禁止を主張せず、非必要な装飾を低減する範囲を明示した。 独立AI交差点検：非必須の動きを減らし意味のある結果を維持する。設定無視や色変更では対象の動作を減らさない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-082",
+    "topic": "ヒューマンインタフェース・操作の取消し",
+    "syllabus_area": "ヒューマンインタフェース",
+    "difficulty": "standard",
+    "prompt": "一覧から学習カードを誤って削除した利用者がいる。直後に復旧できるようにする設計として適切なのはどれか。",
+    "options": {
+      "a": "削除対象を明示し、一定の復元可能期間に取消し操作を提供する",
+      "b": "削除成功のたびに全学習履歴を消す",
+      "c": "誤操作を減らすため文字を小さくする",
+      "d": "削除操作を隠して成功か失敗か表示しない"
+    },
+    "answer": "a",
+    "explanation_ja": "元に戻せる操作は誤りからの回復を助ける。対象を明確にし、実際に復元できるデータ保存方式と合わせて提供する必要がある。",
+    "explanation_zh": "删除后提供真实可用的撤销窗口，可降低误操作损失。界面提示必须与后端可恢复机制一致，不能只显示一个无效撤销按钮。",
+    "reference_urls": [
+      "https://www.w3.org/TR/WCAG22/"
+    ],
+    "review_notes": "データ復元能力とUIを連動させる点を明記。全履歴削除は影響増大、無通知は確認困難、小字は識別性低下となる。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-083",
+    "topic": "ヒューマンインタフェース・利用者による評価",
+    "syllabus_area": "ヒューマンインタフェース",
+    "difficulty": "standard",
+    "prompt": "新しい辞書検索画面が使いやすいか確認する。操作の迷いを把握する方法として最も直接的なのはどれか。",
+    "options": {
+      "a": "完成した検索件数だけを数え、途中の迷いや手戻りを記録しない",
+      "b": "検索結果の表示速度だけを測り、操作経路を確認しない",
+      "c": "対象利用者に具体的な検索課題を行ってもらい操作を観察する",
+      "d": "開発者だけで画面を見て、対象利用者の操作を観察しない"
+    },
+    "answer": "c",
+    "explanation_ja": "現実的な課題で利用者がどう行動し、どこで迷うかを観察すると設計の問題を具体的に把握できる。実装量や好みだけでは操作性を評価できない。",
+    "explanation_zh": "让目标用户完成具体查询任务并观察卡点，能直接发现导航和输入流程问题。代码行数、扩展名或开发者喜好并不等于可用性证据。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "有用性評価と性能測定を混同しない。代表的利用者と具体課題を要求し、観察だけで全利用者の適合を保証しない。 独立AI交差点検：速度や件数も別目的には有用だが、操作の迷いを直接把握するには対象者の課題遂行を観察する。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-084",
+    "topic": "ヒューマンインタフェース・発見しやすい操作",
+    "syllabus_area": "ヒューマンインタフェース",
+    "difficulty": "standard",
+    "prompt": "重要な検索条件が、見た目に手掛かりのない長押し操作だけに割り当てられている。初めて使う人が見つけやすくする改善はどれか。",
+    "options": {
+      "a": "既存利用者向けマニュアルの奥だけへ説明し、画面に手掛かりを置かない",
+      "b": "見える検索条件の入口を削り、ジェスチャだけに統一する",
+      "c": "長押しの待ち時間だけを短くし、手掛かりは出さない",
+      "d": "条件を開く明示的なボタンや案内を用意する"
+    },
+    "answer": "d",
+    "explanation_ja": "隠れたジェスチャだけに依存せず、操作可能性を示す手掛かりを置くと機能の発見を助ける。熟練者向け操作を残してもよい。",
+    "explanation_zh": "关键功能应有可见入口或提示，而不是仅藏在长按手势中。快捷手势可以保留，但不能成为初次用户难以发现的唯一通道。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "発見可能性に限定した事例。長押し時間や説明削除は手掛かりを増やさず、偶然への依存は改善にならない。 独立AI交差点検：発見性は操作の存在を認識できる手掛かりで改善する。速度変更や唯一入口の隠蔽は初見利用者の発見を助けない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-085",
+    "topic": "ヒューマンインタフェース・表示言語と読み順",
+    "syllabus_area": "ヒューマンインタフェース",
+    "difficulty": "standard",
+    "prompt": "日本語本文中に英語の用語説明が続き、読み上げの発音が不自然になる。マークアップ上の改善として適切なのはどれか。",
+    "options": {
+      "a": "全体に日本語の言語指定だけを付け、英語の説明部分を区別しない",
+      "b": "本文と該当部分の言語を適切な言語属性で示す",
+      "c": "読み順を変えるため文字列の格納順序を逆にする",
+      "d": "見た目のフォントだけを英語部分で変える"
+    },
+    "answer": "b",
+    "explanation_ja": "文書や部分の言語を示すと、支援技術が適切な読み方を選ぶ手掛かりになる。表示だけを加工すると読み順や内容を失う場合がある。",
+    "explanation_zh": "正确标记页面及局部内容的语言，有助读屏选择对应读音。把文本转图片、删词或反向存储会损害可访问的信息与顺序。",
+    "reference_urls": [
+      "https://www.w3.org/TR/WCAG22/"
+    ],
+    "review_notes": "属性だけで全音声品質を保証せず手掛かりと表現。内容を保持し論理順序を守る要件から三つの誤案を排除した。 独立AI交差点検：見た目の書体と読み上げの言語情報は異なる。混在部分に適切な言語を与え、論理順序は保つ。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-086",
+    "topic": "マルチメディア・RGBA画素データ",
+    "syllabus_area": "マルチメディア",
+    "difficulty": "standard",
+    "prompt": "40×30画素の画像を、R、G、B、透明度に各8ビットずつ割り当てて非圧縮で持つ。ヘッダや行の余白を除く画素データ量はどれか。",
+    "options": {
+      "a": "38400バイト",
+      "b": "3600バイト",
+      "c": "1200バイト",
+      "d": "4800バイト"
+    },
+    "answer": "d",
+    "explanation_ja": "1画素は4成分×8ビット=4バイトで、40×30×4=4800バイトとなる。透明度成分も含める。",
+    "explanation_zh": "每像素有RGBA四个8位分量，共4字节。40×30×4=4800字节，不能遗漏透明度或把位数直接当字节。",
+    "reference_urls": [
+      "https://www.w3.org/TR/png-3/"
+    ],
+    "review_notes": "40×30=1200画素を独立計算。1200漏成分、3600はRGBのみ、38400はビット量との混同。圧縮やパディングは明示除外。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-087",
+    "topic": "マルチメディア・アルファ合成",
+    "syllabus_area": "マルチメディア",
+    "difficulty": "standard",
+    "prompt": "同じ線形尺度の一色成分について、前景値200、背景値100、前景の不透明度0.25とする。合成値を0.25×前景+0.75×背景で定めると、値はどれか。",
+    "options": {
+      "a": "125",
+      "b": "150",
+      "c": "300",
+      "d": "175"
+    },
+    "answer": "a",
+    "explanation_ja": "前景の寄与は50、背景は75なので合計125となる。不透明度が0.25なら背景の寄与が大きい。",
+    "explanation_zh": "按题设线性混合公式，200×0.25+100×0.75=125。0.25是不透明度，背景权重为0.75，不是简单相加。",
+    "reference_urls": [
+      "https://www.w3.org/TR/png-3/"
+    ],
+    "review_notes": "色空間のガンマ補正は扱わず同一線形尺度と公式を明示。150は半透明、175は重み逆、300は重みを無視した加算。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-088",
+    "topic": "マルチメディア・ベクタと拡大",
+    "syllabus_area": "マルチメディア",
+    "difficulty": "standard",
+    "prompt": "単純な線と図形からなる校章を、名刺から大きなポスターまで輪郭を保って使いたい。形状を座標で記述する形式が適する理由はどれか。",
+    "options": {
+      "a": "出力解像度に応じて図形の輪郭を再描画できる",
+      "b": "どんな写真でも必ず最小容量になる",
+      "c": "画素数を増やさず写真の欠けた詳細を必ず復元する",
+      "d": "一度作ると色を変更できなくなる"
+    },
+    "answer": "a",
+    "explanation_ja": "ベクタ形式は幾何形状を基に描くので、異なる大きさへ展開しやすい。写真の失われた情報を復元する機能ではない。",
+    "explanation_zh": "矢量图根据路径与几何形状重新绘制，适合多尺寸的简单标志。它不保证照片压缩最小，也不能凭空恢复缺失细节。",
+    "reference_urls": [
+      "https://www.w3.org/TR/SVG2/"
+    ],
+    "review_notes": "線・図形の校章という用途限定。写真を含む全用途で優位とはせず、色変更不能や欠損情報復元の誤解を除く。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-089",
+    "topic": "マルチメディア・可逆圧縮",
+    "syllabus_area": "マルチメディア",
+    "difficulty": "standard",
+    "prompt": "細い文字と線を含む試験問題画像を、復号後に元の画素値と完全一致させたい。選ぶべき圧縮の性質はどれか。",
+    "options": {
+      "a": "可逆圧縮",
+      "b": "元の値を一部捨てる不可逆圧縮",
+      "c": "画像の半分を削る保存",
+      "d": "強いぼかしをかけた上での保存"
+    },
+    "answer": "a",
+    "explanation_ja": "可逆圧縮は復号後に元のデータを再構成できる。不可逆圧縮や画像加工で捨てた値は、同じものとして復元できる保証がない。",
+    "explanation_zh": "要求解码后逐像素完全一致时，应选无损压缩。模糊、裁切和有损编码都可能丢弃原始信息，不能保证恢复。",
+    "reference_urls": [
+      "https://www.w3.org/TR/png-3/"
+    ],
+    "review_notes": "視覚的に似ているだけでなく画素完全一致を要件化。圧縮率の大小を断定せず、復元可能性を比較する。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-090",
+    "topic": "マルチメディア・画素数と印刷寸法",
+    "syllabus_area": "マルチメディア",
+    "difficulty": "standard",
+    "prompt": "1200×600画素の画像について、画素値を変えず印刷密度だけを300ppiから150ppiへ変更する。印刷上の縦横の長さはどうなるか。",
+    "options": {
+      "a": "それぞれ2倍になる",
+      "b": "それぞれ半分になる",
+      "c": "元の画素の細部が必ず増える",
+      "d": "画素数が自動的に4倍になる"
+    },
+    "answer": "a",
+    "explanation_ja": "長さは画素数を1インチ当たり画素数で割る。密度を半分にすると幅4インチから8インチ、高さ2インチから4インチとなる。",
+    "explanation_zh": "打印长度=像素数÷每英寸像素数。密度从300变150时，宽高均翻倍；元数据变化不会增加实际图像细节。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "リサンプリングなしを明示。長さ比と総面積比を分け、画素増加や新しい細部の生成は起こらないという推論。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-091",
+    "topic": "マルチメディア・再生バッファ",
+    "syllabus_area": "マルチメディア",
+    "difficulty": "standard",
+    "prompt": "動画は毎秒2Mビットを消費して再生する。ネットワークが一時停止した間も再生するため、10Mビットの再生可能データが既に蓄えられている。追加受信がなければ何秒続けられるか。",
+    "options": {
+      "a": "10秒",
+      "b": "0.2秒",
+      "c": "5秒",
+      "d": "20秒"
+    },
+    "answer": "c",
+    "explanation_ja": "蓄積量を消費速度で割るので10/2=5秒である。ここでMは両方で同じ倍率なので約分できる。",
+    "explanation_zh": "缓存10Mbit、播放消耗2Mbit/s，可持续10÷2=5秒。单位一致时不要再额外除以8，题目给的都是比特。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "既に復号可能なデータがあると明記しコーデック依存を除く。10は速度無視、20は積、0.2は割る向きの逆。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-092",
+    "topic": "マルチメディア・色差解像度",
+    "syllabus_area": "マルチメディア",
+    "difficulty": "standard",
+    "prompt": "ある映像方式は明るさの情報を保ち、色の差を表す情報だけを粗い間隔で保存する。小さな色付き文字の輪郭で起こりやすい影響はどれか。",
+    "options": {
+      "a": "色差を間引くと明るさの解像度も必ず同じ割合で失われる",
+      "b": "明るさを残せば色付き文字の色境界も必ず無劣化である",
+      "c": "粗くした色差から細かい色境界を常に完全復元できる",
+      "d": "色の境界がにじむことがある"
+    },
+    "answer": "d",
+    "explanation_ja": "色差の空間解像度を下げると細かい色変化を表しにくくなる。明るさが似た色同士の境界では文字の色のにじみが目立つ場合がある。",
+    "explanation_zh": "降低色差信息的空间分辨率，会损失细小颜色边界，因此彩色小字可能显得模糊或渗色。亮度保留并不等于所有颜色细节保留。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "方式を題干に定義し特定のサブサンプリング比率へ依存しない。全画素単色化や翻訳、解像度増加は情報間引きの効果ではない。 独立AI交差点検：輝度を残す仕様でも色差の細部は失われ得る。両者の解像度を同一視したり無劣化を保証したりしない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-093",
+    "topic": "マルチメディア・再符号化と情報",
+    "syllabus_area": "マルチメディア",
+    "difficulty": "standard",
+    "prompt": "不可逆圧縮した音声を復号し、可逆形式で保存し直した。この操作だけで期待できることはどれか。",
+    "options": {
+      "a": "初回圧縮で失った情報が完全に復活する",
+      "b": "可逆という名前ならどんな破損も自動修復する",
+      "c": "音声が必ず録音時より正確になる",
+      "d": "保存し直す時点のデータを以後可逆に保てるが、以前捨てた情報は戻らない"
+    },
+    "answer": "d",
+    "explanation_ja": "可逆形式は入力されたデータを保持する。入力前の不可逆段階で失われた情報を推定なしに取り戻すものではない。",
+    "explanation_zh": "无损格式只能无损保存当前解码得到的数据，无法恢复以前有损压缩时已丢弃的信息。改格式不等于恢复原录音。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "再保存以後の追加劣化回避と過去の損失回復を区別。高品質化、完全修復を無条件に保証する誤答を排除。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-094",
+    "topic": "ソフトウェア・Unicode正規化",
+    "syllabus_area": "ソフトウェア",
+    "difficulty": "standard",
+    "prompt": "見た目が同じéでも、一つの文字コードとeに結合アクセントを続けた列がある。正規等価な表現をそろえて検索したいとき、適切な考え方はどれか。",
+    "options": {
+      "a": "NFCなどの正規化規則を決めて比較用の表現をそろえる",
+      "b": "見た目が同じならバイト列も必ず同一とみなす",
+      "c": "全アクセントを無条件に削除して原文も捨てる",
+      "d": "文字列のバイト順を逆にする"
+    },
+    "answer": "a",
+    "explanation_ja": "Unicodeには正規等価でもコードポイント列が異なる表現がある。適切な正規化で比較を安定させ、原文保存など用途も考慮する。",
+    "explanation_zh": "同样的é可能是预组字符，也可能是e加组合重音。采用NFC等规则统一比较表示，有助匹配，但不应无条件破坏原文或去掉语义信息。",
+    "reference_urls": [
+      "https://www.unicode.org/reports/tr15/"
+    ],
+    "review_notes": "正規等価を対象としNFCが大小文字や全異体字を自動統一するとは言わない。バイト同一の仮定と破壊的削除を区別。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-095",
+    "topic": "マルチメディア・学習動画の字幕",
+    "syllabus_area": "マルチメディア",
+    "difficulty": "standard",
+    "prompt": "音声を聞けない状況でも安全教育動画の内容を理解させたい。発話に加え警報音が判断材料になる。字幕で扱うべき情報はどれか。",
+    "options": {
+      "a": "発話内容だけを字幕化し、判断に必要な警報は省く",
+      "b": "警報の発生だけを示し、話者の発話を省く",
+      "c": "動画タイトルと経過時刻だけを字幕化する",
+      "d": "発話内容と、理解に必要な警報音などの音情報"
+    },
+    "answer": "d",
+    "explanation_ja": "字幕は発話だけでなく内容理解に必要な音も伝える。警報が状況判断に関係するならその発生を文字で分かるようにする。",
+    "explanation_zh": "字幕应传达讲话以及理解情境所必需的声音，例如警报。只显示标题或时间不能提供与声音相当的学习信息。",
+    "reference_urls": [
+      "https://www.w3.org/TR/WCAG22/"
+    ],
+    "review_notes": "全ての微小環境音を必ず列挙するのでなく必要な音に限定。警報が判断材料という前提があるため省略案は情報欠落となる。 独立AI交差点検：内容理解に必要な発話と非発話音の双方を対象にする。一方又は題名だけでは学習情報が欠ける。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-096",
+    "topic": "システム開発技術・命令網羅の限界",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "discount=0;で初期化した後に if (member) discount=10; を実行し、その後は必ず print(discount); を実行する。member=trueだけの試験で全実行文を通った。この結果から言えることはどれか。",
+    "options": {
+      "a": "全ての入力の正しさを証明した",
+      "b": "両方の分岐結果を必ず検証できている",
+      "c": "今後の変更に対する回帰試験は不要になる",
+      "d": "member=falseの経路を試したことにはならない"
+    },
+    "answer": "d",
+    "explanation_ja": "全実行文を通っても条件が偽の場合を通ったとは限らない。命令網羅と分岐網羅は異なり、どちらも全入力の正しさの証明ではない。",
+    "explanation_zh": "执行每条语句不等于测试了条件的真假两种结果。这里只覆盖member为真，不能据此证明非会员路径或所有输入都正确。",
+    "reference_urls": [
+      "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    ],
+    "review_notes": "discountは事前定義済みと解釈し未初期化を本題にしない。false経路の未実行を示す反例で残る全保証を否定できる。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-097",
+    "topic": "システム開発技術・短絡条件の試験",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "条件A AND Bを左から短絡評価する。A=falseと、A=trueかつB=trueの二試験だけでは、どの評価状況が未確認か。",
+    "options": {
+      "a": "A=falseでBの評価を省く状況",
+      "b": "A=trueのときB=falseとなる状況",
+      "c": "Aがtrueとなる状況",
+      "d": "全体条件がtrueとなる状況"
+    },
+    "answer": "b",
+    "explanation_ja": "Aが偽ならBは評価されない。提示試験にはBを実際に評価して偽となる場合がなく、その状況の不具合を検出できない。",
+    "explanation_zh": "当A为假时B短路不求值，另一个测试B为真。因此尚未测试A真、B假的实际求值路径。",
+    "reference_urls": [
+      "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    ],
+    "review_notes": "短絡評価を明示して真理値表と実行評価を区別。既存二試験を一つずつ追うと他三状況は含まれる。全MC/DC達成までは主張しない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-098",
+    "topic": "システム開発技術・締切の境界",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "申込はサーバ時刻が締切時刻以前なら受理し、締切より後なら拒否する。締切の取扱いを直接検証する三点はどれか。",
+    "options": {
+      "a": "締切の直前、ちょうど締切、直後",
+      "b": "締切の一日前、二日前、三日前",
+      "c": "ちょうど締切を同じ条件で三回",
+      "d": "受付開始の直前、同時、直後だけ"
+    },
+    "answer": "a",
+    "explanation_ja": "等号を含む境界を挟んで試すと、締切ちょうどの誤拒否や直後の誤受理を調べられる。十分前の同一クラスを反復するだけでは境界を確かめられない。",
+    "explanation_zh": "应测试截止前、正好截止和截止后，特别确认“以前”包含等于。远早于截止的重复测试无法验证等号边界。",
+    "reference_urls": [
+      "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    ],
+    "review_notes": "時間の比較は同じ基準のサーバ時刻と明示。タイムゾーン差ではなく<=と<の境界誤りを対象にする独立試験。 独立AI交差点検：等号の境界を締切の両側で検証する。前だけ・等値だけ・別境界だけでは<=と<の差や直後受理を十分に調べない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-099",
+    "topic": "システム開発技術・同値分割",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "入力は正の整数だけを受け付ける。単に正数を何通りも試すより、代表例を分けて検討すべき入力クラスはどれか。",
+    "options": {
+      "a": "正の整数、0以下の整数、整数でない入力",
+      "b": "小数だけを多数回試し、整数を除く",
+      "c": "0以下の整数だけを異なる値で試す",
+      "d": "正の整数の一桁・二桁・三桁だけ"
+    },
+    "answer": "a",
+    "explanation_ja": "有効クラスと異なる理由で無効となるクラスを分けると、入力検証の各規則を確認できる。代表値の選択に加え境界等も補う。",
+    "explanation_zh": "将合法正整数、零或负整数、非整数输入分为不同类别，分别覆盖验证规则。只重复合法值不能证明错误输入处理正确。",
+    "reference_urls": [
+      "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    ],
+    "review_notes": "入力範囲と型の別条件を明示。代表一件で全値正当性を証明するとは述べず、網羅的規則検証の入口として分類する。 独立AI交差点検：有効領域・範囲違反・型違反を分ける。片側又は桁数だけの分類は提示した受付規則を全て代表しない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-100",
+    "topic": "システム開発技術・決定表",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "basic",
+    "prompt": "送料は「会員か」「送料無料条件額を満たすか」という二つの真偽条件だけで決まる。全ての組合せを明示する決定表の規則列は最低何列か。矛盾する組合せはない。",
+    "options": {
+      "a": "4列",
+      "b": "8列",
+      "c": "3列",
+      "d": "2列"
+    },
+    "answer": "a",
+    "explanation_ja": "二つの独立した二値条件には2×2=4通りがある。仕様上同じ処理にまとめる前に、全組合せを確認する。",
+    "explanation_zh": "两个独立布尔条件共有2²=4种组合。即使某些组合的运费相同，题目要求先明确列出所有条件组合。",
+    "reference_urls": [
+      "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    ],
+    "review_notes": "独立かつ全組合せ可能という前提。2は条件数、3は一組落ち、8は三条件の場合との混同。規則圧縮前の表を問う。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-101",
+    "topic": "システム開発技術・不正な状態遷移",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "注文は未決済→決済済→発送済と進み、発送済から未決済へ戻せない仕様である。状態遷移テストで確認すべきことはどれか。",
+    "options": {
+      "a": "禁止操作をした後の状態を確認せずエラー文字列だけ",
+      "b": "正常な未決済から発送済までの一経路だけ",
+      "c": "状態を任意に書き換えて、仕様上の遷移条件を無視する",
+      "d": "許可された遷移と禁止された逆戻りの両方"
+    },
+    "answer": "d",
+    "explanation_ja": "正常な遷移を確認するだけでなく、許可されない操作を拒否して状態を保つことも確かめる。状態の不正変更は業務整合性を壊し得る。",
+    "explanation_zh": "状态测试应同时验证合法路径和非法逆向操作被拒绝。到达已发货一次，不代表系统不会错误退回未付款。",
+    "reference_urls": [
+      "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    ],
+    "review_notes": "状態集合と禁止遷移を題干で固定。返品等の別業務は仕様にないので勝手に追加せず、提示契約に対する受理/拒否を確認する。 独立AI交差点検：正常・異常操作と状態の保持を確認する。エラー文字列があっても実状態が不正に変わっていないかを見る。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-102",
+    "topic": "システム開発技術・修正確認と回帰",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "請求額計算の一つの誤りを直した。修正箇所の試験が通った後、既存の割引や税計算も確認する目的はどれか。",
+    "options": {
+      "a": "変更が周辺の既存機能を壊していないか調べる",
+      "b": "同じ誤りが二度と起きないと数学的に保証する",
+      "c": "仕様書を不要にする",
+      "d": "試験件数を減らすため結果を無視する"
+    },
+    "answer": "a",
+    "explanation_ja": "修正確認は元の不具合が直ったか、回帰試験は変更による別の悪影響がないかを確かめる。試験通過は全状況の完全保証ではない。",
+    "explanation_zh": "修复验证检查原问题是否消失；回归测试检查相关既有功能是否受到新改动影响。通过测试不等于对所有场景的数学保证。",
+    "reference_urls": [
+      "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    ],
+    "review_notes": "二つの目的を具体的な請求機能で区別。仕様不要や結果無視は検証目的と反し、完全保証は有限テストから導けない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-103",
+    "topic": "システム開発技術・サービス契約試験",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "利用側はAPIのamountが整数で必須だと期待している。提供側が文字列へ変更しても各単体試験は通った。連携障害を早く検出する試験はどれか。",
+    "options": {
+      "a": "利用側画面の静止画像だけを比較する",
+      "b": "提供側の実際の応答を見ず、利用側の期待値だけを返すスタブで試す",
+      "c": "利用側と提供側の共有する形式・意味の契約を検証する",
+      "d": "提供側の内部関数だけをモック化して試す"
+    },
+    "answer": "c",
+    "explanation_ja": "双方の単体内部が正しくても境界の期待が違うと接続できない。要求・応答の型、必須項目、意味を契約として検証する。",
+    "explanation_zh": "两端单元测试各自通过，不代表接口兼容。契约测试需要检查共同约定的字段类型、必填性和语义，捕获整数变字符串等变更。",
+    "reference_urls": [
+      "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    ],
+    "review_notes": "値amountの意味も含む形式不一致を具体化。外観や命名検査では境界違反を検出できず、無条件成功のスタブも見逃す。 独立AI交差点検：一方だけの仮定に合わせた試験では提供側の実応答との差を見逃す。境界の形式・意味を共通契約として検査する。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-104",
+    "topic": "システム開発技術・性質に基づく試験",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "多様な整数列を整列する関数を試験する。出力の昇順だけを検査すると、要素の欠落・重複回数の変化・別値への置換を見逃し得る。これらを検出するため追加すべき性質はどれか。",
+    "options": {
+      "a": "入力にない値を出さなければ要素の欠落は許す",
+      "b": "最小値と最大値だけを入力と一致させる",
+      "c": "入力と出力の要素と出現回数が一致する",
+      "d": "出力の長さだけを入力と一致させる"
+    },
+    "answer": "c",
+    "explanation_ja": "順序の性質に加え、要素の重複を含む多重集合が保たれることを確認する。これで欠落や不要な追加を調べられる。",
+    "explanation_zh": "除排序顺序外，还应验证元素及每个元素出现次数保持不变。只检查集合可能漏掉重复元素丢失，所以需要多重集。",
+    "reference_urls": [
+      "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    ],
+    "review_notes": "空列反例と重複値を含む理由を明示した独立性質。名前や一定実行時間は内容保持を保証せず、常時空はバグそのもの。 独立AI交差点検：同長でも値の置換があり得て、最小最大だけでも中間値を落とせる。各値の出現回数まで保持する必要がある。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-105",
+    "topic": "システム開発技術・メタモルフィック試験",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "画像回転関数の正解画像を全入力について準備できない。画素を失わない90度回転という仕様の下で、補助的な性質として確かめられるのはどれか。",
+    "options": {
+      "a": "長方形画像を1回回しても幅と高さは常に入れ替わらない",
+      "b": "2回回すとどんな画像でも元の全画素配置へ戻る",
+      "c": "同じ向きへ1回回すだけで常に元の全画素配置へ戻る",
+      "d": "同じ向きへ4回回すと元の画素配置へ戻る"
+    },
+    "answer": "d",
+    "explanation_ja": "90度を4回で360度になり、可逆な画素置換なら元に戻る。これは有用な関係だが、恒等関数の誤実装も通るので他試験も必要である。",
+    "explanation_zh": "在无损像素置换假设下，四次90度旋转应恢复原图。这是有用的变形关系，但恒等函数也可能通过，仍需其他用例补充。",
+    "reference_urls": [
+      "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    ],
+    "review_notes": "補助性質に限定して万能な正解証明としない。画素数保存を前提とし白化/面積倍化/無限幅増加は明確に不一致。 独立AI交差点検：非対称で正方形でない具体画像を反例に使える。回転4回の性質も恒等関数を排除できないため補助性質に限定する。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-106",
+    "topic": "システム開発技術・時計の制御",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "24時間後に期限切れになる処理を自動試験したい。毎回本当に24時間待つことなく境界を調べる設計はどれか。",
+    "options": {
+      "a": "全試験で24時間の固定sleepを入れる",
+      "b": "現在時刻の取得を差し替え可能にし試験では時刻を制御する",
+      "c": "期限判定は呼ばず、試験の期待結果だけを成功にする",
+      "d": "日付の表示形式だけを変え、実時計の判定を待つ"
+    },
+    "answer": "b",
+    "explanation_ja": "時計を依存として分離すれば、期限直前・同時・直後を再現できる。実際の判定ロジックは使い、時間だけを制御する。",
+    "explanation_zh": "将时钟作为可替换依赖，测试可推进到截止前后，同时执行真实业务判定。不能删除判定或固定返回成功来伪造通过。",
+    "reference_urls": [
+      "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    ],
+    "review_notes": "時間経過を再現するテストダブルであり判定結果を偽装する案と区別。表示変更では実時刻の待ちを除去できない。 独立AI交差点検：時刻依存を注入して本物の判定を動かす。表示のみや結果偽装は検証にならず、固定sleepは待ち時間削減の要件に合わない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-107",
+    "topic": "システム開発技術・競合の再現",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "更新の競合は、二処理が同じ旧値を読んだ直後に書くと発生する。再現性を高める試験方法はどれか。",
+    "options": {
+      "a": "二処理を完全に順次実行し、前処理の書込み後に後処理を読む",
+      "b": "一回だけ通常実行し、偶然重なったことを前提にする",
+      "c": "固定の短いsleepだけで常に競合順が保証されるとする",
+      "d": "両処理の読取終了を同期点で待ち合わせてから書込ませる"
+    },
+    "answer": "d",
+    "explanation_ja": "障害が起こる操作順序を明示的に作れば、単なる実行速度や固定sleepに頼るより再現しやすい。結果の整合性も検証する。",
+    "explanation_zh": "使用屏障等同步点保证两个操作都读完旧值后再写，可稳定构造竞争顺序。只跑一次碰运气或删除另一操作无法验证修复。",
+    "reference_urls": [
+      "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    ],
+    "review_notes": "具体的な競合条件を既知とする。テストで全競合スケジュールを網羅したとは言わず、この再現条件を制御する目的に限定。 独立AI交差点検：既知の読取・書込順序を同期点で明示する。直列化は問題条件をなくし、sleepや偶然だけでは到達順を保証しない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-108",
+    "topic": "システム開発技術・不安定な試験",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "同じコミットの試験が時々失敗するので、成功するまで自動再実行して緑にした。品質判断として適切なのはどれか。",
+    "options": {
+      "a": "一度成功すれば全失敗を無条件に無視してよい",
+      "b": "再実行回数が多いほどプログラムの正しさが証明される",
+      "c": "失敗ログを消すと原因も消える",
+      "d": "再実行は診断を助けても、失敗原因が解消した証拠にはならない"
+    },
+    "answer": "d",
+    "explanation_ja": "時間依存、共有状態、環境等の原因を調べる必要がある。再試行後の成功は、元の失敗経路がなくなったことを示さない。",
+    "explanation_zh": "重跑成功不能证明偶发错误已修好，需要分析时间依赖、共享状态或环境等原因。日志是诊断证据，不应删掉失败记录来换取绿色。",
+    "reference_urls": [
+      "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    ],
+    "review_notes": "再試行を全面禁止せず証拠としての限界を問う。有限成功から常時正しさは導けず、回数やログ削除は原因修正ではない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-109",
+    "topic": "システム開発技術・ミューテーション試験",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "送料条件の >= を > へ故意に変えた版でも全試験が通った。最初に検討すべき試験不足はどれか。",
+    "options": {
+      "a": "演算子を戻せば試験の不足も自動的に解消する",
+      "b": "閾値から十分離れた値だけをさらに追加すれば等号差を必ず検出できる",
+      "c": "閾値ちょうどの振る舞いを検証していない可能性",
+      "d": "変異版が通ったことを全入力の正しさの証明とする"
+    },
+    "answer": "c",
+    "explanation_ja": ">=と>の差は閾値と等しい入力で現れる。変異が検出されなければ、その境界を通す入力や結果の確認が不足している可能性がある。",
+    "explanation_zh": ">=与>在输入恰好等于阈值时才不同。变异未被测试发现，提示该边界输入或对应断言可能缺失，但需排除不可达代码等情况。",
+    "reference_urls": [
+      "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    ],
+    "review_notes": "可能性と表現し到達不能/同値変異の別要因を排除し過ぎない。変異通過を完全性の証拠とは扱わず境界確認へつなげる。 独立AI交差点検：等号差が観測できる入力と断言を検討する。遠い入力・完全保証・元へ戻すだけは境界検証を増やさない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-110",
+    "topic": "システム開発技術・性能比較条件",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "最適化前は空のキャッシュ、後は温まったキャッシュで測り、後が速かった。この比較について適切なのはどれか。",
+    "options": {
+      "a": "キャッシュ状態が異なるので変更の効果だけを分離できない",
+      "b": "最速の一回だけ比較すれば変更以外の影響は除去できる",
+      "c": "同じ秒単位で表示されていればキャッシュ条件も同一である",
+      "d": "後の測定回数だけ増やせば、キャッシュ状態の差も必ず消える"
+    },
+    "answer": "a",
+    "explanation_ja": "比較では負荷や環境、キャッシュ条件をそろえるか別々に評価する。複数要因が同時に変わると改善の原因を区別できない。",
+    "explanation_zh": "前后缓存状态不同，无法把速度差完全归因于代码改动。应控制负载与环境，分别比较冷、热缓存或采用一致条件。",
+    "reference_urls": [
+      "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    ],
+    "review_notes": "因果判断の交絡を具体例で問う。測定回数増加だけでも条件差を消せず、単位や記録削除は公平性の代替ではない。 独立AI交差点検：回数・最速値・単位は交絡要因の統制を代替しない。同じキャッシュ条件で比較する。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-111",
+    "topic": "システム開発技術・長時間の資源試験",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "画面を開閉すると毎回メモリ使用量が増え、しばらく待っても元の水準へ近づかない。解放漏れを調べる試験として適切なのはどれか。",
+    "options": {
+      "a": "起動直後の一回だけ測り、その後の保持状況を測らない",
+      "b": "タブを毎回閉じ直し、同一セッション内の開閉蓄積を確認しない",
+      "c": "同じ開閉を反復し、保持され続けるオブジェクトや購読を追跡する",
+      "d": "イベント購読を毎回追加するが解除の有無を追跡しない"
+    },
+    "answer": "c",
+    "explanation_ja": "反復後に不要なオブジェクトやイベント購読が残るかを調べると、寿命管理の漏れを特定しやすい。キャッシュの正常保持等とも区別する。",
+    "explanation_zh": "重复打开关闭并检查仍被引用的对象、监听或订阅，可定位生命周期释放问题。也应区别正常缓存，不可用清空用户数据掩盖泄漏。",
+    "reference_urls": [
+      "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    ],
+    "review_notes": "測定上増加だけで直ちにリーク断定せず保持理由を追跡。見た目・計測停止は原因診断にならず、データ全消去は不適切な回避。 独立AI交差点検：同一プロセス内で繰返して寿命を追う必要がある。毎回環境を初期化すると当該蓄積を隠す。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-112",
+    "topic": "システム開発技術・試験データの再現性",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "不具合報告に、誰の環境でも再現できる最小データを添付したい。適切なデータ設計はどれか。",
+    "options": {
+      "a": "乱数の種も初期状態も毎回不明にする",
+      "b": "実在顧客の全個人情報を無条件に添付する",
+      "c": "必要な条件を保つ架空データと初期状態を用意する",
+      "d": "結果が偶然変わるよう時刻を隠す"
+    },
+    "answer": "c",
+    "explanation_ja": "必要条件を再現する最小の架空データと初期化手順があれば、再現しやすく不要な情報も持ち込まずに済む。乱数や時刻の条件も記録する。",
+    "explanation_zh": "提供保留故障触发条件的最小虚构数据与初始状态，有助他人复现并减少不必要的数据暴露。随机种子、时间条件也应可控或记录。",
+    "reference_urls": [
+      "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    ],
+    "review_notes": "全データの無差別複写ではなく故障条件の保持を要件化。匿名化だけで必ず再現保証とはせず初期化と外部条件を含める。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-113",
+    "topic": "ソフトウェア開発管理技術・切替フラグの検証",
+    "syllabus_area": "ソフトウェア開発管理技術",
+    "difficulty": "standard",
+    "prompt": "機能フラグをOFFへ戻すと新機能を止められる設計である。ON側だけ試験することの問題はどれか。",
+    "options": {
+      "a": "OFF側はどんな変更にも影響されない",
+      "b": "フラグがあればDB変更も自動的に元へ戻る",
+      "c": "緊急にOFFへ戻した際の旧経路が壊れていても検出できない",
+      "d": "ON側の成功はOFF側の成功を必ず証明する"
+    },
+    "answer": "c",
+    "explanation_ja": "フラグによる切戻しを運用で頼るなら、OFF状態の経路や共有データとの互換性も検証する。フラグだけでデータ変更は取り消されない。",
+    "explanation_zh": "若依赖开关停用新功能，需要测试关闭状态的旧路径及数据兼容性。开关并不能自动回滚数据库，也不能从ON通过推断OFF正确。",
+    "reference_urls": [
+      "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+    ],
+    "review_notes": "復旧用フラグの具体用途を前提。両分岐が共有する変更の影響を認め、切替とDB復元を同一視しない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-114",
+    "topic": "ソフトウェア開発管理技術・段階的スキーマ変更",
+    "syllabus_area": "ソフトウェア開発管理技術",
+    "difficulty": "standard",
+    "prompt": "旧版と新版アプリが短時間同時稼働する。既存列を直ちに削除して新列だけにすると旧版が失敗する。互換性を保つ進め方はどれか。",
+    "options": {
+      "a": "新列追加後、移行や旧版互換を検証せず即座に旧列を削除する",
+      "b": "新列を追加し移行期間を設け、旧版利用がなくなってから旧列を整理する",
+      "c": "旧版が参照する列名だけを先に変更しデータをそのままにする",
+      "d": "新旧アプリの利用状況に関係なく最初に旧列を削除する"
+    },
+    "answer": "b",
+    "explanation_ja": "拡張と移行、後からの縮小を分けると、両版が稼働する期間の互換性を確保しやすい。データ移行と切替順序の検証も必要である。",
+    "explanation_zh": "先扩展新增字段、迁移数据与调用方，再在旧版本退出后清理旧字段，能降低并存期间的不兼容风险。不能通过删用户数据解决结构差异。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "同時稼働という制約から変更順序を導く。追加だけで自動同期が完成するとは述べず、移行と切替の検証を残している。 独立AI交差点検：共存期間に旧契約を保つ順序が重要。形式上の追加だけでは移行・互換性を完了したことにならない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-115",
+    "topic": "ソフトウェア開発管理技術・再現可能なビルド",
+    "syllabus_area": "ソフトウェア開発管理技術",
+    "difficulty": "standard",
+    "prompt": "同じソースから再ビルドしたのに依存ライブラリの版が変わり、動作が違った。再現性の向上に直接役立つ管理はどれか。",
+    "options": {
+      "a": "ソースのコミット識別子を記録しない",
+      "b": "生成物を手作業で改変して記録しない",
+      "c": "依存の解決結果と実行環境の版を固定・記録する",
+      "d": "毎回利用可能な最新版を無条件に入れる"
+    },
+    "answer": "c",
+    "explanation_ja": "ソースだけでなく依存とツールチェーンも成果物に影響する。ロックファイルや環境版を管理し、生成物をどの条件で作ったか追跡する。",
+    "explanation_zh": "构建产物不仅由源码决定，也受依赖和工具链版本影响。锁定依赖、记录环境与提交，有助可复现并追溯产物来源。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "完全なビット一致の全条件を列挙する設問ではなく、観測された依存差への直接策。無条件最新版や未記録手修正は再現性を下げる。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-116",
+    "topic": "システム開発技術・モジュール間結合",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "複数モジュールが一つの共有変数の書式を暗黙に知っており、書式変更のたびに無関係な機能も壊れる。改善方針として適切なのはどれか。",
+    "options": {
+      "a": "共有変数への書込み箇所をさらに増やす",
+      "b": "必要な情報を明示した安定したインタフェースを介してやり取りする",
+      "c": "依存関係を文書から削除する",
+      "d": "各モジュールに書式変換を別々に複製する"
+    },
+    "answer": "b",
+    "explanation_ja": "暗黙の共有状態への依存を減らし、境界で型や契約を明示すると変更の影響を限定しやすい。複製や隠蔽は依存そのものを解消しない。",
+    "explanation_zh": "通过明确稳定的接口传递必要信息，可降低对隐式全局格式的耦合。增加写入点或复制转换逻辑会扩散变更，删文档只会隐藏依赖。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "低結合を通信ゼロや共有一切禁止と同一視せず、契約の明示と影響範囲に着目。各誤答が変更箇所増大/不可視化をもたらす。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-117",
+    "topic": "システム開発技術・凝集度",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "一つの関数が税額計算、画像縮小、メール接続設定を行い、別々の理由で頻繁に変更される。責務の分割として適切なのはどれか。",
+    "options": {
+      "a": "無関係な機能をさらに追加する",
+      "b": "全関数を一つの名前へ統合する",
+      "c": "一緒に変わる理由や目的ごとに処理を分ける",
+      "d": "行数が同じになるよう途中で機械的に二分する"
+    },
+    "answer": "c",
+    "explanation_ja": "凝集度は関連する処理がまとまっている度合いである。変更理由の異なる処理を分けると理解と影響分析をしやすくなる。",
+    "explanation_zh": "税计算、图像处理和邮件配置因不同原因变化，按职责拆分比按代码行数平均切开更合理，也更便于测试与维护。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "責務分割とサイズだけの分割を区別。関数が常に一行であるべき等の機械規則は主張せず、業務目的と変更理由を根拠にする。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-118",
+    "topic": "システム開発技術・依存の抽象化",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "請求ロジックが特定メール製品の接続コードを直接呼び、製品変更のたびに請求計算を修正している。改善案はどれか。",
+    "options": {
+      "a": "請求側は通知インタフェースに依存し、製品別処理を別実装へ分ける",
+      "b": "製品の内部構造を請求関数へさらにコピーする",
+      "c": "請求計算の結果をメール製品名で変える",
+      "d": "試験から通知呼出しの確認を全て削る"
+    },
+    "answer": "a",
+    "explanation_ja": "高位の請求処理を具体的な通知製品から分離する。必要な契約に依存させれば、通知実装の交換や試験用実装を選びやすい。",
+    "explanation_zh": "让计费逻辑依赖通知接口，具体邮件产品由适配实现承担。更换产品时可减少对业务计算的影响，并便于使用测试实现。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "依存性逆転/注入の概念を具体例で問う。契約まで無くす案ではなく、無関係な製品都合で金額を変えたり検証を消す案は要件不一致。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-119",
+    "topic": "システム開発技術・置換可能な契約",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "呼出し側は保存インタフェースのsaveが有効データを保存できると期待する。読取り専用実装がこのインタフェースを名乗り、saveを常に未対応として拒む。設計上の問題はどれか。",
+    "options": {
+      "a": "呼出し側全てが具象型を調べる分岐を持てば元の保存契約を満たしたことになる",
+      "b": "約束した保存能力を満たさず、呼出し側が同じ契約で置換できない",
+      "c": "インタフェース名が一致すれば動作の違いは置換可能性へ影響しない",
+      "d": "読取り専用ならsaveを何もしない成功として返せば契約を満たす"
+    },
+    "answer": "b",
+    "explanation_ja": "型名が一致しても必要な振る舞いが欠ければ置換可能ではない。読取りと書込みの能力を分けたインタフェース等を検討する。",
+    "explanation_zh": "同名接口不代表行为符合约定。只读实现无法提供承诺的保存能力，可考虑分离读写接口，不能假装保存成功。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "有効データで通常saveを保証する契約を題干に明示。失敗が一切許されないという一般論ではなく、能力を常時提供しない点が問題。 独立AI交差点検：保存能力の約束を実装する必要がある。成功偽装・名前だけ・利用側の回避分岐では元の契約を満たす実装にならない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-120",
+    "topic": "システム開発技術・計算方式の交換",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "配送料の計算方式が国内便・国際便・店舗受取で異なる。共通の計算操作を持つ方式を選び、実行時に差し替える設計で主に分離するものはどれか。",
+    "options": {
+      "a": "注文の入力内容に関係なく一つの料金結果を共有すること",
+      "b": "全計算方式で同じ物理ストレージを必ず使うこと",
+      "c": "配送料を求めるアルゴリズムの違い",
+      "d": "通知先の登録と一斉配信の仕組み"
+    },
+    "answer": "c",
+    "explanation_ja": "同じ操作の実装として計算方式を別にすると、呼出し側は方式の詳細に依存せず切替えられる。方式ごとの条件や結果の契約はそろえる。",
+    "explanation_zh": "把不同运费算法封装成实现相同操作的策略，可在运行时替换，调用者无需了解各算法内部。共同输入输出约定仍需一致。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "Strategyの振る舞いを題干で定義。権限共有や物理形式等は計算方式の差替えという対象に対応しない。全条件分岐禁止とは述べない。 独立AI交差点検：共通インタフェースの背後に異なる計算規則を置くStrategyの効果。結果の共通化や通知・保存方式の分離ではない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-121",
+    "topic": "システム開発技術・変更通知",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "学習進捗が変わると統計表示とバッジ表示を更新したい。進捗側が個々の表示部品を直接呼ばず、登録された受信先へ変更を知らせる構成の利点はどれか。",
+    "options": {
+      "a": "全受信先の処理が必ず同時に成功する",
+      "b": "通知先を追加・解除しても進捗計算本体への変更を抑えられる",
+      "c": "通知を登録すれば解除処理は永久に不要になる",
+      "d": "通知回数に関係なく計算負荷は必ずゼロになる"
+    },
+    "answer": "b",
+    "explanation_ja": "購読による通知は発行側と受信側を分離しやすい。一方、不要な購読の解除や受信側の失敗、通知頻度は管理する必要がある。",
+    "explanation_zh": "观察者式通知能减轻进度计算对具体UI组件的依赖。但仍需取消无用订阅、处理接收方异常，并控制通知频率。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "疎結合という限定利点を問う。全成功・費用ゼロ・解除不要という保証は通知方式から導けない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-122",
+    "topic": "システム開発技術・生成処理の集約",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "各画面が同じ複雑な接続オブジェクトを別々の設定手順で作り、設定漏れが発生している。生成処理を専用の関数へ集約する狙いはどれか。",
+    "options": {
+      "a": "設定内容を利用者の入力なしに全て推測できる",
+      "b": "オブジェクトの寿命管理が自動的に不要になる",
+      "c": "生成時に満たすべき条件を一箇所でそろえやすくする",
+      "d": "全オブジェクトを必ず一個だけにする"
+    },
+    "answer": "c",
+    "explanation_ja": "生成の入口をそろえると必須設定や初期化手順を共有できる。Factory的な集約と単一インスタンス化、寿命管理は別の設計判断である。",
+    "explanation_zh": "集中创建流程有助统一必需配置与初始化顺序，但不等于必须使用单例，也不会免除释放资源等生命周期管理。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "生成集約の効果を対象としFactoryとSingletonの混同を排除。設定推測と自動解放は生成場所一元化だけでは得られない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-123",
+    "topic": "システム開発技術・循環依存",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "会員モジュールが課金モジュールを読み込み、課金も会員の内部関数を読み込み、単独試験が難しい。共通に必要な契約を独立モジュールへ分ける目的はどれか。",
+    "options": {
+      "a": "片側の内部関数を別名で公開するだけで相互依存を維持する",
+      "b": "双方向の内部依存を減らし境界を明確にする",
+      "c": "共通の型を各モジュールへ別々に複製し、同期方法を決めない",
+      "d": "共通契約のモジュールからも両者の内部実装へ相互依存させる"
+    },
+    "answer": "b",
+    "explanation_ja": "共通の型や契約を適切な層に置くことで、互いの内部実装を直接参照する必要を減らせる。分割後の責務も明確にする。",
+    "explanation_zh": "抽取共同契约到合适的独立层，可减少彼此内部实现之间的循环依赖，便于独立测试和理解边界。仅改名不会改变依赖图。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "何でも共通モジュールへ置くことを推奨せず必要な契約に限定。依存拡大/試験禁止/隠蔽は問題の構造を改善しない。 独立AI交差点検：契約の独立した層で双方向内部依存を減らす。複製や名前変更、新たな循環では境界を解消しない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-124",
+    "topic": "システム開発技術・エラーの分類",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "入力した件数が仕様範囲外であるとAPIが返した。クライアントが同じ入力を自動再送し続ける設計の問題はどれか。",
+    "options": {
+      "a": "どんな検証エラーも時間が経てば必ず成功する",
+      "b": "再送するほど入力の値が自動的に正しくなる",
+      "c": "入力を直さなければ同じ検証失敗を繰り返す",
+      "d": "検証失敗は必ず通信障害と同じ原因である"
+    },
+    "answer": "c",
+    "explanation_ja": "入力に起因する恒常的な失敗と一時的な障害を区別する。前者は利用者が修正できる情報を返し、同じ要求の無限再送を避ける。",
+    "explanation_zh": "应区分确定性的输入错误与临时故障。参数不变时通常仍会验证失败，应提示修正，而不是无限重试同一无效请求。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "入力範囲違反という原因が既知。仕様や入力が変わらない限りを前提にし、全エラーが永久失敗と一般化しない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-125",
+    "topic": "システム開発技術・タイムアウトの意味",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "注文登録要求を送った後、応答待ちがタイムアウトした。サーバで登録が完了したかクライアントには分からない。この状態の扱いとして適切なのはどれか。",
+    "options": {
+      "a": "タイムアウトなら登録されていないと必ず断定する",
+      "b": "未確定として同じ操作識別子で状態確認や安全な再試行を行う",
+      "c": "利用者に必ず登録成功と表示する",
+      "d": "別の新規注文として無条件に何度も送る"
+    },
+    "answer": "b",
+    "explanation_ja": "応答が届かないことと処理の未実行は同じではない。操作IDによる状態確認や重複防止を備えた再試行で結果を確定させる。",
+    "explanation_zh": "超时只表示未及时收到响应，服务端可能已经提交。应通过稳定操作ID查询或幂等重试确认结果，避免重复下单或虚报成功。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "サーバ結果不明という前提から両極の断定を排除。コード側待機取消しが遠隔処理取消しを保証するとは言わない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-126",
+    "topic": "システム開発技術・再試行の集中",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "多数の端末が同時に失敗し、全てが正確に1秒後に再送して再び過負荷になる。再試行時刻を分散する改善はどれか。",
+    "options": {
+      "a": "待ち時間を段階的に増やし適切なランダムな揺らぎも加える",
+      "b": "全端末が同時刻へそろうよう再試行を同期する",
+      "c": "全端末で同じ固定待ち時間だけを長くする",
+      "d": "成功済みを含む全要求を制限なく再送する"
+    },
+    "answer": "a",
+    "explanation_ja": "バックオフとジッタは再送の集中を弱める。試行回数や総期限、サーバが示す待ち時間も考慮し、恒久エラーは再送対象から分ける。",
+    "explanation_zh": "退避并加入随机抖动可分散重试流量，降低端点同步再冲击。还需限定总期限与次数，并区分不适合重试的永久错误。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "集中が原因と観測された事例。必ず成功する保証ではなく負荷分散の効果を問う。同期待機/無制限連続送信/成功再送は負荷を増やす。 独立AI交差点検：同じ待ち時間だけを変えても端末間の同期が残る。乱数揺らぎとバックオフで集中を弱め、成功要求の無限再送はしない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-127",
+    "topic": "システム開発技術・キャッシュキーの文脈",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "学習記録APIの結果をURLだけをキーにキャッシュすると、利用者を切り替えた直後に前の利用者の結果が見える。設計上考慮すべきことはどれか。",
+    "options": {
+      "a": "URLをハッシュ化するだけで利用者ごとの文脈を分けない",
+      "b": "全個人結果を公開キャッシュとして同じ値へまとめる",
+      "c": "データが誰に属するかを含めたキャッシュ範囲と無効化",
+      "d": "有効期限だけを少し短くし、異なる利用者を同じキーのまま扱う"
+    },
+    "answer": "c",
+    "explanation_ja": "個人別結果は認証主体や権限の文脈に依存する。適切な分離とアカウント切替時の扱いを決め、別人のデータを再利用しない。",
+    "explanation_zh": "个人学习结果依赖用户身份，缓存键和作用域需包含所属用户或正确隔离；切换账号时也要处理旧缓存，不能只按相同URL复用。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "問題をURL形状でなく主体依存と位置付ける。単に期限短縮すれば完全に安全とはせず、分離と無効化の両方を検討する。 独立AI交差点検：URLの変換や短いTTLだけでは利用者間分離の保証にならない。認証主体や権限をキャッシュ文脈へ反映する。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-128",
+    "topic": "システム開発技術・非同期応答の逆転",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "standard",
+    "prompt": "検索語Aの要求の後に検索語Bを送った。Bの応答が先に表示され、その後届いたAの応答が上書きしてしまう。適切な対策はどれか。",
+    "options": {
+      "a": "受信順だけを最新の利用者意図の順とみなす",
+      "b": "送信開始時だけ現在語を確認し、応答時は無条件に上書きする",
+      "c": "要求Aの完了を待たずBを禁止し、最新語の結果は表示しない",
+      "d": "応答が現在の検索要求に対応するか識別してから表示へ反映する"
+    },
+    "answer": "d",
+    "explanation_ja": "通信の完了順は送信順と一致するとは限らない。要求番号や現在の検索条件との一致を確認すれば、古い結果による上書きを抑えられる。",
+    "explanation_zh": "异步响应可能乱序到达。用请求序号或当前查询条件确认响应仍有效，再更新页面，避免旧请求覆盖用户最新查询结果。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "Bが現ユーザ意図と明示。キャンセルだけで相手処理を必ず止められるとは仮定せず反映時の照合を採用する。 独立AI交差点検：結果反映時の現要求との照合が必要。送信時の確認だけや受信順の仮定は遅延応答を排除しない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-129",
+    "topic": "ソフトウェア開発管理技術・処理の追跡",
+    "syllabus_area": "ソフトウェア開発管理技術",
+    "difficulty": "standard",
+    "prompt": "一つの要求が複数サービスを通るため、時刻だけのログでは別要求と混ざって原因が追いにくい。改善として適切なのはどれか。",
+    "options": {
+      "a": "時刻を細かくするだけで要求ごとの識別情報は持たない",
+      "b": "同じ要求に相関IDを付け、必要なログへ引き継ぐ",
+      "c": "各サービスが無関係な新IDを作り、対応関係を記録しない",
+      "d": "全要求に同じ固定IDを付ける"
+    },
+    "answer": "b",
+    "explanation_ja": "要求の文脈を表す識別子が各区間で一貫していれば、関連イベントをまとめて追える。時刻や区間情報も併用し識別子へ不要な個人情報を含めない。",
+    "explanation_zh": "为同一请求贯穿各服务传递关联ID，可把分散日志串联起来。所有请求同一ID无区分力，仍应保留有用时刻与服务信息。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "相関IDで因果関係全てを自動証明するとは述べず、関連付けの手掛かりとする。固定全共通IDと改ざんでは識別を壊す。 独立AI交差点検：同じ処理を区間間で結び付けられるIDが必要。共通固定値・無関係なID・時刻だけでは要求の混在を解消しない。"
+  },
+  {
+    "id": "fe-ai-20261202-tech-130",
+    "topic": "システム開発技術・確定後通知の欠落",
+    "syllabus_area": "システム開発技術",
+    "difficulty": "advanced",
+    "prompt": "注文をDBへ確定した直後、通知送信前に停止すると通知が失われる。注文と未送信イベントを同じDBトランザクションで保存し、後で送る設計の狙いはどれか。",
+    "options": {
+      "a": "確定した注文に対応する送信すべき事実を永続化する",
+      "b": "注文確定前に成功通知を無条件に送る",
+      "c": "通知がネットワーク上で必ず一回だけ届くと保証する",
+      "d": "DBのコミットを一切不要にする"
+    },
+    "answer": "a",
+    "explanation_ja": "同じトランザクションで送信予定を残せば、再開後に未処理イベントを見つけられる。送信後の記録失敗では再送があり得るので受信側の重複対策も必要になる。",
+    "explanation_zh": "事务性发件箱把订单与待发事件一同提交，故障恢复后仍能找到需要通知的事实。但可能重复投递，仍需接收方幂等处理，不能宣称网络恰好一次。",
+    "reference_urls": [
+      "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html"
+    ],
+    "review_notes": "保存の原子性と配送のexactly-onceを区別。DBと送信を一つの分散トランザクションにしたと仮定せず、重複可能性を説明する。"
+  }
+]
