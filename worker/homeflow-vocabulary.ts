@@ -2,7 +2,7 @@
 // and all other single-user study endpoints remain independent and must NOT
 // accept HomeFlow's new identity cookie until full personal isolation ships.
 // Two people may bookmark the same (language,term) without sharing state.
-import {verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
+import {readBoundedText,verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
 
 type StudyEnv={
  DB:D1Database
@@ -37,7 +37,7 @@ async function readMutation(req:Request,url:URL){
   req.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')
   return null
  try{
-  const raw=await req.text()
+  const raw=await readBoundedText(req,18000*3)
   const v=raw.length<=18000?JSON.parse(raw):null
   return v&&typeof v==='object'&&!Array.isArray(v)?v as Record<string,unknown>:null
  }catch{return null}
@@ -51,7 +51,7 @@ async function list(env:StudyEnv,url:URL,user:Actor){
   return json({code:'INVALID_LIMIT'},400)
  const sync=url.searchParams.get('sync')==='1'
  const rows=await env.DB.prepare(
-  'SELECT language,term,entry_json,is_deleted,saved_at FROM homeflow_saved_vocabulary '+
+  'SELECT language,term,entry_json,is_deleted,saved_at,revision FROM homeflow_saved_vocabulary '+
   'WHERE homeflow_user_id=? AND (language>? OR(language=? AND term>?)) '+
   'AND (?=1 OR is_deleted=0) ORDER BY language,term LIMIT ?')
   .bind(user.user_id,page.language,page.language,page.term,sync?1:0,requested+1)
@@ -60,7 +60,7 @@ async function list(env:StudyEnv,url:URL,user:Actor){
  return json({ok:true,items:pageRows.map(r=>({
   language:r.language,term:r.term,is_deleted:r.is_deleted===1,
   entry:r.is_deleted===1?null:JSON.parse(String(r.entry_json)),
-  saved_at:r.saved_at
+  saved_at:r.saved_at,revision:r.revision
  })),next_cursor:(rows.results||[]).length>requested?
   String(pageRows.at(-1)?.language)+':'+String(pageRows.at(-1)?.term):null,
   scope:'user',actor_user_id:user.user_id})
@@ -70,8 +70,11 @@ async function save(req:Request,env:StudyEnv,url:URL,user:Actor){
  if(!data)return json({code:'BAD_ORIGIN_OR_BODY'},403)
  // Match originating PWA actor to freshly introspected HomeFlow identity.
  if(data.expected_user_id!==user.user_id)return json({code:'ACTOR_CHANGED'},403)
- if(Object.keys(data).some(k=>!['expected_user_id','language','term','action','entry','explicit'].includes(k)))
+ if(Object.keys(data).some(k=>!['expected_user_id','language','term','action','entry','explicit','expected_revision'].includes(k)))
   return json({code:'INVALID_FIELDS'},400)
+ const expected=data.expected_revision
+ if(expected!==undefined&&(typeof expected!=='number'||!Number.isSafeInteger(expected)||expected<0))
+  return json({code:'INVALID_REVISION'},400)
  const language=data.language,term=data.term,action=data.action
  if(typeof language!=='string'||!languages.has(language)||
   typeof term!=='string'||!term.trim()||term.length>100||
@@ -88,15 +91,20 @@ async function save(req:Request,env:StudyEnv,url:URL,user:Actor){
  const removed=action==='remove'?1:0
  const stamp=new Date().toISOString()
  const h=await sha(language+'\u0000'+term)
- const batch=await env.DB.batch([
+ // An old unversioned client may create an absent word or replay identical
+ // content. It may not overwrite a changed word or resurrect a tombstone.
+ const mutation=expected===undefined||expected===0?
   env.DB.prepare('INSERT INTO homeflow_saved_vocabulary '+
    '(homeflow_user_id,language,term,entry_json,is_deleted,updated_by_user_id,saved_at) '+
-   'VALUES(?,?,?,?,?,?,?) ON CONFLICT(homeflow_user_id,language,term) DO UPDATE SET '+
-   'entry_json=excluded.entry_json,is_deleted=excluded.is_deleted,'+
-   'updated_by_user_id=excluded.updated_by_user_id,saved_at=excluded.saved_at '+
-   'WHERE homeflow_saved_vocabulary.entry_json<>excluded.entry_json '+
-   'OR homeflow_saved_vocabulary.is_deleted<>excluded.is_deleted')
-   .bind(user.user_id,language,term,raw,removed,user.user_id,stamp),
+   'VALUES(?,?,?,?,?,?,?) ON CONFLICT(homeflow_user_id,language,term) DO NOTHING')
+   .bind(user.user_id,language,term,raw,removed,user.user_id,stamp):
+  env.DB.prepare('UPDATE homeflow_saved_vocabulary SET entry_json=?,is_deleted=?,'+
+   'updated_by_user_id=?,saved_at=?,revision=revision+1 '+
+   'WHERE homeflow_user_id=? AND language=? AND term=? AND revision=? '+
+   'AND (entry_json<>? OR is_deleted<>?)')
+   .bind(raw,removed,user.user_id,stamp,user.user_id,language,term,expected,raw,removed)
+ const batch=await env.DB.batch([
+  mutation,
   env.DB.prepare('INSERT INTO homeflow_vocabulary_events '+
    '(event_id,actor_user_id,action,term_sha256,affected_count,created_at) '+
    "SELECT ?,?,?,?,1,? WHERE changes()=1")
@@ -105,8 +113,17 @@ async function save(req:Request,env:StudyEnv,url:URL,user:Actor){
  if(![0,1].includes(batch[0]?.meta?.changes??-1)||
   batch[1]?.meta?.changes!==batch[0]?.meta?.changes)
   return json({code:'VOCABULARY_WRITE_CONFLICT'},409)
+ const current=await env.DB.prepare('SELECT entry_json,is_deleted,revision FROM homeflow_saved_vocabulary '+
+  'WHERE homeflow_user_id=? AND language=? AND term=?').bind(user.user_id,language,term)
+  .first<{entry_json:string;is_deleted:number;revision:number}>()
+ if(!current||current.entry_json!==raw||current.is_deleted!==removed)
+  return json({code:expected===undefined?'VOCABULARY_REFRESH_REQUIRED':'VOCABULARY_VERSION_CONFLICT',
+   error:'生词已在另一台设备更新，请刷新后确认。旧版应用请更新后再试。',
+   current_revision:current?.revision??0,actor_user_id:user.user_id,
+   current:current?{revision:current.revision,is_deleted:current.is_deleted===1,
+    entry:current.is_deleted===1?null:JSON.parse(current.entry_json)}:null},409)
  return json({ok:true,term,language,saved:removed===0,
-  actor_user_id:user.user_id,replayed:batch[0].meta.changes===0})
+  revision:current.revision,actor_user_id:user.user_id,replayed:batch[0].meta.changes===0})
 }
 async function adopt(req:Request,env:StudyEnv,url:URL,user:Actor){
  // HomeFlow owner has already completed original 12h legacy proof during

@@ -49,7 +49,7 @@ for(const [arr,target] of [[[2,5,7,11,14,18,21],14],[[3,6,9,12,15,18,21,24,27],6
 for(const arr of [[5,1,4,2,3],[4,3,1,5,2,6]]) {
   let a=[...arr],swaps=0
   for(let i=0;i<a.length-1;i++)for(let j=0;j<a.length-1-i;j++)if(a[j]>a[j+1]){[a[j],a[j+1]]=[a[j+1],a[j]];swaps++}
-  add('bubble-swaps','隣り合う要素が逆順なら交換する昇順バブルソートを行う。交換の総回数はどれか。\n\na ← '+fmt(arr)+'\nfor i を 1 から '+(arr.length-1)+' まで増やす\n  for j を 1 から n - i まで増やす\n    if a[j] > a[j+1] なら a[j] と a[j+1] を交換し count を1増やす\n  endfor\nendfor\nreturn count',
+  add('bubble-swaps','隣り合う要素が逆順なら交換する昇順バブルソートを行う。交換の総回数はどれか。\n\na ← '+fmt(arr)+'\nn ← '+arr.length+'\ncount ← 0\nfor i を 1 から '+(arr.length-1)+' まで増やす\n  for j を 1 から n - i まで増やす\n    if a[j] > a[j+1] なら a[j] と a[j+1] を交換し count を1増やす\n  endfor\nendfor\nreturn count',
     swaps,[swaps-2,swaps+1,swaps+2],'隣接交換1回で逆転対が1組解消する。元の配列の逆転対は '+swaps+' 組なので交換は '+swaps+' 回。')
 }
 // 5. Rotation.
@@ -129,7 +129,7 @@ for(const n of [4,6]){
 for(const [keys,size] of [[[10,17,24,31],7],[[9,13,17,21,25],8]]){
   const table=new Array(size).fill(null);let collisions=0;let explanation=[]
   for(const key of keys){let pos=key%size,steps=0;while(table[pos]!==null){collisions++;steps++;pos=(pos+1)%size}table[pos]=key;explanation.push(key+'→'+pos+'（衝突'+steps+'）')}
-  add('linear-probing','長さ '+size+' の空のハッシュ表に '+fmt(keys)+' を順に格納する。h(x)=x mod '+size+'，衝突時は次の添字を空きが見つかるまで1ずつ調べる（線形探索）。空きでない添字を調べた回数の合計はどれか。\n\nfor key in '+fmt(keys)+'\n  pos ← key mod '+size+'\n  while table[pos] が使用中\n    collisions ← collisions + 1\n    pos ← (pos + 1) mod '+size+'\n  endwhile\n  table[pos] ← key\nendfor\nreturn collisions',
+  add('linear-probing','長さ '+size+' の空のハッシュ表に '+fmt(keys)+' を順に格納する。h(x)=x mod '+size+'，衝突時は次の添字を空きが見つかるまで1ずつ調べる（線形探索）。空きでない添字を調べた回数の合計はどれか。\n\ntable ← 長さ '+size+' の空配列（添字0から）\ncollisions ← 0\nfor key in '+fmt(keys)+'\n  pos ← key mod '+size+'\n  while table[pos] が使用中\n    collisions ← collisions + 1\n    pos ← (pos + 1) mod '+size+'\n  endwhile\n  table[pos] ← key\nendfor\nreturn collisions',
     collisions,[collisions-1,collisions+1,collisions+2],explanation.join('、')+'。衝突した回数は合計 '+collisions+' 回。')
 }
 // 16. Count distinct values using a set.
@@ -165,8 +165,34 @@ for(const arr of [[9,4,6,1,8],[7,3,10,5,2]]){
 for(const [word,pattern] of [['ABABAABA','ABA'],['AAAAABA','AA']]){
   let count=0,positions=[]
   for(let i=0;i<=word.length-pattern.length;i++)if(word.slice(i,i+pattern.length)===pattern){count++;positions.push(i+1)}
-  add('substring-matches','文字列中でパターンの一致開始位置を1文字ずつずらして確認する。重なり合う一致も数えた場合，件数はいくつか。\n\ntext ← "'+word+'"\npattern ← "'+pattern+'"\nfor i を 1 から '+(word.length-pattern.length+1)+' まで増やす\n  if text の i 文字目からの'+pattern.length+'文字が pattern と一致したら count を1増やす\nendfor\nreturn count',
+  add('substring-matches','文字列中でパターンの一致開始位置を1文字ずつずらして確認する。重なり合う一致も数えた場合，件数はいくつか。\n\ntext ← "'+word+'"\npattern ← "'+pattern+'"\ncount ← 0\nfor i を 1 から '+(word.length-pattern.length+1)+' まで増やす\n  if text の i 文字目からの'+pattern.length+'文字が pattern と一致したら count を1増やす\nendfor\nreturn count',
     count,[count-1,count+1,pattern.length],'一致開始位置（1から数える）は '+fmt(positions)+'。重複していても数えるので計 '+count+' 件。')
+}
+
+const chineseAlgorithmExplanations = {
+  'divisible-sum': '依次检查区间内的整数，只累加除以给定除数后余数为0的数；没有命中条件的数不参与求和。',
+  'prefix-sum': '前缀和p[i]包含从第1项到第i项的总和。求闭区间[left,right]的和时，用p[right]减去p[left−1]，注意不能减p[left]。',
+  'binary-search': '每轮先取左右端点平均值向下取整作为中点，只把对该中间元素的一次比较计入次数；命中目标后立即结束。',
+  'bubble-swaps': '先把交换次数count初始化为0并明确数组长度n。每次相邻逆序元素交换会消去一个逆序对，因此总交换次数等于初始逆序对数。',
+  'right-rotation': '每轮先保存末尾元素，再从右向左移动其余元素，最后把保存值放到首位。移动次数可以对数组长度取余。',
+  'stack-top': '栈遵循后进先出。push在栈顶加入元素，pop删除栈顶；top仅查看最后剩下的栈顶，不再删除。',
+  'queue-front': '队列遵循先进先出。enq加入队尾，deq删除队首；front返回所有操作完成后仍留在队首的元素。',
+  'run-length': '把连续相同字符作为一组，输出该字符及这一组的长度。不同位置、没有相邻的同一字符不能合并为同一组。',
+  'xor-checksum': '逐位执行异或；同一位上1的数量为奇数时结果为1，为偶数时结果为0。这里不是普通加法或按位或。',
+  'popcount': '每轮用mod 2取得最低位并累加，然后把x除以2向下取整。直到x为0时，count等于原数二进制中1的个数。',
+  'euclid-steps': '每轮只计算一次a mod b，再把(a,b)更新为(b,余数)。余数为0的最后一轮仍需计数，随后b为0才退出。',
+  'triangle-loop': '外层i依次增加，内层分别执行1、2、…、n次，所以总次数为n(n+1)/2，而不是n²。',
+  'max-window': '对每一个合法起点，计算给定固定长度窗口内的和并更新最大值。窗口可以重叠，最后一个合法起点也要检查。',
+  'recurrence': '从明确的初始值f(0)出发，每一步按f(k)=2f(k−1)+1递推。必须先求前一项，再计算当前项。',
+  'linear-probing': '空表的下标从0开始，冲突计数从0开始。每检查一个已占用位置就加1，再循环向后探测；找到空位本身不计作冲突。',
+  'distinct-set': '集合只保留不同的值。同一个数多次加入不会增加元素个数，最后返回去重后的种类数。',
+  'increasing-run': '只有当前值严格大于前一值才延长连续段，否则当前长度重置为1。求的是连续上升段，不是可以跳过元素的最长上升子序列。',
+  'knapsack': '每件物品最多选一次。枚举所有子集，排除总重量超过容量的组合，再在其余组合中比较总价值。',
+  'selection-first-pass': '选择排序第一轮寻找整个未排序区间的最小值，与首元素交换。因此第一轮结束后首元素必为全数组最小值。',
+  'substring-matches': '计数器从0开始，每次只把起点右移一个字符，逐一检查长度等于模式串的片段。允许重叠的匹配，不能在命中后直接跳过整个模式长度。',
+}
+for (const question of questions) {
+  question.explanation += '\n中文解析：' + chineseAlgorithmExplanations[question.template]
 }
 
 if(questions.length!==40||new Set(questions.map(q=>q.id)).size!==40)throw Error('Expected 40 reviewed algorithmic exercises')

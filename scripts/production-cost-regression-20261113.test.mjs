@@ -52,5 +52,23 @@ test('authenticated write quota cleanup is amortized while retaining atomic admi
   const cleanup=handler.indexOf('DELETE FROM auth_write_rate_limits WHERE expires_at <= ?')
   assert.ok(admission>=0 && cleanup>admission)
   assert.match(handler,/if \(Number\(row\?\.requests\) === 1\)/)
-  assert.match(handler,/if \(Number\(row\?\.requests \|\| 0\) > 60\)/)
+  const ts = await import('typescript')
+  const compiled = ts.transpile(code, { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext })
+  const { checkWriteRateLimit } = await import('data:text/javascript;base64,' + Buffer.from(compiled).toString('base64'))
+  for (const [row, expectedStatus, expectedCleanup] of [
+    [{ requests: 1 }, 0, 1], [{ requests: 60 }, 0, 0],
+    [{ requests: 61 }, 429, 0], [null, 503, 0],
+  ]) {
+    let cleaned = 0
+    const DB = { prepare(sql) { return { bind() { return this },
+      first: async () => { assert.match(sql, /RETURNING requests/); return row },
+      run: async () => { assert.match(sql, /DELETE FROM auth_write_rate_limits/); cleaned++; return {} },
+    } } }
+    const response = await checkWriteRateLimit(new Request('https://study.test/api/vocabulary/saved'), {
+      DB, AUTH_PASSWORD: 'private-test-password-long', AUTH_SESSION_SECRET: 's'.repeat(32),
+    })
+    assert.equal(response?.status || 0, expectedStatus)
+    assert.equal(cleaned, expectedCleanup)
+    if (expectedStatus === 429) assert.ok(Number(response.headers.get('retry-after')) > 0)
+  }
 })

@@ -148,14 +148,7 @@ jobs:
             public/language-cards/
             public/learner-lexicon/
             scripts/.generated/lexicon-source-examples.json
-          key: public-language-fixtures-v1-${{ runner.os }}-py312-${{ hashFiles('scripts/generate_language_sentence_seed.py', 'scripts/build_static_learner_dictionary.py', 'scripts/lexicon_example_matching.py', 'scripts/curated-learner-words.json', 'migrations/0079_language_learning_6000_cards.sql') }}
-
-      - name: Restore cached Tatoeba sentence exports
-        if: steps.language-artifacts.outputs.cache-hit != 'true'
-        uses: actions/cache@v4
-        with:
-          path: /tmp/language-sentence-sources
-          key: tatoeba-sentence-exports-v1-${{ runner.os }}
+          key: public-language-fixtures-v2-${{ runner.os }}-py312-${{ hashFiles('scripts/generate_language_sentence_seed.py', 'scripts/tatoeba_snapshot.py', 'data/tatoeba/manifest.json', 'data/tatoeba/*.json.gz', 'scripts/build_static_learner_dictionary.py', 'scripts/lexicon_example_matching.py', 'scripts/curated-learner-words.json', 'migrations/0079_language_learning_6000_cards.sql') }}
 
       - name: Generate attributed Japanese and English sentence migration
         if: steps.language-artifacts.outputs.cache-hit != 'true'
@@ -188,7 +181,9 @@ jobs:
         run: node scripts/generate_fe_practice_bank.mjs
 
 
-      - name: Run automated regression tests
+      # npm test includes question-bank-execution.test.mjs: every migrated FE B
+      # program, semantic contract, and additive repair is checked, not a sample.
+      - name: Run complete regression and question-bank execution tests
         run: npm test
 
       - name: Generate immutable release version marker
@@ -198,6 +193,23 @@ jobs:
         env:
           VITE_APP_VERSION: ${{ github.sha }}
         run: npm run build
+
+      - name: Install Chromium and WebKit with system dependencies
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Verify mobile layouts and exam recovery in Chromium and WebKit
+        env:
+          BROWSER_ENGINES: chromium,webkit
+        run: npm run test:browser
+
+      - name: Archive browser simulation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-simulation-report
+          path: quality-reports/browser/
+          retention-days: 14
+          if-no-files-found: warn
 
       # Fail before any production D1 migration if Vite did not package static lessons.
       - name: Verify static lesson and dictionary assets included in dist (zero D1 reads)

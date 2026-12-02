@@ -1,6 +1,6 @@
 // Original Zhixue practical training with HomeFlow user-scoped submissions.
 // Never unlock legacy /api/scenarios or /api/scenario-attempts from an SSO cookie.
-import {verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
+import {readBoundedText,verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
 type Env={DB:D1Database;APP_ENV?:string;HOMEFLOW_STUDY_SSO_ENABLED?:string;
  HOMEFLOW_STUDY_EXAMS_ENABLED?:string;STUDY_PUBLIC_ORIGIN?:string;
  HOMEFLOW_OAUTH_ORIGIN?:string;STUDY_SSO_ENCRYPTION_KEY?:string;
@@ -36,7 +36,7 @@ async function submit(req:Request,env:Env,url:URL,actor:Actor){
   req.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')
   return json({code:'BAD_ORIGIN_OR_BODY'},403)
  let body:Record<string,unknown>
- try{const raw=await req.text();if(raw.length>1400)throw Error('too large')
+ try{const raw=await readBoundedText(req,1400*3);if(raw.length>1400)throw Error('too large')
   body=JSON.parse(raw) as Record<string,unknown>
   if(!body||typeof body!=='object'||Array.isArray(body))throw Error('invalid')
  }catch{return json({code:'BAD_REQUEST'},400)}

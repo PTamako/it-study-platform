@@ -1,6 +1,6 @@
 // Stage E independent HomeFlow learner space: language-card mastery and review.
 // The legacy /api/language-progress and /api/language-review are owner-only.
-import {verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
+import {readBoundedText,verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
 
 type Env={
  DB:D1Database
@@ -36,7 +36,7 @@ async function readBody(req:Request,url:URL){
   req.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')
   return null
  try{
-  const raw=await req.text()
+  const raw=await readBoundedText(req,1600*3)
   if(raw.length>1600)return null
   const data=JSON.parse(raw) as unknown
   return data&&typeof data==='object'&&!Array.isArray(data)?data as RecordValue:null

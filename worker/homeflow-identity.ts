@@ -1,4 +1,6 @@
 import { requireAuth } from './auth'
+import { BodyTooLargeError, readBoundedText, serviceJson } from './request-safety'
+export { BodyTooLargeError, readBoundedText }
 
 type StudyEnv = {
  DB: D1Database
@@ -77,9 +79,38 @@ async function oldSession(req:Request,env:StudyEnv){
  return sha(value)
 }
 function callback(env:StudyEnv){return env.STUDY_PUBLIC_ORIGIN!+'/api/homeflow-sso/callback'}
+async function startAdmission(req:Request,env:StudyEnv){
+ // The public PKCE start route writes temporary state before authentication.
+ // Bound retries atomically without retaining a raw IP or changing user data.
+ const now=Math.floor(Date.now()/1000),expires=(Math.floor(now/300)+1)*300
+ const ip=req.headers.get('cf-connecting-ip')||'unknown-client'
+ const key=await crypto.subtle.importKey('raw',enc.encode(env.STUDY_SSO_ENCRYPTION_KEY!),
+  {name:'HMAC',hash:'SHA-256'},false,['sign'])
+ const bucket='sso-start:'+base64(new Uint8Array(await crypto.subtle.sign('HMAC',key,
+  enc.encode(ip+'\u0000'+Math.floor(now/300)))))
+ try{
+  const admission=await env.DB.prepare('INSERT INTO auth_login_rate_limits '+
+   '(bucket_key,failures,expires_at) VALUES(?,1,?) ON CONFLICT(bucket_key) DO UPDATE SET '+
+   'failures=CASE WHEN failures>=21 THEN 21 ELSE failures+1 END,'+
+   'expires_at=excluded.expires_at RETURNING failures')
+   .bind(bucket,expires).first<{failures:number}>()
+  if(!admission||!Number.isSafeInteger(admission.failures)||admission.failures<1)
+   throw Error('SSO admission unavailable')
+  if(admission.failures>20)return json({code:'SSO_RATE_LIMITED'},429,
+   {'Retry-After':String(Math.max(1,expires-now))})
+  if(admission.failures===1){
+   await env.DB.prepare('DELETE FROM auth_login_rate_limits WHERE expires_at<=?').bind(now).run()
+   // These are expired one-time login proofs, never learning records or sessions.
+   await env.DB.prepare('DELETE FROM homeflow_oauth_pending WHERE expires_at<=?').bind(Date.now()).run()
+  }
+  return null
+ }catch{return json({code:'SSO_RATE_LIMIT_UNAVAILABLE'},503)}
+}
 async function start(req:Request,env:StudyEnv,url:URL){
  if(req.method!=='POST')return json({code:'METHOD_NOT_ALLOWED'},405)
  if(req.headers.get('origin')!==url.origin)return json({code:'BAD_ORIGIN'},403)
+ const denied=await startAdmission(req,env)
+ if(denied)return denied
  const state=rnd(),resume=rnd(),verifier=rnd()+rnd().slice(0,24)
  const scope=await sha(state),proof=await oldSession(req,env)
  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(verifier)))
@@ -125,11 +156,8 @@ async function homeflowUser(env:StudyEnv,code:string,verifier:string):Promise<HF
   body:new URLSearchParams({grant_type:'authorization_code',client_id:CLIENT,
    code,code_verifier:verifier,redirect_uri:callback(env)}).toString()
  })
- let response:Response
- try{response=await env.HOMEFLOW_STUDY_SERVICE!.fetch(req)}catch{return null}
- if(!response.ok||response.status!==200||response.headers.get('location'))return null
- const token=await response.json() as Record<string,unknown>
- if(token.token_type!=='Bearer'||!hex(token.access_token)||!hex(token.session_assertion)||
+ const token=await serviceJson(env.HOMEFLOW_STUDY_SERVICE!,req)
+ if(!token||token.token_type!=='Bearer'||!hex(token.access_token)||!hex(token.session_assertion)||
    !Number.isInteger(token.expires_in)||Number(token.expires_in)>180||
    Number(token.expires_in)<1||!Number.isInteger(token.session_assertion_expires_in)||
    Number(token.session_assertion_expires_in)>SESSION_MS/1000||
@@ -138,11 +166,8 @@ async function homeflowUser(env:StudyEnv,code:string,verifier:string):Promise<HF
   method:'GET',redirect:'manual',
   headers:{Authorization:'Bearer '+token.access_token,Accept:'application/json'}
  })
- let userResponse:Response
- try{userResponse=await env.HOMEFLOW_STUDY_SERVICE!.fetch(profile)}catch{return null}
- if(!userResponse.ok||userResponse.status!==200||userResponse.headers.get('location'))return null
- const info=await userResponse.json() as Record<string,unknown>
- if(info.sub!==info.user_id||info.audience!==CLIENT||
+ const info=await serviceJson(env.HOMEFLOW_STUDY_SERVICE!,profile)
+ if(!info||info.sub!==info.user_id||info.audience!==CLIENT||
   typeof info.user_id!=='string'||!/^[0-9a-f-]{32,64}$/i.test(info.user_id)||
   typeof info.household_id!=='string'||!/^[a-zA-Z0-9_-]{1,128}$/.test(info.household_id)||
   !['owner','member'].includes(String(info.role))||
@@ -155,11 +180,11 @@ async function homeflowUser(env:StudyEnv,code:string,verifier:string):Promise<HF
 async function finish(req:Request,env:StudyEnv,url:URL){
  if(req.method!=='POST')return json({code:'METHOD_NOT_ALLOWED'},405)
  if(req.headers.get('origin')!==url.origin||
-  !(req.headers.get('content-type')||'').toLowerCase().startsWith('application/json'))
+  req.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')
   return json({code:'BAD_ORIGIN_OR_BODY'},403)
  let data:Record<string,unknown>
  try{
-  const raw=await req.text()
+  const raw=await readBoundedText(req,1024*3)
   if(raw.length>1024)throw Error('body too large')
   data=JSON.parse(raw) as Record<string,unknown>
  }catch{return json({code:'INVALID_PROOF'},403)}
@@ -228,7 +253,7 @@ async function finish(req:Request,env:StudyEnv,url:URL){
   return json({ok:true,user_id:user.user_id,household_id:user.household_id,
    role:user.role,display_name:user.nickname,study_access:false},200,{
    'Set-Cookie':'__Host-study_hf='+session+
-    '; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age='+SESSION_MS/1000})
+    '; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age='+Math.floor((expires-stamp)/1000)})
  }catch{return fail('IDENTITY_WRITE_FAILED')}
 }
 async function me(req:Request,env:StudyEnv){
@@ -248,13 +273,8 @@ async function me(req:Request,env:StudyEnv){
   headers:{'Content-Type':'application/x-www-form-urlencoded'},
   body:new URLSearchParams({client_id:CLIENT,session_assertion:assertion}).toString()
  })
- let response:Response
- try{response=await env.HOMEFLOW_STUDY_SERVICE!.fetch(check)}
- catch{return json({code:'SSO_NOT_AUTHENTICATED'},401)}
- if(response.status!==200||!response.ok||response.headers.get('location'))
-  return json({code:'SSO_NOT_AUTHENTICATED'},401)
- const live=await response.json() as Record<string,unknown>
- if(live.active!==true||live.audience!==CLIENT||
+ const live=await serviceJson(env.HOMEFLOW_STUDY_SERVICE!,check)
+ if(!live||live.active!==true||live.audience!==CLIENT||
   live.sub!==live.user_id||live.user_id!==row.homeflow_user_id||
   live.household_id!==row.homeflow_household_id||live.role!==row.role||
   typeof live.nickname!=='string'||!live.nickname.trim()||live.nickname.length>80)
@@ -292,11 +312,11 @@ export async function homeflowStudyIdentity(req:Request,env:StudyEnv):Promise<Re
   return json({enabled:homeflowStudyReady(env,url),study_access:false})
  if(!homeflowStudyReady(env,url))return json({code:'SSO_DISABLED'},503)
  try{
-  if(action==='start')return start(req,env,url)
-  if(action==='callback')return parked(req,env,url)
-  if(action==='complete')return finish(req,env,url)
-  if(action==='me'&&req.method==='GET')return me(req,env)
-  if(action==='logout')return logout(req,env,url)
+  if(action==='start')return await start(req,env,url)
+  if(action==='callback')return await parked(req,env,url)
+  if(action==='complete')return await finish(req,env,url)
+  if(action==='me'&&req.method==='GET')return await me(req,env)
+  if(action==='logout')return await logout(req,env,url)
   return json({code:'NOT_FOUND'},404)
  }catch{return json({code:'SSO_INTERNAL_ERROR'},503)}
 }
@@ -309,7 +329,8 @@ export async function verifiedStudyActor(req:Request,env:StudyEnv):Promise<{
  user_id:string;household_id:string;role:'owner'|'member';display_name:string
 }|null>{
  if(!homeflowStudyReady(env,new URL(req.url)))return null
- const response=await me(req,env)
+ let response:Response
+ try{response=await me(req,env)}catch{return null}
  if(response.status!==200)return null
  const body=await response.json() as Record<string,unknown>
  const actor=body.identity as Record<string,unknown>|undefined

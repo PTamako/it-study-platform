@@ -1,18 +1,21 @@
 <script setup lang="ts">
 import {onMounted,onUnmounted,ref} from 'vue'
-type Word={language:string;term:string;entry:{zh?:string}|null;is_deleted:boolean}
+type Word={language:string;term:string;entry:{zh?:string}|null;is_deleted:boolean;revision:number}
 type Intent={expected_user_id:string;language:string;term:string;action:'save'|'remove';
- explicit?:true;entry?:{term:string;zh:string}}
+ expected_revision:number;explicit?:true;entry?:{term:string;zh:string}}
 const props=defineProps<{userId:string;role:'owner'|'member'}>()
 const ready=ref(false),opened=ref(false),busy=ref(false),loading=ref(false),error=ref('')
 const words=ref<Word[]>([]),after=ref<string|null>(null),term=ref(''),zh=ref('')
 const language=ref<'ja'|'en'|'zh'>('ja'),pending=ref<Intent|null>(null)
 const importCursor=ref<string|null>(null),importRequest=ref<Record<string,unknown>|null>(null)
+const revisions=new Map<string,number>()
+const conflict=ref('')
 let epoch=0,alive=true
 async function api(url:string,options:RequestInit={}){
  const res=await fetch(url,{credentials:'same-origin',cache:'no-store',...options})
  const result=await res.json().catch(()=>({})) as Record<string,any>
- if(!res.ok)throw Error(String(result.code||'个人生词本暂不可用'))
+ if(!res.ok)throw Object.assign(Error(String(result.error||result.code||'个人生词本暂不可用')),
+  {status:res.status,current:result.current})
  return result
 }
 function clear(){epoch++;words.value=[];after.value=null;error.value=''}
@@ -31,15 +34,18 @@ async function load(more=false){
  loading.value=true;error.value=''
  if(!more){words.value=[];after.value=null}
  try{
-  const query=new URLSearchParams({limit:'10'})
+  const query=new URLSearchParams({limit:'10',sync:'1'})
   if(cursor)query.set('after',cursor)
   const data=await api('/api/homeflow-study/vocabulary?'+query)
   if(!alive||n!==epoch||actor!==props.userId||!opened.value)return
   if(data.ok!==true||data.scope!=='user'||data.actor_user_id!==actor||
    !Array.isArray(data.items)||data.items.some((w:Word)=>
-    typeof w.term!=='string'||w.is_deleted!==false||!w.entry))
+    typeof w.term!=='string'||typeof w.is_deleted!=='boolean'||
+    !Number.isSafeInteger(w.revision)||w.revision<1||(!w.is_deleted&&!w.entry)))
    throw Error('生词身份核对不一致')
-  words.value=more?[...words.value,...data.items]:data.items
+  for(const w of data.items)revisions.set(w.language+':'+w.term,w.revision)
+  const live=data.items.filter((w:Word)=>!w.is_deleted)
+  words.value=more?[...words.value,...live]:live
   after.value=typeof data.next_cursor==='string'?data.next_cursor:null
  }catch(e){if(alive&&n===epoch)error.value=(e as Error).message}
  finally{if(alive&&n===epoch)loading.value=false}
@@ -48,7 +54,7 @@ function toggle(){if(busy.value||loading.value)return;opened.value=!opened.value
 async function submit(){
  const intent=pending.value,actor=props.userId,n=epoch
  if(!intent||busy.value||actor!==intent.expected_user_id)return
- busy.value=true;error.value='';let success=false
+ busy.value=true;error.value='';conflict.value='';let success=false,refresh=false
  try{
   const data=await api('/api/homeflow-study/vocabulary',{
    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(intent)})
@@ -58,20 +64,34 @@ async function submit(){
    throw Error('结果尚未确认，请按原内容重试')
   pending.value=null;success=true
   if(intent.action==='save'){term.value='';zh.value=''}
- }catch(e){if(alive&&n===epoch)error.value=(e as Error).message}
+ }catch(e){if(alive&&n===epoch){
+  const failed=e as Error&{status?:number;current?:{revision?:number;is_deleted?:boolean;entry?:{zh?:string}}}
+  error.value=failed.message
+  if(failed.status===409){
+   pending.value=null;refresh=true
+   const latest=failed.current
+   if(Number.isSafeInteger(latest?.revision)&&latest!.revision!>0)
+    revisions.set(intent.language+':'+intent.term,latest!.revision!)
+   else revisions.delete(intent.language+':'+intent.term)
+   conflict.value=latest?.is_deleted?'云端当前已移除该词；再次收藏会恢复它。':
+    latest?.entry?'云端当前释义：'+String(latest.entry.zh||'（无中文释义）'):'云端当前没有此词。'
+  }
+ }}
  finally{if(alive&&n===epoch)busy.value=false}
- if(success)void load()
+ if(success||refresh)void load()
 }
 function save(){
  if(busy.value||pending.value||importRequest.value||!term.value.trim()||
   term.value.length>100||zh.value.length>500)return
  pending.value={expected_user_id:props.userId,language:language.value,
-  term:term.value.trim(),action:'save',explicit:true,entry:{term:term.value.trim(),zh:zh.value.trim()}}
+  term:term.value.trim(),action:'save',explicit:true,
+  expected_revision:revisions.get(language.value+':'+term.value.trim())??0,
+  entry:{term:term.value.trim(),zh:zh.value.trim()}}
  void submit()
 }
 function remove(word:Word){
  if(busy.value||pending.value||importRequest.value||!window.confirm('确认移除此个人收藏？'))return
- pending.value={expected_user_id:props.userId,language:word.language,term:word.term,action:'remove'}
+ pending.value={expected_user_id:props.userId,language:word.language,term:word.term,action:'remove',expected_revision:word.revision}
  void submit()
 }
 async function adopt(){
@@ -101,7 +121,7 @@ function resume(){
 }
 onMounted(()=>{void check();document.addEventListener('visibilitychange',resume)})
 onUnmounted(()=>{
- alive=false;clear();pending.value=null;importRequest.value=null
+ alive=false;clear();pending.value=null;importRequest.value=null;revisions.clear()
  document.removeEventListener('visibilitychange',resume)
 })
 </script>
@@ -113,6 +133,7 @@ onUnmounted(()=>{
   <template v-if="opened">
    <p class="note">每位成员独立保存，不从另一账号或旧本机缓存自动继承。</p>
    <p v-if="error" class="err" role="alert">{{error}}</p>
+   <p v-if="conflict" class="note" role="status">{{conflict}} 请核对后重新操作。</p>
    <button v-if="pending" :disabled="busy" @click="submit">保存结果待确认 · 原样重试</button>
    <form v-else class="form" @submit.prevent="save">
     <label>语言<select v-model="language" :disabled="busy">

@@ -1,7 +1,7 @@
 // Compatibility data adapter for the ORIGINAL Zhixue App.vue UI.
 // No second UI, no access to legacy single-password personal tables.
 // Every SQL personal-data query is bound to the verified HttpOnly SSO actor.
-import {homeflowStudyReady,verifiedStudyActor} from './homeflow-identity'
+import {readBoundedText,homeflowStudyReady,verifiedStudyActor} from './homeflow-identity'
 type Env={DB:D1Database;APP_ENV?:string;HOMEFLOW_STUDY_SSO_ENABLED?:string;
  HOMEFLOW_STUDY_EXAMS_ENABLED?:string;HOMEFLOW_STUDY_LANGUAGE_ENABLED?:string;
  STUDY_PUBLIC_ORIGIN?:string;HOMEFLOW_OAUTH_ORIGIN?:string;
@@ -24,7 +24,7 @@ async function parse(req:Request,url:URL,actor:Actor){
   req.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')
   return null
  try{
-  const raw=await req.text()
+  const raw=await readBoundedText(req,3500*3)
   if(raw.length>3500) return null
   const data=JSON.parse(raw) as unknown
   if(!data||typeof data!=='object'||Array.isArray(data))return null

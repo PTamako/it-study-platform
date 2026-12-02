@@ -110,6 +110,30 @@ test('login rejects oversized bodies even without a trustworthy content length',
   assert.equal((await handleAuthRequest(request, env)).status, 413)
   assert.equal(calls, 0)
 })
+
+test('malformed session claim shapes fail closed without throwing', async () => {
+  const ts = await import('typescript')
+  const js = ts.transpile(auth, { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext })
+  const { requireAuth, handleAuthRequest } = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'))
+  const env = { DB: {}, AUTH_PASSWORD: 'correct-password-1234', AUTH_SESSION_SECRET: 'x'.repeat(32) }
+  for (const claims of [null, [], 1, 'invalid', { v: 1, exp: null }]) {
+    const token = Buffer.from(JSON.stringify(claims)).toString('base64url') + '.AA'
+    const request = new Request('https://example.test/api/auth/session', { headers: { cookie: '__Host-study_session=' + token } })
+    assert.equal((await requireAuth(request, env)).status, 401)
+    assert.equal((await (await handleAuthRequest(request, env)).json()).authenticated, false)
+  }
+})
+
+test('a missing or corrupt write admission result cannot authorize a mutation', async () => {
+  const ts = await import('typescript')
+  const js = ts.transpile(auth, { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext })
+  const { checkWriteRateLimit } = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'))
+  for (const row of [null, {}, { requests: 0 }, { requests: -1 }, { requests: '1' }]) {
+    const env = { AUTH_PASSWORD: 'correct-password-1234', AUTH_SESSION_SECRET: 'x'.repeat(32),
+      DB: { prepare() { return { bind() { return this }, first: async () => row } } } }
+    assert.equal((await checkWriteRateLimit(new Request('https://example.test/api/vocabulary/saved'), env)).status, 503)
+  }
+})
 test('daily task default and dashboard use Japan time', () => {
   assert.match(worker, /study_date = date\('now', '\+9 hours'\)/)
   assert.match(worker, /Date\.now\(\) \+ 9 \* 60 \* 60 \* 1000/)

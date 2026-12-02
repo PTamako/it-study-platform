@@ -85,3 +85,57 @@ test('cross-user server response and wrong scope are rejected',()=>withHost(asyn
  globalThis.fetch=async()=>response({scope:'legacy',items:[]})
  assert.equal((await adapter.request('/api/language-progress')).status,409)
 }))
+test('an account switch while response JSON is decoding cannot return the previous actor data',()=>withHost(async()=>{
+ let actor=alice,release,started
+ const ready=new Promise(resolve=>started=resolve)
+ const decoding=new Promise(resolve=>release=resolve)
+ const payload={scope:'user',actor_user_id:alice,items:[{term:'private'}]}
+ globalThis.fetch=async()=>{
+  const r=response(payload)
+  r.clone=()=>({json:async()=>{started();await decoding;return payload}})
+  return r
+ }
+ const adapter=createClassicStudyFetch(()=>actor)
+ const pending=adapter.request('/api/homeflow-study/vocabulary')
+ await ready
+ actor=bob
+ adapter.clear()
+ release()
+ const received=await pending
+ assert.equal(received.status,409)
+ assert.equal((await received.json()).code,'ACCOUNT_CHANGED')
+}))
+test('logging out and back into the same actor cannot revive an earlier session response',()=>withHost(async()=>{
+ let actor=alice,release
+ globalThis.fetch=()=>new Promise(resolve=>release=resolve)
+ const adapter=createClassicStudyFetch(()=>actor)
+ const pending=adapter.request('/api/homeflow-study/vocabulary')
+ await new Promise(resolve=>setImmediate(resolve))
+ actor=bob;adapter.clear()
+ actor=alice;adapter.clear()
+ release(response({scope:'user',actor_user_id:alice,items:[{term:'stale'}]}))
+ const received=await pending
+ assert.equal(received.status,409)
+ assert.equal((await received.json()).code,'ACCOUNT_CHANGED')
+}))
+test('vocabulary transport carries observed revisions and never upgrades a conflicted retry silently',()=>withHost(async()=>{
+ let actor=alice,calls=[],revision=7
+ globalThis.fetch=async(path,opts)=>{
+  calls.push({path,opts})
+  if(opts.method==='POST')return response({code:'VOCABULARY_VERSION_CONFLICT',current_revision:8},409)
+  return response({ok:true,scope:'user',actor_user_id:alice,
+   items:[{language:'ja',term:'報告',entry:{zh:'报告'},is_deleted:false,revision}],next_cursor:null})
+ }
+ const adapter=createClassicStudyFetch(()=>actor)
+ const snapshot=await (await adapter.request('/api/vocabulary/saved?sync=1')).json()
+ assert.equal(snapshot.items[0].revision,7)
+ const intent={term:'報告',language:'ja',action:'remove'}
+ assert.equal((await adapter.request('/api/vocabulary/saved',{method:'POST',body:JSON.stringify(intent)})).status,409)
+ assert.equal(JSON.parse(calls.at(-1).opts.body).expected_revision,7)
+ assert.equal((await adapter.request('/api/vocabulary/saved',{method:'POST',body:JSON.stringify(intent)})).status,409)
+ assert.equal(JSON.parse(calls.at(-1).opts.body).expected_revision,7)
+ revision=8
+ await adapter.request('/api/vocabulary/saved?sync=1')
+ await adapter.request('/api/vocabulary/saved',{method:'POST',body:JSON.stringify(intent)})
+ assert.equal(JSON.parse(calls.at(-1).opts.body).expected_revision,8)
+}))

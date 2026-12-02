@@ -1,6 +1,6 @@
 // Stage E: HomeFlow-scoped grammar answers. Never authorizes legacy /api/grammar-progress.
 // New answers are online-only: no shared localStorage/IndexedDB or replay queue.
-import {verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
+import {readBoundedText,verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
 
 type Env={
  DB:D1Database;APP_ENV?:string;HOMEFLOW_STUDY_SSO_ENABLED?:string
@@ -36,7 +36,7 @@ async function body(req:Request,url:URL){
   req.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')
   return null
  try{
-  const raw=await req.text()
+  const raw=await readBoundedText(req,2200*3)
   if(raw.length>2200)return null
   const data=JSON.parse(raw) as unknown
   return data&&typeof data==='object'&&!Array.isArray(data)?

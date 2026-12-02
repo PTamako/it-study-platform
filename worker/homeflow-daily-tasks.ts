@@ -1,6 +1,6 @@
 // Stage E: private daily-task completions scoped by the verified HomeFlow
 // actor. This does NOT unlock the legacy single-user /api/daily-tasks route.
-import {verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
+import {readBoundedText,verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
 
 type Env={
  DB:D1Database
@@ -35,7 +35,7 @@ async function body(req:Request,url:URL){
   req.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')
   return null
  try{
-  const text=await req.text()
+  const text=await readBoundedText(req,1800*3)
   if(text.length>1800)return null
   const value=JSON.parse(text) as unknown
   return value&&typeof value==='object'&&!Array.isArray(value)?

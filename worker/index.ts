@@ -1,4 +1,5 @@
 import { checkWriteRateLimit, handleAuthRequest, requireAuth } from './auth'
+import { BodyTooLargeError, readBoundedText, readJsonObject } from './request-safety'
 import { homeflowStudyIdentity, verifiedStudyActor } from './homeflow-identity'
 import { homeflowClassicPersonal } from './homeflow-classic-personal'
 
@@ -98,11 +99,13 @@ export async function documentAssistantBridge(request:Request,env:Env):Promise<R
   if(!secret||secret.length<32)return bridgeJson({ok:false,error:'bridge_not_configured'},503)
   const stamp=request.headers.get('X-DA-Timestamp')||''
   if(!/^\d{13}$/.test(stamp)||Math.abs(Date.now()-Number(stamp))>300000)return bridgeJson({ok:false,error:'expired_signature'},401)
-  const raw=await request.text()
+  let raw:string
+  try{raw=await readBoundedText(request,9000*3)}
+  catch(error){return bridgeJson({ok:false,error:error instanceof BodyTooLargeError?'too_large':'invalid_json'},error instanceof BodyTooLargeError?413:400)}
   if(raw.length>9000)return bridgeJson({ok:false,error:'too_large'},413)
   if(!await verifyBridgeSignature(secret,`${stamp}\n${raw}`,request.headers.get('X-DA-Signature')||''))return bridgeJson({ok:false,error:'invalid_signature'},401)
   let body:Record<string,any>
-  try{body=JSON.parse(raw)}catch{return bridgeJson({ok:false,error:'invalid_json'},400)}
+  try{body=JSON.parse(raw);if(!body||typeof body!=='object'||Array.isArray(body))throw Error('object required')}catch{return bridgeJson({ok:false,error:'invalid_json'},400)}
   const id=body.actor_user_id
   const verifiedSsoActor=body.identity_source==='homeflow_sso'
   // Historical owner aliases remain narrowly supported; direct member
@@ -226,12 +229,14 @@ export async function documentAssistantTranslateBridge(request:Request,env:Env):
   const stamp=request.headers.get('X-DA-Timestamp')||''
   if(!/^\d{13}$/.test(stamp)||Math.abs(Date.now()-Number(stamp))>300000)
     return bridgeJson({ok:false,error:'expired_signature'},401)
-  const raw=await request.text()
+  let raw:string
+  try{raw=await readBoundedText(request,3500*3)}
+  catch(error){return bridgeJson({ok:false,error:error instanceof BodyTooLargeError?'too_large':'invalid_json'},error instanceof BodyTooLargeError?413:400)}
   if(raw.length>3500)return bridgeJson({ok:false,error:'too_large'},413)
   if(!await verifyBridgeSignature(secret,`${stamp}\n${raw}`,request.headers.get('X-DA-Signature')||''))
     return bridgeJson({ok:false,error:'invalid_signature'},401)
   let body:Record<string,unknown>
-  try{body=JSON.parse(raw) as Record<string,unknown>}
+  try{body=JSON.parse(raw) as Record<string,unknown>;if(!body||typeof body!=='object'||Array.isArray(body))throw Error('object required')}
   catch{return bridgeJson({ok:false,error:'invalid_json'},400)}
   if(body.source!=='jp-document-assistant'||body.operation!=='translate_chunk'
     ||body.source_language!=='ja'||body.target_language!=='zh-CN'
@@ -727,10 +732,11 @@ async function translateText(text: string, source: string, target: string, ai?: 
     Boolean(value && value.trim() && !/MYMEMORY WARNING|QUERY LENGTH LIMIT|translation unavailable/i.test(value))
     && value.trim().toLocaleLowerCase() !== text.trim().toLocaleLowerCase()
 
-  const cacheKey = new URL('https://translation-cache.it-study-platform.invalid/v5')
+  const cacheKey = new URL('https://translation-cache.it-study-platform.invalid/v6')
   // Do not return public-provider results in place of the configured owner's Apps Script.
   cacheKey.searchParams.set('tier', gasUrl && gasToken ? 'gas' : 'public')
-  cacheKey.searchParams.set('q', text)
+  // Cache URLs must not expose a learner's query in diagnostics or cache keys.
+  cacheKey.searchParams.set('hash', await dictionaryAiHash(text))
   cacheKey.searchParams.set('sl', source)
   cacheKey.searchParams.set('tl', target)
   try {
@@ -766,7 +772,7 @@ async function translateText(text: string, source: string, target: string, ai?: 
       const data = await response.json() as { responseData?: { translatedText?: string }; responseStatus?: number; responseDetails?: string }
       const translated = data.responseData?.translatedText?.trim() || ''
       if (data.responseStatus && data.responseStatus >= 400) {
-        console.warn('[translation] MyMemory API error', { source, target, apiStatus: data.responseStatus, reason: String(data.responseDetails || '').slice(0, 120) })
+        console.warn('[translation] MyMemory API error', { source, target, apiStatus: data.responseStatus })
         return ''
       }
       if (!valid(translated)) {
@@ -775,7 +781,7 @@ async function translateText(text: string, source: string, target: string, ai?: 
       }
       return translated
     } catch (error) {
-      console.warn('[translation] MyMemory request failed', { source, target, message: error instanceof Error ? error.message : String(error) })
+      console.warn('[translation] MyMemory request failed', { source, target })
       return ''
     }
   }
@@ -805,7 +811,7 @@ async function translateText(text: string, source: string, target: string, ai?: 
         if (valid(translated)) return translated
         console.warn('[translation] Google returned no usable translation', { host, source, target, hasText: Boolean(translated) })
       } catch (error) {
-        console.warn('[translation] Google fallback request failed', { host, source, target, message: error instanceof Error ? error.message : String(error) })
+        console.warn('[translation] Google fallback request failed', { host, source, target })
       }
     }
     return ''
@@ -835,7 +841,7 @@ async function translateText(text: string, source: string, target: string, ai?: 
         console.warn('[translation] Workers AI returned no usable translation', { source, target, hasText: Boolean(candidate) })
       }
     } catch (error) {
-      console.warn('[translation] Workers AI fallback failed', { source, target, message: error instanceof Error ? error.message : String(error) })
+      console.warn('[translation] Workers AI fallback failed', { source, target })
     }
   }
 
@@ -1562,11 +1568,11 @@ export default {
     if (url.pathname === '/api/mock-exam/submit' && request.method === 'POST') {
       let input: Record<string, unknown>
       try {
-        const raw = await request.text()
+        const raw = await readBoundedText(request, 30000 * 3)
         if (raw.length > 30000) return json({ error: '交卷数据过大。' }, 413)
         input = JSON.parse(raw) as Record<string, unknown>
         if (!input || typeof input !== 'object' || Array.isArray(input)) return json({ error: '交卷内容必须为对象。' }, 400)
-      } catch { return json({ error: '交卷内容必须为 JSON。' }, 400) }
+      } catch (error) { return error instanceof BodyTooLargeError ? json({ error: '交卷数据过大。' }, 413) : json({ error: '交卷内容必须为 JSON。' }, 400) }
       const submissionId = String(input.submission_id || '')
       const track = String(input.track || '')
       const section = String(input.section || '')
@@ -1782,8 +1788,8 @@ export default {
     // 按需翻译答题解析。限长并复用现有翻译缓存，避免对整道题重复请求。
     if (url.pathname === '/api/translate-explanation' && request.method === 'POST') {
       let body: Record<string, unknown>
-      try { body = await request.json() as Record<string, unknown> }
-      catch { return json({ error: '请求体必须是 JSON。' }, 400) }
+      try { body = await readJsonObject(request) }
+      catch (error) { return error instanceof BodyTooLargeError ? json({ error: '请求内容过大。' }, 413) : json({ error: '请求体必须是 JSON。' }, 400) }
       const text = String(body.text || '').trim()
       const requestedSource = String(body.source || 'ja-JP').trim().toLowerCase()
       const source = requestedSource.startsWith('ja') ? 'ja-JP' : requestedSource.startsWith('en') ? 'en-US' : requestedSource.startsWith('zh') ? 'zh-CN' : ''
@@ -1828,11 +1834,11 @@ export default {
     if (url.pathname === '/api/dictionary/ai' && request.method === 'POST') {
       let body: Record<string, unknown>
       try {
-        const raw = await request.text()
+        const raw = await readBoundedText(request, 1600 * 3)
         if (raw.length > 1600) return json({ error: 'AI 词典请求过长。' }, 413)
         body = JSON.parse(raw) as Record<string, unknown>
         if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error('invalid')
-      } catch { return json({ error: '请求体必须是 JSON 对象。' }, 400) }
+      } catch (error) { return error instanceof BodyTooLargeError ? json({ error: 'AI 词典请求过长。' }, 413) : json({ error: '请求体必须是 JSON 对象。' }, 400) }
       const term = typeof body.term === 'string' ? body.term.normalize('NFKC').trim().replace(/\s+/g, ' ') : ''
       const chosen = String(body.language || 'auto')
       if (!term || term.length > 100 || !['auto', 'ja', 'en', 'zh', 'it'].includes(chosen)) {
@@ -1925,7 +1931,7 @@ export default {
             remaining: DICTIONARY_AI_DAILY_LIMIT - used, limit: DICTIONARY_AI_DAILY_LIMIT, date })
         } catch (error) {
           console.warn('[dictionary-ai] translation failed', {
-            message: error instanceof Error ? error.message : String(error),
+            provider: 'workers-ai',
           })
           return json({ error: 'AI 补译暂不可用，本次尝试已计入今日上限。可尝试其他语言或稍后再试。',
             remaining: DICTIONARY_AI_DAILY_LIMIT - used, limit: DICTIONARY_AI_DAILY_LIMIT, date }, 503)
@@ -1965,7 +1971,7 @@ export default {
         return json({ explanation, cached: false, remaining: DICTIONARY_AI_DAILY_LIMIT - used,
           limit: DICTIONARY_AI_DAILY_LIMIT, date })
       } catch (error) {
-        console.warn('[dictionary-ai] inference failed', { message: error instanceof Error ? error.message : String(error) })
+        console.warn('[dictionary-ai] inference failed', { provider: 'workers-ai' })
         // Retain the reservation: failed model calls can still consume resources.
         return json({ error: 'AI 补充暂时不可用；本次尝试已计入今日上限。原词典仍可使用。',
           remaining: DICTIONARY_AI_DAILY_LIMIT - used, limit: DICTIONARY_AI_DAILY_LIMIT, date }, 503)
@@ -2030,7 +2036,6 @@ export default {
         })
       } catch (error) {
         console.error('[dictionary] lookup failed', {
-          message: error instanceof Error ? error.message : String(error),
           queryLength: query.length,
           requestedLanguage,
         })
@@ -2134,8 +2139,8 @@ export default {
         }
       }
       let body: Record<string, unknown>
-      try { body = await request.json() as Record<string, unknown> }
-      catch { return json({ error: '请求体必须是 JSON。' }, 400) }
+      try { body = await readJsonObject(request) }
+      catch (error) { return error instanceof BodyTooLargeError ? json({ error: '请求内容过大。' }, 413) : json({ error: '请求体必须是 JSON。' }, 400) }
       // Legacy browser snapshots have no timestamps. Import only rows that do not yet
       // exist; never overwrite a later explicit change from another device.
       if ('legacy_card_ids' in body) {
@@ -2209,11 +2214,11 @@ export default {
       }
       let body: Record<string, unknown>
       try {
-        const raw = await request.text()
+        const raw = await readBoundedText(request, 2000 * 3)
         if (raw.length > 2000) return json({ error: '答题数据过大。' }, 413)
         body = JSON.parse(raw) as Record<string, unknown>
         if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: '无效的请求体。' }, 400)
-      } catch { return json({ error: '答题数据必须是 JSON。' }, 400) }
+      } catch (error) { return error instanceof BodyTooLargeError ? json({ error: '答题数据过大。' }, 413) : json({ error: '答题数据必须是 JSON。' }, 400) }
       const date = body.date
       const language = body.language
       const answers = body.answers
@@ -2264,11 +2269,11 @@ export default {
       }
       let body: Record<string, unknown>
       try {
-        const raw = await request.text()
+        const raw = await readBoundedText(request, 1200 * 3)
         if (raw.length > 1200) return json({ error: '答题数据过大。' }, 413)
         body = JSON.parse(raw) as Record<string, unknown>
         if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: '请求格式无效。' }, 400)
-      } catch { return json({ error: '答题数据必须为 JSON。' }, 400) }
+      } catch (error) { return error instanceof BodyTooLargeError ? json({ error: '答题数据过大。' }, 413) : json({ error: '答题数据必须为 JSON。' }, 400) }
       const date = body.date
       const language = body.language
       const answers = body.answers
@@ -2319,10 +2324,10 @@ export default {
       }
       let body: Record<string, unknown>
       try {
-        const raw = await request.text()
+        const raw = await readBoundedText(request, 16000 * 3)
         if (raw.length > 16000) return json({ error: '单词同步批次过大。' }, 413)
         body = JSON.parse(raw) as Record<string, unknown>
-      } catch { return json({ error: '单词同步数据必须是 JSON。' }, 400) }
+      } catch (error) { return error instanceof BodyTooLargeError ? json({ error: '单词同步批次过大。' }, 413) : json({ error: '单词同步数据必须是 JSON。' }, 400) }
       const items = body?.items
       const forceSameDay = body?.force_same_day === true
       if (forceSameDay && Array.isArray(items) && items.length !== 1) return json({ error: '同日覆盖只能操作一个词条。' }, 400)
@@ -2388,8 +2393,8 @@ export default {
         }
       }
       let body: Record<string, unknown>
-      try { body = await request.json() as Record<string, unknown> }
-      catch { return json({ error: '请求体必须是 JSON。' }, 400) }
+      try { body = await readJsonObject(request) }
+      catch (error) { return error instanceof BodyTooLargeError ? json({ error: '请求内容过大。' }, 413) : json({ error: '请求体必须是 JSON。' }, 400) }
       const cardId = String(body.card_id || '').trim()
       const result = body.result === 'remembered' ? 'remembered' : body.result === 'hard' ? 'hard' : body.result === 'again' ? 'again' : ''
       // Existing last_result CHECK permits only two values; preserve old clients.
@@ -2437,15 +2442,15 @@ export default {
           if (after && (!cursor || cursor[2].length > 100)) return json({ error: '无效的分页参数。' }, 400)
           const liveCondition = "CASE WHEN json_valid(entry_json) THEN COALESCE(json_extract(entry_json, '$._zhixue_deleted_v1'), 0) ELSE 0 END != 1"
           if (!sync) {
-            const { results } = await env.DB.prepare(`SELECT term, language, entry_json, saved_at
+            const { results } = await env.DB.prepare(`SELECT term, language, entry_json, saved_at, revision
               FROM saved_vocabulary_entries_v2 WHERE ${liveCondition}
               ORDER BY saved_at DESC, language, term LIMIT 200`).all()
             return json({ items: results.map((row: Record<string, unknown>) => ({
-              term: row.term, language: row.language, saved_at: row.saved_at,
+              term: row.term, language: row.language, saved_at: row.saved_at, revision: row.revision,
               entry: JSON.parse(String(row.entry_json || '{}')),
             })) })
           }
-          const { results } = await env.DB.prepare(`SELECT term, language, entry_json, saved_at
+          const { results } = await env.DB.prepare(`SELECT term, language, entry_json, saved_at, revision
             FROM saved_vocabulary_entries_v2
             WHERE language > ? OR (language = ? AND term > ?)
             ORDER BY language,term LIMIT 201`)
@@ -2454,41 +2459,48 @@ export default {
           return json({ items: page.map(row => {
             const entry = JSON.parse(String(row.entry_json || '{}')) as Record<string, unknown>
             const deleted = entry._zhixue_deleted_v1 === true
-            return { term: row.term, language: row.language, saved_at: row.saved_at,
+            return { term: row.term, language: row.language, saved_at: row.saved_at, revision: row.revision,
               deleted, entry: deleted ? undefined : entry }
           }), next: results.length > 200 ? page[page.length - 1]?.language + ':' + page[page.length - 1]?.term : null })
         } catch { return json({ items: [], error: '生词本暂不可用。' }, 503) }
       }
       let body: Record<string, unknown>
-      try { body = await request.json() as Record<string, unknown> }
-      catch { return json({ error: '请求体必须是 JSON。' }, 400) }
+      try { body = await readJsonObject(request) }
+      catch (error) { return error instanceof BodyTooLargeError ? json({ error: '请求内容过大。' }, 413) : json({ error: '请求体必须是 JSON。' }, 400) }
       const term = String(body.term || '').trim()
       const language = String(body.language || 'auto')
       const action = String(body.action || 'save')
+      const expected = body.expected_revision
       if (!term || term.length > 100) return json({ error: 'term 必填且不能超过 100 个字符。' }, 400)
       if (!['auto','ja','en','zh'].includes(language)) return json({ error: '不支持该语言。' }, 400)
+      if (!['save','remove'].includes(action)) return json({ error: '不支持该收藏操作。' }, 400)
+      if (expected !== undefined && (typeof expected !== 'number' || !Number.isSafeInteger(expected) || expected < 0))
+        return json({ error: '无效的生词版本。', code: 'INVALID_REVISION' }, 400)
       if (action === 'remove') {
         // Old PWA clients do not specify the language on remove. Fail closed to
         // prevent a stale client from removing the wrong-language record.
         if (typeof body.language !== 'string') return json({ error: '请刷新后删除该语言的词条。' }, 409)
-        try {
-          await env.DB.prepare(`INSERT INTO saved_vocabulary_entries_v2 (language,term,entry_json,saved_at)
-            VALUES (?,?,'{"_zhixue_deleted_v1":true}',CURRENT_TIMESTAMP)
-            ON CONFLICT(language,term) DO UPDATE SET
-              entry_json='{"_zhixue_deleted_v1":true}',saved_at=CURRENT_TIMESTAMP`).bind(language,term).run()
-          return json({ ok:true,term,language,saved:false })
-        } catch { return json({ error:'删除生词失败。' },503) }
+      } else {
+        if (body.explicit !== true) return json({ error: '请刷新页面后再收藏生词。' }, 409)
+        const entry = body.entry
+        if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return json({ error: '词条必须包含完整 entry 对象。' },400)
+        if ((entry as Record<string, unknown>)._zhixue_deleted_v1 === true) return json({ error:'无效词条。' },400)
       }
-      if (body.explicit !== true) return json({ error: '请刷新页面后再收藏生词。' }, 409)
-      const entry = body.entry
-      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return json({ error: '词条必须包含完整 entry 对象。' },400)
-      if ((entry as Record<string, unknown>)._zhixue_deleted_v1 === true) return json({ error:'无效词条。' },400)
+      const raw = action === 'remove' ? '{"_zhixue_deleted_v1":true}' : JSON.stringify(body.entry)
       try {
-        await env.DB.prepare(`INSERT INTO saved_vocabulary_entries_v2 (language,term,entry_json,saved_at)
-          VALUES (?,?,?,CURRENT_TIMESTAMP)
-          ON CONFLICT(language,term) DO UPDATE SET entry_json=excluded.entry_json,saved_at=CURRENT_TIMESTAMP`)
-          .bind(language,term,JSON.stringify(entry)).run()
-        return json({ ok:true,term,language,saved:true })
+        const mutation = expected === undefined || expected === 0
+          ? env.DB.prepare(`INSERT INTO saved_vocabulary_entries_v2 (language,term,entry_json,saved_at)
+              VALUES (?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(language,term) DO NOTHING`).bind(language,term,raw)
+          : env.DB.prepare(`UPDATE saved_vocabulary_entries_v2 SET entry_json=?,saved_at=CURRENT_TIMESTAMP,revision=revision+1
+              WHERE language=? AND term=? AND revision=? AND entry_json<>?`).bind(raw,language,term,expected,raw)
+        const written = await mutation.run()
+        const current = await env.DB.prepare('SELECT entry_json,revision FROM saved_vocabulary_entries_v2 WHERE language=? AND term=?')
+          .bind(language,term).first<{entry_json:string;revision:number}>()
+        if (!current || current.entry_json !== raw) return json({
+          code: expected === undefined ? 'VOCABULARY_REFRESH_REQUIRED' : 'VOCABULARY_VERSION_CONFLICT',
+          error: '生词已在另一台设备更新，请刷新后确认。旧版应用请更新后再试。', current_revision: current?.revision ?? 0,
+        },409)
+        return json({ ok:true,term,language,saved:action !== 'remove',revision:current.revision,replayed:written.meta?.changes===0 })
       } catch { return json({ error:'保存生词失败，请确认最新 D1 迁移已应用。' },503) }
     }
 
@@ -2507,8 +2519,8 @@ export default {
     // 每日任务状态按日期写入 D1。
     if (url.pathname === '/api/daily-tasks' && request.method === 'POST') {
       let body: Record<string, unknown>
-      try { body = await request.json() as Record<string, unknown> }
-      catch { return json({ error: '请求体必须是 JSON。' }, 400) }
+      try { body = await readJsonObject(request) }
+      catch (error) { return error instanceof BodyTooLargeError ? json({ error: '请求内容过大。' }, 413) : json({ error: '请求体必须是 JSON。' }, 400) }
       const taskId = String(body.task_id || '').trim()
       const studyDate = String(body.study_date || '')
       if (!taskId || !/^\d{4}-\d{2}-\d{2}$/.test(studyDate)) return json({ error: 'task_id 或 study_date 格式无效。' }, 400)
@@ -2638,8 +2650,8 @@ export default {
       }
       if (request.method === 'POST') {
         let body: Record<string, unknown>
-        try { body = await request.json() as Record<string, unknown> }
-        catch { return json({ error: '请求体必须是 JSON。' }, 400) }
+        try { body = await readJsonObject(request) }
+        catch (error) { return error instanceof BodyTooLargeError ? json({ error: '请求内容过大。' }, 413) : json({ error: '请求体必须是 JSON。' }, 400) }
         const questionId = String(body.question_id || '').trim()
         if (!questionId || typeof body.mastered !== 'boolean') return json({ error: '请提供 question_id 和 mastered。' }, 400)
         try {
@@ -2677,11 +2689,11 @@ export default {
         // explicitly confirmed at the API boundary too (authenticated + same-origin).
         let confirmed = false
         try {
-          const raw = await request.text()
+          const raw = await readBoundedText(request, 300 * 3)
           if (raw.length > 300) return json({ error: '确认内容过长。' }, 413)
           const body = JSON.parse(raw) as { confirmation?: unknown }
           confirmed = Boolean(body && typeof body === 'object' && !Array.isArray(body) && body.confirmation === '清除')
-        } catch { /* No destructive action for an invalid or empty body. */ }
+        } catch (error) { if (error instanceof BodyTooLargeError) return json({ error: '确认内容过长。' }, 413) /* No destructive action for an invalid or empty body. */ }
         if (!confirmed) return json({ error: '请明确确认清除全部考试历史。' }, 400)
         try {
           const result = await env.DB.prepare('DELETE FROM exam_history').run()
@@ -2702,8 +2714,8 @@ export default {
       }
       if (request.method === 'POST') {
         let body: Record<string, unknown>
-        try { body = await request.json() as Record<string, unknown> }
-        catch { return json({ error: '请求体必须是 JSON。' }, 400) }
+        try { body = await readJsonObject(request) }
+        catch (error) { return error instanceof BodyTooLargeError ? json({ error: '请求内容过大。' }, 413) : json({ error: '请求体必须是 JSON。' }, 400) }
         const id = String(body.id || '').trim()
         const date = String(body.date || '')
         const exam = String(body.exam || '').trim().slice(0, 100)
@@ -2728,8 +2740,8 @@ export default {
     // 答题记录保存到 D1；此个人版尚未配置账号认证，不应存放敏感个人信息。
     if (url.pathname === '/api/attempts' && request.method === 'POST') {
       let body: Record<string, unknown>
-      try { body = await request.json() as Record<string, unknown> }
-      catch { return json({ error: '请求体必须是 JSON。' }, 400) }
+      try { body = await readJsonObject(request) }
+      catch (error) { return error instanceof BodyTooLargeError ? json({ error: '请求内容过大。' }, 413) : json({ error: '请求体必须是 JSON。' }, 400) }
       const questionId = String(body.question_id || '').trim()
       const answer = body.answer
       const duration = Math.max(0, Math.min(86400, Math.floor(Number(body.duration_seconds) || 0)))
@@ -2814,8 +2826,8 @@ export default {
     // 实战任务由服务端按 D1 中的评分规则判分，保存分数和反馈。
     if (url.pathname === '/api/scenario-attempts' && request.method === 'POST') {
       let body: Record<string, unknown>
-      try { body = await request.json() as Record<string, unknown> }
-      catch { return json({ error: '请求体必须是 JSON。' }, 400) }
+      try { body = await readJsonObject(request) }
+      catch (error) { return error instanceof BodyTooLargeError ? json({ error: '请求内容过大。' }, 413) : json({ error: '请求体必须是 JSON。' }, 400) }
       const scenarioId = String(body.scenario_id || '').trim()
       const selectedOption = String(body.selected_option || '').trim()
       const duration = Math.max(0, Math.min(86400, Math.floor(Number(body.duration_seconds) || 0)))

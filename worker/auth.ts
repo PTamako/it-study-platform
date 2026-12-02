@@ -76,6 +76,7 @@ function sameOrigin(request: Request, url: URL): boolean {
 async function sessionValid(request: Request, env: AuthEnv): Promise<boolean> {
   if (!configured(env)) return false
   const token = cookieValue(request)
+  if (token.length > 2048) return false
   const [payload, signature, extra] = token.split('.')
   if (!payload || !signature || extra) return false
   const payloadBytes = decodeBase64url(payload)
@@ -87,7 +88,8 @@ async function sessionValid(request: Request, env: AuthEnv): Promise<boolean> {
   } catch {
     return false
   }
-  if (claims.v !== 1 || typeof claims.exp !== 'number' || claims.exp <= Math.floor(Date.now() / 1000)) return false
+  if (!claims || typeof claims !== 'object' || Array.isArray(claims) ||
+    claims.v !== 1 || !Number.isSafeInteger(claims.exp) || claims.exp! <= Math.floor(Date.now() / 1000)) return false
   const expected = await hmac(env.AUTH_SESSION_SECRET!, payload)
   return constantTimeEqual(expected, signatureBytes)
 }
@@ -126,7 +128,7 @@ async function login(request: Request, env: AuthEnv, url: URL): Promise<Response
     const bytes = new Uint8Array(size)
     let offset = 0
     for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength }
-    body = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)) as { password?: unknown }
+    body = JSON.parse(new TextDecoder('utf-8', { fatal: true, ignoreBOM: false }).decode(bytes)) as { password?: unknown }
     if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: '请求格式不正确。' }, 400)
   } catch {
     return json({ error: '请求格式不正确。' }, 400)
@@ -212,7 +214,10 @@ export async function checkWriteRateLimit(request: Request, env: AuthEnv): Promi
         requests = CASE WHEN requests >= 61 THEN 61 ELSE requests + 1 END,
         expires_at = excluded.expires_at
       RETURNING requests`).bind(key, (windowStart + 1) * 60).first<{ requests: number }>()
-    if (Number(row?.requests || 0) > 60) {
+    if (!row || !Number.isSafeInteger(row.requests) || row.requests < 1) {
+      throw new Error('Write limiter returned no admission count')
+    }
+    if (row.requests > 60) {
       return json({ error: '操作过于频繁，请稍后再试。' }, 429, { 'retry-after': String(Math.max(1, (windowStart + 1) * 60 - now)) })
     }
     if (Number(row?.requests) === 1) {

@@ -1,6 +1,6 @@
 // Stage E independent authenticated study attempts, review and exam history.
 // No HomeFlow cookie may authorize any legacy single-user exam APIs.
-import {verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
+import {readBoundedText,verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
 
 type Env={DB:D1Database;APP_ENV?:string;HOMEFLOW_STUDY_SSO_ENABLED?:string;
  HOMEFLOW_STUDY_EXAMS_ENABLED?:string;STUDY_PUBLIC_ORIGIN?:string;
@@ -30,7 +30,7 @@ async function body(req:Request,url:URL){
  if(req.headers.get('origin')!==url.origin||
   req.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')return null
  try{
-  const s=await req.text()
+  const s=await readBoundedText(req,3600*3)
   if(s.length>3600)return null
   const parsed=JSON.parse(s) as unknown
   return parsed&&typeof parsed==='object'&&!Array.isArray(parsed)?parsed as JsonObject:null
