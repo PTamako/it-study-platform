@@ -1,6 +1,6 @@
 // Explicit, lossless, owner-only adoption of historical mock submission receipts.
 // Copies legacy raw payload/result bytes; no regrading, deleting or rewriting.
-import {verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
+import {readBoundedText,verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
 
 type Env={DB:D1Database;APP_ENV?:string;HOMEFLOW_STUDY_SSO_ENABLED?:string;
  HOMEFLOW_STUDY_EXAMS_ENABLED?:string;HOMEFLOW_STUDY_MOCK_ENABLED?:string;
@@ -130,7 +130,7 @@ async function adopt(req:Request,env:Env,url:URL,actor:Actor){
   return json({code:'BAD_ORIGIN_OR_BODY'},403)
  let form:Record<string,unknown>
  try{
-  const raw=await req.text()
+  const raw=await readBoundedText(req,500*3)
   if(raw.length>500)throw Error('too large')
   const parsed:unknown=JSON.parse(raw)
   if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw Error('bad')

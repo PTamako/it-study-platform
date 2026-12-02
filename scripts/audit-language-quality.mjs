@@ -8,6 +8,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
+import { gunzipSync } from 'node:zlib'
 import ts from 'typescript'
 
 const ROOT = resolve(import.meta.dirname || new URL('..', import.meta.url).pathname, '..')
@@ -365,6 +366,31 @@ async function main() {
     grammar[language]=Array.from({length:12},(_,i)=>curriculum.dailyGrammarLesson('2026-11-'+String(i+1).padStart(2,'0'),language))
   }
   const result=inspectCorpus(sentences,words,grammar)
+  const sourceManifest=JSON.parse(await readFile(resolve(ROOT,'data/tatoeba/manifest.json'),'utf8'))
+  if(!/^[a-f0-9]{64}$/.test(sourceManifest.sha256) ||
+     sourceManifest.file!=='tatoeba.'+sourceManifest.sha256+'.json.gz') throw Error('Invalid source snapshot filename')
+  const compressed=await readFile(resolve(ROOT,'data/tatoeba',sourceManifest.file))
+  if(createHash('sha256').update(compressed).digest('hex')!==sourceManifest.sha256) throw Error('Source snapshot SHA-256 mismatch')
+  const snapshot=JSON.parse(gunzipSync(compressed))
+  result.sourceSnapshot={sha256:sourceManifest.sha256,
+    sentenceCount:snapshot.cards.length,
+    directlyLinkedSentences:snapshot.cards.filter(pair=>pair.link_verification==='direct-link-verified').length,
+    unverifiedSourcePairs:sourceManifest.unverified_source_pairs}
+  result.sourceReviewQueue=[
+    ...snapshot.cards.filter(pair=>pair.link_verification!=='direct-link-verified').map(pair=>({
+      id:pair.id,language:pair.language,term:pair.text,meaning_zh:pair.translation_text,
+      source_url:'https://tatoeba.org/en/sentences/show/'+pair.sentence_id,
+      source_verification:pair.source_verification,
+      review_status:'published-pair-not-revalidated',
+      reason:'Previous Chinese pairing could not be revalidated against the recorded export. Preserve identity/history; do not invent a Chinese source ID.'})),
+    ...Object.entries(snapshot.lexicon_examples).flatMap(([language,words])=>Object.entries(words)
+      .filter(([,pair])=>pair.link_verification!=='direct-link-verified').map(([term,pair])=>({
+        language,term,example:pair.text,example_meaning_zh:pair.translation_text,
+        source_url:'https://tatoeba.org/en/sentences/show/'+pair.sentence_id,
+        review_status:'published-pair-not-revalidated',
+        reason:'Excluded from new attested dictionary enrichment until its source pairing is reviewed.'}))),
+  ]
+  if(result.sourceReviewQueue.length!==sourceManifest.unverified_source_pairs) throw Error('Unverified source pairs missing from full review queue')
   const out=resolve(ROOT,'quality-reports/language-quality.json')
   await mkdir(resolve(ROOT,'quality-reports'),{recursive:true})
   await writeFile(out,JSON.stringify(result,null,2)+'\n','utf8')
@@ -381,6 +407,7 @@ async function main() {
   await writeFile(resolve(ROOT,'quality-reports/language-semantic-first-120.csv'),
     lines.join('\n')+'\n','utf8')
   console.log(JSON.stringify({ok:result.ok,errorCount:result.errorCount,stats:result.stats,
+    sourceSnapshot:result.sourceSnapshot,sourceReviewQueue:result.sourceReviewQueue.length,
     reviewCandidates:result.reviewCandidateCount,reviewQueue:result.reviewQueue.length,
     linkedWordReviewCandidates:result.linkedWordReviewCandidateCount,
     missingWordCandidates:result.missingWordCandidateCount,report:out},null,2))

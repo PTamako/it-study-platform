@@ -39,10 +39,17 @@ async function cacheSuccessfulResponse(request, response) {
   // An absent fingerprinted JSON asset may be rewritten to index.html with
   // HTTP 200. That is not a valid lesson and must never poison the PWA cache.
   const path = new URL(request.url).pathname
-  if (path.endsWith('.json') &&
-      !/\bapplication\/json\b/i.test(response.headers.get('content-type') || '')) return
+  if (!hasExpectedStaticType(path, response)) return
   const cache = await caches.open(CACHE_NAME)
   await cache.put(request, response.clone())
+}
+
+function hasExpectedStaticType(path, response) {
+  const type = response.headers.get('content-type') || ''
+  if (path.endsWith('.json')) return /\bapplication\/json\b/i.test(type)
+  if (path.endsWith('.js') || path.endsWith('.mjs')) return /\b(?:text|application)\/(?:java|ecma)script\b/i.test(type)
+  if (path.endsWith('.css')) return /\btext\/css\b/i.test(type)
+  return true
 }
 
 self.addEventListener('fetch', (event) => {
@@ -110,8 +117,7 @@ self.addEventListener('fetch', (event) => {
       /^\/(?:language-cards|learner-lexicon)\/(?:ja|en)\.[a-f0-9]{16}\.json$/.test(url.pathname)) {
     event.respondWith((async () => {
       const cached = await caches.match(request)
-      if (cached && (!url.pathname.endsWith('.json') ||
-        /\bapplication\/json\b/i.test(cached.headers.get('content-type') || ''))) return cached
+      if (cached && hasExpectedStaticType(url.pathname, cached)) return cached
       const response = await fetch(request)
       if (response.ok) await cacheSuccessfulResponse(request, response.clone()).catch(() => {})
       return response

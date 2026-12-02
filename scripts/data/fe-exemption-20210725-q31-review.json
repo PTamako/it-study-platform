@@ -1,0 +1,15 @@
+{
+  "sitting_date": "2021-07-25",
+  "original_question": 31,
+  "canonical_question_id": "fe-exempt-2022-20230122-q30",
+  "official_answer": "b",
+  "question_url": "https://www.ipa.go.jp/shiken/about/ug65p90000001bq0-att/tokurei_Mondai_20210725_FE.pdf",
+  "answer_url": "https://www.ipa.go.jp/shiken/about/ug65p90000001bq0-att/tokurei_ans_20210725_FE.pdf",
+  "question_printed_page": 18,
+  "answer_pdf_page": 2,
+  "checked_at": "2026-12-02",
+  "review_method": "AI visual comparison of primary IPA PDF and extracted official answer key; no human review claimed",
+  "comparison": "Both ask for CSMA/CD transmission operation. Four options are logical token passing; carrier sense plus collision detection/random backoff; ring token; time slots, in the same order. Canonical key b matches official イ. Only the occurrence association is added.",
+  "question_pdf_sha256": "32d4a38968c46264378bc88cb41430cf0c240b530d3d135e08b02c25d2962165",
+  "answer_pdf_sha256": "4e42c0920437bc2b3cda04f059438a8a497a6373fcf574437fa58fb5c1a3e60a"
+}

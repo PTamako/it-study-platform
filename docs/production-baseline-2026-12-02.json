@@ -1,0 +1,3291 @@
+{
+  "observed_at": "2026-12-02T03:49:30.436Z",
+  "account_id": "fb4f558f6c71bd0e7f1c6a0734bf6171",
+  "worker": "it-study-platform",
+  "production_url": "https://it-study-platform.yupan6706.workers.dev",
+  "mutations_performed": false,
+  "settings": {
+    "api_path": "/accounts/fb4f558f6c71bd0e7f1c6a0734bf6171/workers/scripts/it-study-platform/settings",
+    "success": true,
+    "data": {
+      "placement": {},
+      "compatibility_date": "2026-10-22",
+      "compatibility_flags": [],
+      "usage_model": "standard",
+      "tags": [],
+      "tail_consumers": [],
+      "logpush": false,
+      "observability": {
+        "enabled": true,
+        "head_sampling_rate": 0.1,
+        "redact_query_string": true,
+        "logs": {
+          "enabled": true,
+          "head_sampling_rate": 0.1,
+          "persist": true,
+          "invocation_logs": true
+        },
+        "traces": {
+          "enabled": false,
+          "persist": true,
+          "head_sampling_rate": 0.1
+        },
+        "issues": {
+          "enabled": true
+        }
+      },
+      "annotations": {
+        "workers/triggered_by": "version_upload"
+      },
+      "bindings": [
+        {
+          "type": "ai",
+          "name": "AI"
+        },
+        {
+          "type": "plain_text",
+          "name": "APP_ENV",
+          "text": "production"
+        },
+        {
+          "type": "assets",
+          "name": "ASSETS"
+        },
+        {
+          "type": "secret_text",
+          "name": "AUTH_PASSWORD"
+        },
+        {
+          "type": "secret_text",
+          "name": "AUTH_SESSION_SECRET"
+        },
+        {
+          "type": "d1",
+          "name": "DB",
+          "id": "ed4ca935-5d00-4f38-b3c5-c0d53c5aad63"
+        },
+        {
+          "type": "plain_text",
+          "name": "DOCUMENT_STUDY_EXECUTION_ENABLED",
+          "text": "false"
+        },
+        {
+          "type": "secret_text",
+          "name": "DOCUMENT_STUDY_EXECUTION_SECRET"
+        },
+        {
+          "type": "service",
+          "name": "DOCUMENT_STUDY_HOMEFLOW_SERVICE",
+          "service": "homeflow",
+          "environment": "production"
+        },
+        {
+          "type": "secret_text",
+          "name": "DOCUMENT_STUDY_PROOF_SECRET"
+        },
+        {
+          "type": "secret_text",
+          "name": "DOCUMENT_STUDY_SOURCE_SECRET"
+        },
+        {
+          "type": "service",
+          "name": "DOCUMENT_STUDY_SOURCE_SERVICE",
+          "service": "jp-document-assistant",
+          "environment": "production"
+        },
+        {
+          "type": "secret_text",
+          "name": "GAS_TRANSLATOR_TOKEN"
+        },
+        {
+          "type": "secret_text",
+          "name": "GAS_TRANSLATOR_URL"
+        },
+        {
+          "type": "plain_text",
+          "name": "HOMEFLOW_OAUTH_ORIGIN",
+          "text": "https://homeflow.yupan6706.workers.dev"
+        },
+        {
+          "type": "plain_text",
+          "name": "HOMEFLOW_STUDY_DAILY_PROGRESS_ENABLED",
+          "text": "true"
+        },
+        {
+          "type": "plain_text",
+          "name": "HOMEFLOW_STUDY_DAILY_WORDS_ENABLED",
+          "text": "true"
+        },
+        {
+          "type": "plain_text",
+          "name": "HOMEFLOW_STUDY_EXAMS_ENABLED",
+          "text": "true"
+        },
+        {
+          "type": "plain_text",
+          "name": "HOMEFLOW_STUDY_GRAMMAR_ENABLED",
+          "text": "true"
+        },
+        {
+          "type": "plain_text",
+          "name": "HOMEFLOW_STUDY_LANGUAGE_ENABLED",
+          "text": "true"
+        },
+        {
+          "type": "plain_text",
+          "name": "HOMEFLOW_STUDY_LISTENING_ENABLED",
+          "text": "true"
+        },
+        {
+          "type": "plain_text",
+          "name": "HOMEFLOW_STUDY_MOCK_ENABLED",
+          "text": "true"
+        },
+        {
+          "type": "plain_text",
+          "name": "HOMEFLOW_STUDY_SENTENCES_ENABLED",
+          "text": "true"
+        },
+        {
+          "type": "service",
+          "name": "HOMEFLOW_STUDY_SERVICE",
+          "service": "homeflow",
+          "environment": "production"
+        },
+        {
+          "type": "plain_text",
+          "name": "HOMEFLOW_STUDY_SSO_ENABLED",
+          "text": "true"
+        },
+        {
+          "type": "plain_text",
+          "name": "HOMEFLOW_STUDY_VOCAB_ENABLED",
+          "text": "true"
+        },
+        {
+          "type": "secret_text",
+          "name": "JPDA_BRIDGE_ENABLED"
+        },
+        {
+          "type": "secret_text",
+          "name": "JPDA_BRIDGE_SECRET"
+        },
+        {
+          "type": "secret_text",
+          "name": "JPDA_BRIDGE_STUDY_ACTOR_ID"
+        },
+        {
+          "type": "plain_text",
+          "name": "STUDY_PUBLIC_ORIGIN",
+          "text": "https://it-study-platform.yupan6706.workers.dev"
+        },
+        {
+          "type": "secret_text",
+          "name": "STUDY_SSO_ENCRYPTION_KEY"
+        }
+      ]
+    }
+  },
+  "deployment": {
+    "api_path": "/accounts/fb4f558f6c71bd0e7f1c6a0734bf6171/workers/scripts/it-study-platform/deployments",
+    "success": true,
+    "data": {
+      "latest": {
+        "id": "84c4c2d8-1186-48df-b2f1-7af5401fe059",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "annotations": {
+          "workers/triggered_by": "deployment"
+        },
+        "versions": [
+          {
+            "version_id": "a58b341b-5385-41d2-a81f-ee85269e9547",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-11-26T08:47:24.783419Z"
+      },
+      "recent_count": {
+        "page": 1,
+        "per_page": 10,
+        "count": 10,
+        "total_count": 408,
+        "total_pages": 41
+      }
+    }
+  },
+  "version": {
+    "api_path": "/accounts/fb4f558f6c71bd0e7f1c6a0734bf6171/workers/scripts/it-study-platform/versions/a58b341b-5385-41d2-a81f-ee85269e9547",
+    "success": true,
+    "data": {
+      "id": "a58b341b-5385-41d2-a81f-ee85269e9547",
+      "number": 407,
+      "annotations": {
+        "workers/triggered_by": "version_upload"
+      },
+      "created_on": "2026-11-26T08:47:24.341472Z",
+      "source": "wrangler",
+      "script": {
+        "etag": "d91263788eae596011d8900421ef883889d6819f0835efe457228dae6b99c4e8",
+        "handlers": [
+          "fetch"
+        ],
+        "named_handlers": [
+          {
+            "name": "documentAssistantBridge",
+            "handlers": [
+              "class"
+            ]
+          },
+          {
+            "name": "documentAssistantTranslateBridge",
+            "handlers": [
+              "class"
+            ]
+          }
+        ],
+        "last_deployed_from": "wrangler"
+      },
+      "script_runtime": {
+        "assets": {
+          "not_found_handling": "single-page-application",
+          "static_routing": {
+            "user_worker": [
+              "/api/*"
+            ]
+          },
+          "serve_directly": true,
+          "raw_run_worker_first": [
+            "/api/*"
+          ],
+          "base_path": "/"
+        },
+        "compatibility_date": "2026-10-22",
+        "usage_model": "standard"
+      }
+    }
+  },
+  "database": {
+    "api_path": "/accounts/fb4f558f6c71bd0e7f1c6a0734bf6171/d1/database/ed4ca935-5d00-4f38-b3c5-c0d53c5aad63",
+    "success": true,
+    "data": {
+      "uuid": "ed4ca935-5d00-4f38-b3c5-c0d53c5aad63",
+      "name": "it-study-platform",
+      "created_at": "2026-10-22T14:06:27.005Z",
+      "version": "production",
+      "num_tables": 56,
+      "file_size": 35553280,
+      "running_in_region": "APAC",
+      "read_replication": {
+        "mode": "disabled"
+      },
+      "jurisdiction": null
+    }
+  },
+  "recovery_bookmark": {
+    "api_path": "/accounts/fb4f558f6c71bd0e7f1c6a0734bf6171/d1/database/ed4ca935-5d00-4f38-b3c5-c0d53c5aad63/time_travel/bookmark",
+    "success": true,
+    "data": {
+      "bookmark": "0000024c-00000000-00005135-5cd2a36b1cdb14dea62f191bc9c05087"
+    }
+  },
+  "domains": {
+    "api_path": "/accounts/fb4f558f6c71bd0e7f1c6a0734bf6171/workers/domains",
+    "success": true,
+    "data": []
+  },
+  "subdomain": {
+    "api_path": "/accounts/fb4f558f6c71bd0e7f1c6a0734bf6171/workers/scripts/it-study-platform/subdomain",
+    "success": true,
+    "data": {
+      "enabled": true,
+      "previews_enabled": false
+    }
+  },
+  "d1_queries": {
+    "schema": {
+      "sql": "SELECT type,name,tbl_name,sql FROM sqlite_master WHERE type IN ('table','index','trigger') ORDER BY type,name",
+      "success": true,
+      "results": [
+        {
+          "type": "index",
+          "name": "idx_attempts_question_date",
+          "tbl_name": "study_attempts",
+          "sql": "CREATE INDEX idx_attempts_question_date ON study_attempts(question_id, answered_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_auth_login_rate_limits_expiry",
+          "tbl_name": "auth_login_rate_limits",
+          "sql": "CREATE INDEX idx_auth_login_rate_limits_expiry\n  ON auth_login_rate_limits(expires_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_auth_write_rate_limits_expiry",
+          "tbl_name": "auth_write_rate_limits",
+          "sql": "CREATE INDEX idx_auth_write_rate_limits_expiry\n  ON auth_write_rate_limits(expires_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_dictionary_ai_cache_created",
+          "tbl_name": "dictionary_ai_explanation_cache",
+          "sql": "CREATE INDEX idx_dictionary_ai_cache_created ON dictionary_ai_explanation_cache(created_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_exam_history_date",
+          "tbl_name": "exam_history",
+          "sql": "CREATE INDEX idx_exam_history_date ON exam_history(study_date, created_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_fe_exemption_occurrences_question",
+          "tbl_name": "fe_exemption_occurrences",
+          "sql": "CREATE INDEX idx_fe_exemption_occurrences_question\n ON fe_exemption_occurrences(canonical_question_id)"
+        },
+        {
+          "type": "index",
+          "name": "idx_fe_exemption_occurrences_year_question",
+          "tbl_name": "fe_exemption_occurrences",
+          "sql": "CREATE INDEX idx_fe_exemption_occurrences_year_question\n ON fe_exemption_occurrences(fiscal_year, canonical_question_id)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_daily_events_actor",
+          "tbl_name": "homeflow_daily_task_events",
+          "sql": "CREATE INDEX idx_hf_daily_events_actor\n ON homeflow_daily_task_events(actor_user_id,created_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_daily_user_date",
+          "tbl_name": "homeflow_daily_task_progress",
+          "sql": "CREATE INDEX idx_hf_daily_user_date\n ON homeflow_daily_task_progress(homeflow_user_id,study_date,completed,task_id)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_daily_word_event_actor",
+          "tbl_name": "homeflow_daily_word_events",
+          "sql": "CREATE INDEX idx_hf_daily_word_event_actor\n ON homeflow_daily_word_events(actor_user_id,created_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_doc_study_approver_time",
+          "tbl_name": "homeflow_document_study_approval_audit",
+          "sql": "CREATE INDEX idx_hf_doc_study_approver_time\n ON homeflow_document_study_approval_audit(approver_user_id,applied_at DESC)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_document_study_actor",
+          "tbl_name": "homeflow_document_study_receipts",
+          "sql": "CREATE INDEX idx_hf_document_study_actor\n ON homeflow_document_study_receipts(requester_user_id,applied_at DESC)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_exam_events_user",
+          "tbl_name": "homeflow_exam_events",
+          "sql": "CREATE INDEX idx_hf_exam_events_user ON homeflow_exam_events(actor_user_id,created_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_exam_history_date",
+          "tbl_name": "homeflow_exam_history",
+          "sql": "CREATE INDEX idx_hf_exam_history_date\n ON homeflow_exam_history(homeflow_user_id,study_date DESC,created_at DESC,id)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_exam_history_purges_user",
+          "tbl_name": "homeflow_exam_history_purges",
+          "sql": "CREATE INDEX idx_hf_exam_history_purges_user\n ON homeflow_exam_history_purges(actor_user_id,created_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_grammar_events_actor",
+          "tbl_name": "homeflow_grammar_events",
+          "sql": "CREATE INDEX idx_hf_grammar_events_actor\n ON homeflow_grammar_events(actor_user_id,created_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_language_cards_catalog",
+          "tbl_name": "language_cards",
+          "sql": "CREATE INDEX idx_hf_language_cards_catalog\n  ON language_cards(language,content_type,id)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_language_events_actor",
+          "tbl_name": "homeflow_language_events",
+          "sql": "CREATE INDEX idx_hf_language_events_actor\n  ON homeflow_language_events(actor_user_id,created_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_language_reviews_due",
+          "tbl_name": "homeflow_language_reviews",
+          "sql": "CREATE INDEX idx_hf_language_reviews_due\n  ON homeflow_language_reviews(homeflow_user_id,next_review_at,card_id)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_listening_audit_actor",
+          "tbl_name": "homeflow_listening_events",
+          "sql": "CREATE INDEX idx_hf_listening_audit_actor\n ON homeflow_listening_events(actor_user_id,created_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_mock_adoptions_actor",
+          "tbl_name": "homeflow_mock_legacy_adoptions",
+          "sql": "CREATE INDEX idx_hf_mock_adoptions_actor\n ON homeflow_mock_legacy_adoptions(actor_user_id,copied_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_mock_exam_created",
+          "tbl_name": "homeflow_mock_exam_submissions",
+          "sql": "CREATE INDEX idx_hf_mock_exam_created\n ON homeflow_mock_exam_submissions(homeflow_user_id,created_at DESC,id)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_question_review_due",
+          "tbl_name": "homeflow_question_review_state",
+          "sql": "CREATE INDEX idx_hf_question_review_due\n ON homeflow_question_review_state(homeflow_user_id,track_id,mastered,next_review_at,question_id)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_saved_vocabulary_user_recent",
+          "tbl_name": "homeflow_saved_vocabulary",
+          "sql": "CREATE INDEX idx_hf_saved_vocabulary_user_recent\n ON homeflow_saved_vocabulary(homeflow_user_id,is_deleted,saved_at DESC)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_scenario_attempts_user",
+          "tbl_name": "homeflow_scenario_attempts",
+          "sql": "CREATE INDEX idx_hf_scenario_attempts_user\n  ON homeflow_scenario_attempts(homeflow_user_id,track_id,answered_at DESC)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_sentence_events_actor",
+          "tbl_name": "homeflow_personal_sentence_events",
+          "sql": "CREATE INDEX idx_hf_sentence_events_actor\n ON homeflow_personal_sentence_events(actor_user_id,created_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_study_attempts_question",
+          "tbl_name": "homeflow_study_attempts",
+          "sql": "CREATE INDEX idx_hf_study_attempts_question\n ON homeflow_study_attempts(homeflow_user_id,question_id,answered_at DESC)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_study_attempts_wrong",
+          "tbl_name": "homeflow_study_attempts",
+          "sql": "CREATE INDEX idx_hf_study_attempts_wrong\n ON homeflow_study_attempts(homeflow_user_id,is_correct,question_id,answered_at DESC)"
+        },
+        {
+          "type": "index",
+          "name": "idx_hf_vocabulary_audit_actor",
+          "tbl_name": "homeflow_vocabulary_events",
+          "sql": "CREATE INDEX idx_hf_vocabulary_audit_actor\n ON homeflow_vocabulary_events(actor_user_id,created_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_language_card_reviews_due",
+          "tbl_name": "language_card_reviews",
+          "sql": "CREATE INDEX idx_language_card_reviews_due\n  ON language_card_reviews(next_review_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_language_cards_language_category",
+          "tbl_name": "language_cards",
+          "sql": "CREATE INDEX idx_language_cards_language_category\n  ON language_cards(language, category)"
+        },
+        {
+          "type": "index",
+          "name": "idx_language_cards_learner_dictionary",
+          "tbl_name": "language_cards",
+          "sql": "CREATE INDEX idx_language_cards_learner_dictionary\n  ON language_cards(language, term COLLATE NOCASE)\n  WHERE content_type = 'word'"
+        },
+        {
+          "type": "index",
+          "name": "idx_mock_exam_submissions_created",
+          "tbl_name": "mock_exam_submissions",
+          "sql": "CREATE INDEX idx_mock_exam_submissions_created ON mock_exam_submissions(created_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_mock_pool_section_draw",
+          "tbl_name": "mock_question_pool",
+          "sql": "CREATE INDEX idx_mock_pool_section_draw\n  ON mock_question_pool(track_id, exam_section, draw_key, question_id)"
+        },
+        {
+          "type": "index",
+          "name": "idx_mock_pool_topic_draw",
+          "tbl_name": "mock_question_pool",
+          "sql": "CREATE INDEX idx_mock_pool_topic_draw\n  ON mock_question_pool(track_id, exam_section, exam_section_method, topic, draw_key, question_id)"
+        },
+        {
+          "type": "index",
+          "name": "idx_public_dictionary_rate_limits_expires",
+          "tbl_name": "public_dictionary_rate_limits",
+          "sql": "CREATE INDEX idx_public_dictionary_rate_limits_expires\n  ON public_dictionary_rate_limits (expires_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_question_review_due",
+          "tbl_name": "question_review_state",
+          "sql": "CREATE INDEX idx_question_review_due\n  ON question_review_state(track_id, mastered, next_review_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_question_sources_exam_year",
+          "tbl_name": "question_sources",
+          "sql": "CREATE INDEX idx_question_sources_exam_year\n  ON question_sources(exam_code, year_label)"
+        },
+        {
+          "type": "index",
+          "name": "idx_questions_track_id",
+          "tbl_name": "questions",
+          "sql": "CREATE INDEX idx_questions_track_id\n  ON questions(track_id, id)"
+        },
+        {
+          "type": "index",
+          "name": "idx_questions_track_topic",
+          "tbl_name": "questions",
+          "sql": "CREATE INDEX idx_questions_track_topic ON questions(track_id, topic)"
+        },
+        {
+          "type": "index",
+          "name": "idx_saved_vocabulary_v2_saved",
+          "tbl_name": "saved_vocabulary_entries_v2",
+          "sql": "CREATE INDEX idx_saved_vocabulary_v2_saved\nON saved_vocabulary_entries_v2(saved_at DESC)"
+        },
+        {
+          "type": "index",
+          "name": "idx_scenario_attempts_date",
+          "tbl_name": "scenario_attempts",
+          "sql": "CREATE INDEX idx_scenario_attempts_date ON scenario_attempts(answered_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_scenarios_track",
+          "tbl_name": "practical_scenarios",
+          "sql": "CREATE INDEX idx_scenarios_track ON practical_scenarios(track_id, category)"
+        },
+        {
+          "type": "index",
+          "name": "idx_scenarios_track_section",
+          "tbl_name": "practical_scenarios",
+          "sql": "CREATE INDEX idx_scenarios_track_section ON practical_scenarios(track_id, exam_section, category)"
+        },
+        {
+          "type": "index",
+          "name": "idx_study_attempts_question_correct_date",
+          "tbl_name": "study_attempts",
+          "sql": "CREATE INDEX idx_study_attempts_question_correct_date\n  ON study_attempts(question_id, is_correct, answered_at DESC)"
+        },
+        {
+          "type": "index",
+          "name": "idx_study_hf_owner",
+          "tbl_name": "homeflow_identity_links",
+          "sql": "CREATE UNIQUE INDEX idx_study_hf_owner\n  ON homeflow_identity_links(homeflow_household_id) WHERE role='owner'"
+        },
+        {
+          "type": "index",
+          "name": "idx_study_hf_pending_expiry",
+          "tbl_name": "homeflow_oauth_pending",
+          "sql": "CREATE INDEX idx_study_hf_pending_expiry ON homeflow_oauth_pending(expires_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_study_hf_session_user",
+          "tbl_name": "homeflow_identity_sessions",
+          "sql": "CREATE INDEX idx_study_hf_session_user\n  ON homeflow_identity_sessions(homeflow_user_id,expires_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_vocabulary_review",
+          "tbl_name": "vocabulary",
+          "sql": "CREATE INDEX idx_vocabulary_review ON vocabulary(next_review_at)"
+        },
+        {
+          "type": "index",
+          "name": "idx_vocabulary_source_module",
+          "tbl_name": "vocabulary",
+          "sql": "CREATE INDEX idx_vocabulary_source_module ON vocabulary(source_module)"
+        },
+        {
+          "type": "index",
+          "name": "idx_vocabulary_term_nocase",
+          "tbl_name": "vocabulary",
+          "sql": "CREATE INDEX idx_vocabulary_term_nocase ON vocabulary(term COLLATE NOCASE)"
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_auth_login_rate_limits_1",
+          "tbl_name": "auth_login_rate_limits",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_auth_write_rate_limits_1",
+          "tbl_name": "auth_write_rate_limits",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_d1_migrations_1",
+          "tbl_name": "d1_migrations",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_daily_task_completions_1",
+          "tbl_name": "daily_task_completions",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_daily_word_reviews_1",
+          "tbl_name": "daily_word_reviews",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_dictionary_ai_daily_usage_1",
+          "tbl_name": "dictionary_ai_daily_usage",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_dictionary_ai_explanation_cache_1",
+          "tbl_name": "dictionary_ai_explanation_cache",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_exam_history_1",
+          "tbl_name": "exam_history",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_fe_exemption_occurrences_1",
+          "tbl_name": "fe_exemption_occurrences",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_daily_task_events_1",
+          "tbl_name": "homeflow_daily_task_events",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_daily_task_progress_1",
+          "tbl_name": "homeflow_daily_task_progress",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_daily_word_events_1",
+          "tbl_name": "homeflow_daily_word_events",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_document_study_approval_audit_1",
+          "tbl_name": "homeflow_document_study_approval_audit",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_document_study_receipts_1",
+          "tbl_name": "homeflow_document_study_receipts",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_document_study_receipts_2",
+          "tbl_name": "homeflow_document_study_receipts",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_exam_events_1",
+          "tbl_name": "homeflow_exam_events",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_exam_history_1",
+          "tbl_name": "homeflow_exam_history",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_exam_history_purges_1",
+          "tbl_name": "homeflow_exam_history_purges",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_grammar_events_1",
+          "tbl_name": "homeflow_grammar_events",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_identity_audit_1",
+          "tbl_name": "homeflow_identity_audit",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_identity_links_1",
+          "tbl_name": "homeflow_identity_links",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_identity_sessions_1",
+          "tbl_name": "homeflow_identity_sessions",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_language_events_1",
+          "tbl_name": "homeflow_language_events",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_language_events_2",
+          "tbl_name": "homeflow_language_events",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_language_mastery_1",
+          "tbl_name": "homeflow_language_mastery",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_language_reviews_1",
+          "tbl_name": "homeflow_language_reviews",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_listening_events_1",
+          "tbl_name": "homeflow_listening_events",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_mock_exam_submissions_1",
+          "tbl_name": "homeflow_mock_exam_submissions",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_mock_legacy_adoptions_1",
+          "tbl_name": "homeflow_mock_legacy_adoptions",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_mock_legacy_adoptions_2",
+          "tbl_name": "homeflow_mock_legacy_adoptions",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_oauth_pending_1",
+          "tbl_name": "homeflow_oauth_pending",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_personal_sentence_events_1",
+          "tbl_name": "homeflow_personal_sentence_events",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_question_review_state_1",
+          "tbl_name": "homeflow_question_review_state",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_saved_vocabulary_1",
+          "tbl_name": "homeflow_saved_vocabulary",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_scenario_attempts_1",
+          "tbl_name": "homeflow_scenario_attempts",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_study_attempts_1",
+          "tbl_name": "homeflow_study_attempts",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_homeflow_vocabulary_events_1",
+          "tbl_name": "homeflow_vocabulary_events",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_language_card_progress_1",
+          "tbl_name": "language_card_progress",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_language_card_reviews_1",
+          "tbl_name": "language_card_reviews",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_language_cards_1",
+          "tbl_name": "language_cards",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_mock_exam_submissions_1",
+          "tbl_name": "mock_exam_submissions",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_mock_question_pool_1",
+          "tbl_name": "mock_question_pool",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_practical_scenarios_1",
+          "tbl_name": "practical_scenarios",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_public_dictionary_rate_limits_1",
+          "tbl_name": "public_dictionary_rate_limits",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_question_review_state_1",
+          "tbl_name": "question_review_state",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_question_sources_1",
+          "tbl_name": "question_sources",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_question_sources_2",
+          "tbl_name": "question_sources",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_questions_1",
+          "tbl_name": "questions",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_saved_vocabulary_entries_1",
+          "tbl_name": "saved_vocabulary_entries",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_saved_vocabulary_entries_v2_1",
+          "tbl_name": "saved_vocabulary_entries_v2",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_scenario_attempts_1",
+          "tbl_name": "scenario_attempts",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_study_attempts_1",
+          "tbl_name": "study_attempts",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_study_tracks_1",
+          "tbl_name": "study_tracks",
+          "sql": null
+        },
+        {
+          "type": "index",
+          "name": "sqlite_autoindex_vocabulary_1",
+          "tbl_name": "vocabulary",
+          "sql": null
+        },
+        {
+          "type": "table",
+          "name": "_cf_KV",
+          "tbl_name": "_cf_KV",
+          "sql": "CREATE TABLE _cf_KV (\n        key TEXT PRIMARY KEY,\n        value BLOB\n      ) WITHOUT ROWID"
+        },
+        {
+          "type": "table",
+          "name": "auth_login_rate_limits",
+          "tbl_name": "auth_login_rate_limits",
+          "sql": "CREATE TABLE auth_login_rate_limits (\n  bucket_key TEXT PRIMARY KEY,\n  failures INTEGER NOT NULL DEFAULT 0 CHECK (failures BETWEEN 0 AND 1000),\n  expires_at INTEGER NOT NULL\n)"
+        },
+        {
+          "type": "table",
+          "name": "auth_write_rate_limits",
+          "tbl_name": "auth_write_rate_limits",
+          "sql": "CREATE TABLE auth_write_rate_limits (\n  bucket_key TEXT PRIMARY KEY,\n  requests INTEGER NOT NULL DEFAULT 0 CHECK (requests BETWEEN 0 AND 10000),\n  expires_at INTEGER NOT NULL\n)"
+        },
+        {
+          "type": "table",
+          "name": "d1_migrations",
+          "tbl_name": "d1_migrations",
+          "sql": "CREATE TABLE d1_migrations(\n\t\tid         INTEGER PRIMARY KEY AUTOINCREMENT,\n\t\tname       TEXT UNIQUE,\n\t\tapplied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL\n)"
+        },
+        {
+          "type": "table",
+          "name": "daily_grammar_answers",
+          "tbl_name": "daily_grammar_answers",
+          "sql": "CREATE TABLE daily_grammar_answers (\n  study_date TEXT NOT NULL,\n  language TEXT NOT NULL CHECK (language IN ('ja', 'en')),\n  question_id TEXT NOT NULL,\n  answer_index INTEGER NOT NULL CHECK (answer_index BETWEEN 0 AND 3),\n  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (study_date, language, question_id)\n) WITHOUT ROWID"
+        },
+        {
+          "type": "table",
+          "name": "daily_listening_answers",
+          "tbl_name": "daily_listening_answers",
+          "sql": "CREATE TABLE daily_listening_answers (\n  study_date TEXT NOT NULL,\n  language TEXT NOT NULL CHECK (language IN ('ja', 'en')),\n  scene_id TEXT NOT NULL,\n  answer_index INTEGER NOT NULL CHECK (answer_index BETWEEN 0 AND 3),\n  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (study_date, language, scene_id)\n) WITHOUT ROWID"
+        },
+        {
+          "type": "table",
+          "name": "daily_task_completions",
+          "tbl_name": "daily_task_completions",
+          "sql": "CREATE TABLE daily_task_completions (\n  task_id TEXT NOT NULL,\n  study_date TEXT NOT NULL,\n  completed INTEGER NOT NULL DEFAULT 0 CHECK (completed IN (0, 1)),\n  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (task_id, study_date)\n)"
+        },
+        {
+          "type": "table",
+          "name": "daily_word_reviews",
+          "tbl_name": "daily_word_reviews",
+          "sql": "CREATE TABLE daily_word_reviews (\n  word_key TEXT PRIMARY KEY NOT NULL,\n  streak INTEGER NOT NULL DEFAULT 0 CHECK(streak BETWEEN 0 AND 5),\n  next_date TEXT NOT NULL,\n  last_date TEXT NOT NULL,\n  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP\n)"
+        },
+        {
+          "type": "table",
+          "name": "dictionary_ai_daily_usage",
+          "tbl_name": "dictionary_ai_daily_usage",
+          "sql": "CREATE TABLE dictionary_ai_daily_usage (\n  study_date TEXT PRIMARY KEY,\n  used INTEGER NOT NULL DEFAULT 0 CHECK(used >= 0 AND used <= 20)\n)"
+        },
+        {
+          "type": "table",
+          "name": "dictionary_ai_explanation_cache",
+          "tbl_name": "dictionary_ai_explanation_cache",
+          "sql": "CREATE TABLE dictionary_ai_explanation_cache (\n  request_hash TEXT PRIMARY KEY,\n  explanation TEXT NOT NULL,\n  created_at INTEGER NOT NULL\n)"
+        },
+        {
+          "type": "table",
+          "name": "exam_history",
+          "tbl_name": "exam_history",
+          "sql": "CREATE TABLE exam_history (\n  id TEXT PRIMARY KEY,\n  study_date TEXT NOT NULL,\n  exam_name TEXT NOT NULL,\n  question_count INTEGER NOT NULL CHECK (question_count BETWEEN 1 AND 10000),\n  correct_count INTEGER NOT NULL CHECK (correct_count BETWEEN 0 AND question_count),\n  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP\n)"
+        },
+        {
+          "type": "table",
+          "name": "fe_exemption_occurrences",
+          "tbl_name": "fe_exemption_occurrences",
+          "sql": "CREATE TABLE fe_exemption_occurrences (\n  sitting_date TEXT NOT NULL,\n  original_question INTEGER NOT NULL CHECK(original_question BETWEEN 1 AND 80),\n  fiscal_year INTEGER NOT NULL CHECK(fiscal_year BETWEEN 2000 AND 2100),\n  canonical_question_id TEXT NOT NULL REFERENCES questions(id),\n  official_answer TEXT NOT NULL CHECK(official_answer IN ('a','b','c','d')),\n  question_url TEXT NOT NULL,\n  answer_url TEXT NOT NULL,\n  PRIMARY KEY (sitting_date, original_question)\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_daily_task_events",
+          "tbl_name": "homeflow_daily_task_events",
+          "sql": "CREATE TABLE homeflow_daily_task_events (\n  event_id TEXT PRIMARY KEY NOT NULL,\n  actor_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id),\n  action TEXT NOT NULL CHECK(action IN ('legacy_adopted','completed','reopened')),\n  resource_sha256 TEXT CHECK(resource_sha256 IS NULL OR length(resource_sha256)=64),\n  affected_count INTEGER NOT NULL DEFAULT 1 CHECK(affected_count>=1),\n  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_daily_task_progress",
+          "tbl_name": "homeflow_daily_task_progress",
+          "sql": "CREATE TABLE homeflow_daily_task_progress (\n  homeflow_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id)\n    ON DELETE RESTRICT,\n  task_id TEXT NOT NULL CHECK(length(task_id) BETWEEN 1 AND 160),\n  study_date TEXT NOT NULL CHECK(length(study_date)=10),\n  completed INTEGER NOT NULL CHECK(completed IN (0,1)),\n  version INTEGER NOT NULL DEFAULT 1 CHECK(version>=1),\n  updated_by_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id)\n    ON DELETE RESTRICT,\n  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY(homeflow_user_id,study_date,task_id)\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_daily_word_events",
+          "tbl_name": "homeflow_daily_word_events",
+          "sql": "CREATE TABLE homeflow_daily_word_events (\n event_id TEXT PRIMARY KEY NOT NULL,\n actor_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n action TEXT NOT NULL CHECK(action IN ('graded','legacy_adopted')),\n affected_count INTEGER NOT NULL CHECK(affected_count BETWEEN 1 AND 20),\n word_key TEXT,\n remembered INTEGER CHECK(remembered IN (0,1)),\n created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n CHECK((action='graded' AND word_key IS NOT NULL AND remembered IS NOT NULL\n  AND affected_count=1) OR\n  (action='legacy_adopted' AND word_key IS NULL AND remembered IS NULL))\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_daily_word_reviews",
+          "tbl_name": "homeflow_daily_word_reviews",
+          "sql": "CREATE TABLE homeflow_daily_word_reviews (\n homeflow_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n word_key TEXT NOT NULL CHECK(length(word_key) BETWEEN 4 AND 84),\n streak INTEGER NOT NULL CHECK(streak BETWEEN 0 AND 5),\n next_date TEXT NOT NULL CHECK(length(next_date)=10),\n last_date TEXT NOT NULL CHECK(length(last_date)=10),\n version INTEGER NOT NULL DEFAULT 1 CHECK(version>=1),\n updated_by_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n PRIMARY KEY(homeflow_user_id,word_key)\n) WITHOUT ROWID"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_document_study_approval_audit",
+          "tbl_name": "homeflow_document_study_approval_audit",
+          "sql": "CREATE TABLE homeflow_document_study_approval_audit (\n approval_id TEXT PRIMARY KEY NOT NULL REFERENCES homeflow_document_study_receipts(approval_id)\n  ON DELETE RESTRICT,\n candidate_id TEXT NOT NULL,\n household_id TEXT NOT NULL,\n requester_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id)\n  ON DELETE RESTRICT,\n approver_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id)\n  ON DELETE RESTRICT,\n applied_at INTEGER NOT NULL CHECK(applied_at>0),\n CHECK(requester_user_id<>approver_user_id)\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_document_study_receipts",
+          "tbl_name": "homeflow_document_study_receipts",
+          "sql": "CREATE TABLE homeflow_document_study_receipts (\n approval_id TEXT PRIMARY KEY NOT NULL CHECK(length(approval_id)=36),\n candidate_id TEXT NOT NULL UNIQUE CHECK(length(candidate_id)=32),\n household_id TEXT NOT NULL,\n requester_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n payload_sha256 TEXT NOT NULL CHECK(length(payload_sha256)=64),\n kind TEXT NOT NULL CHECK(kind IN ('sentence','vocabulary')),\n remote_id TEXT NOT NULL,\n effect TEXT NOT NULL CHECK(effect IN ('created','already_present')),\n applied_at INTEGER NOT NULL\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_exam_events",
+          "tbl_name": "homeflow_exam_events",
+          "sql": "CREATE TABLE homeflow_exam_events(\n event_id TEXT PRIMARY KEY,\n actor_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n action TEXT NOT NULL CHECK(action IN('attempt','history_added','mock_submitted',\n    'legacy_attempts_adopted','legacy_reviews_adopted','legacy_history_adopted')),\n reference_sha256 TEXT CHECK(reference_sha256 IS NULL OR length(reference_sha256)=64),\n affected_count INTEGER NOT NULL CHECK(affected_count>=1),\n created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_exam_history",
+          "tbl_name": "homeflow_exam_history",
+          "sql": "CREATE TABLE homeflow_exam_history(\n homeflow_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n id TEXT NOT NULL,\n study_date TEXT NOT NULL CHECK(length(study_date)=10),\n exam_name TEXT NOT NULL CHECK(length(exam_name) BETWEEN 1 AND 100),\n question_count INTEGER NOT NULL CHECK(question_count BETWEEN 1 AND 10000),\n correct_count INTEGER NOT NULL CHECK(correct_count>=0 AND correct_count<=question_count),\n created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n PRIMARY KEY(homeflow_user_id,id)\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_exam_history_purges",
+          "tbl_name": "homeflow_exam_history_purges",
+          "sql": "CREATE TABLE homeflow_exam_history_purges(\n purge_id TEXT PRIMARY KEY,\n actor_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n affected_count INTEGER NOT NULL CHECK(affected_count>=1),\n created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_grammar_answers",
+          "tbl_name": "homeflow_grammar_answers",
+          "sql": "CREATE TABLE homeflow_grammar_answers (\n  homeflow_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n  study_date TEXT NOT NULL CHECK(length(study_date)=10),\n  language TEXT NOT NULL CHECK(language IN ('ja','en')),\n  question_id TEXT NOT NULL CHECK(length(question_id) BETWEEN 1 AND 160),\n  answer_index INTEGER NOT NULL CHECK(answer_index BETWEEN 0 AND 3),\n  updated_by_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY(homeflow_user_id,study_date,language,question_id)\n) WITHOUT ROWID"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_grammar_events",
+          "tbl_name": "homeflow_grammar_events",
+          "sql": "CREATE TABLE homeflow_grammar_events (\n  event_id TEXT PRIMARY KEY NOT NULL,\n  actor_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n  action TEXT NOT NULL CHECK(action IN ('answered','legacy_adopted')),\n  affected_count INTEGER NOT NULL CHECK(affected_count BETWEEN 1 AND 20),\n  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_identity_audit",
+          "tbl_name": "homeflow_identity_audit",
+          "sql": "CREATE TABLE homeflow_identity_audit (\n  event_id TEXT PRIMARY KEY NOT NULL,\n  actor_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id),\n  kind TEXT NOT NULL CHECK(kind IN ('account_linked','sso_login','sso_logout')),\n  created_at INTEGER NOT NULL\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_identity_links",
+          "tbl_name": "homeflow_identity_links",
+          "sql": "CREATE TABLE homeflow_identity_links (\n  homeflow_user_id TEXT PRIMARY KEY NOT NULL,\n  homeflow_household_id TEXT NOT NULL,\n  role TEXT NOT NULL CHECK(role IN ('owner','member')),\n  display_name TEXT NOT NULL,\n  state TEXT NOT NULL DEFAULT 'active' CHECK(state IN ('active','revoked')),\n  created_at INTEGER NOT NULL\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_identity_sessions",
+          "tbl_name": "homeflow_identity_sessions",
+          "sql": "CREATE TABLE homeflow_identity_sessions (\n  token_hash TEXT PRIMARY KEY NOT NULL,\n  homeflow_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id),\n  assertion_cipher TEXT NOT NULL,\n  assertion_iv TEXT NOT NULL,\n  assertion_scope TEXT NOT NULL,\n  expires_at INTEGER NOT NULL,\n  created_at INTEGER NOT NULL,\n  revoked_at INTEGER\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_language_events",
+          "tbl_name": "homeflow_language_events",
+          "sql": "CREATE TABLE homeflow_language_events (\n  event_id TEXT PRIMARY KEY,\n  actor_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n  action TEXT NOT NULL CHECK(action IN ('mastered','unmastered','graded',\n    'legacy_mastery_adopted','legacy_reviews_adopted')),\n  resource_sha256 TEXT CHECK(resource_sha256 IS NULL OR length(resource_sha256)=64),\n  request_hash TEXT CHECK(request_hash IS NULL OR length(request_hash)=64),\n  payload_hash TEXT CHECK(payload_hash IS NULL OR length(payload_hash)=64),\n  affected_count INTEGER NOT NULL DEFAULT 1 CHECK(affected_count>=1),\n  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  UNIQUE(actor_user_id,request_hash)\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_language_mastery",
+          "tbl_name": "homeflow_language_mastery",
+          "sql": "CREATE TABLE homeflow_language_mastery (\n  homeflow_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n  card_id TEXT NOT NULL REFERENCES language_cards(id) ON DELETE RESTRICT,\n  mastered INTEGER NOT NULL CHECK(mastered IN (0,1)),\n  version INTEGER NOT NULL DEFAULT 1 CHECK(version >= 1),\n  updated_by_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY(homeflow_user_id, card_id)\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_language_reviews",
+          "tbl_name": "homeflow_language_reviews",
+          "sql": "CREATE TABLE homeflow_language_reviews (\n  homeflow_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n  card_id TEXT NOT NULL REFERENCES language_cards(id) ON DELETE RESTRICT,\n  review_count INTEGER NOT NULL DEFAULT 0 CHECK(review_count >= 0),\n  correct_streak INTEGER NOT NULL DEFAULT 0 CHECK(correct_streak >= 0),\n  next_review_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  last_reviewed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  last_result TEXT NOT NULL CHECK(last_result IN ('again','remembered')),\n  last_grade TEXT NOT NULL CHECK(last_grade IN ('again','hard','remembered')),\n  version INTEGER NOT NULL DEFAULT 1 CHECK(version >= 1),\n  updated_by_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY(homeflow_user_id,card_id)\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_listening_answers",
+          "tbl_name": "homeflow_listening_answers",
+          "sql": "CREATE TABLE homeflow_listening_answers (\n homeflow_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n study_date TEXT NOT NULL CHECK(length(study_date)=10),\n language TEXT NOT NULL CHECK(language IN ('ja','en')),\n scene_id TEXT NOT NULL CHECK(length(scene_id) BETWEEN 1 AND 160),\n answer_index INTEGER NOT NULL CHECK(answer_index BETWEEN 0 AND 3),\n updated_by_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n PRIMARY KEY(homeflow_user_id,study_date,language,scene_id)\n) WITHOUT ROWID"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_listening_events",
+          "tbl_name": "homeflow_listening_events",
+          "sql": "CREATE TABLE homeflow_listening_events (\n event_id TEXT PRIMARY KEY NOT NULL,\n actor_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n action TEXT NOT NULL CHECK(action IN ('answered','legacy_adopted')),\n affected_count INTEGER NOT NULL CHECK(affected_count BETWEEN 1 AND 20),\n created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_mock_exam_submissions",
+          "tbl_name": "homeflow_mock_exam_submissions",
+          "sql": "CREATE TABLE homeflow_mock_exam_submissions(\n homeflow_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n id TEXT NOT NULL,\n track_id TEXT NOT NULL CHECK(track_id IN('exam-sg','exam-fe')),\n exam_section TEXT NOT NULL CHECK(exam_section IN('SG','A','B')),\n study_date TEXT NOT NULL CHECK(length(study_date)=10),\n payload_json TEXT NOT NULL CHECK(json_valid(payload_json)),\n result_json TEXT NOT NULL CHECK(json_valid(result_json)),\n created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n PRIMARY KEY(homeflow_user_id,id)\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_mock_legacy_adoptions",
+          "tbl_name": "homeflow_mock_legacy_adoptions",
+          "sql": "CREATE TABLE homeflow_mock_legacy_adoptions (\n event_id TEXT PRIMARY KEY NOT NULL,\n actor_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n original_submission_id TEXT NOT NULL,\n payload_sha256 TEXT NOT NULL CHECK(length(payload_sha256)=64),\n result_sha256 TEXT NOT NULL CHECK(length(result_sha256)=64),\n copied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n UNIQUE(actor_user_id,original_submission_id),\n FOREIGN KEY(actor_user_id,original_submission_id)\n  REFERENCES homeflow_mock_exam_submissions(homeflow_user_id,id) ON DELETE RESTRICT\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_oauth_pending",
+          "tbl_name": "homeflow_oauth_pending",
+          "sql": "CREATE TABLE homeflow_oauth_pending (\n  state_hash TEXT PRIMARY KEY NOT NULL,\n  resume_hash TEXT NOT NULL,\n  verifier_cipher TEXT NOT NULL,\n  verifier_iv TEXT NOT NULL,\n  code_cipher TEXT,\n  code_iv TEXT,\n  has_legacy_owner_proof INTEGER NOT NULL DEFAULT 0 CHECK(has_legacy_owner_proof IN (0,1)),\n  legacy_session_hash TEXT,\n  origin TEXT NOT NULL,\n  status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','processing','consumed','failed')),\n  expires_at INTEGER NOT NULL,\n  created_at INTEGER NOT NULL\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_personal_sentence_cards",
+          "tbl_name": "homeflow_personal_sentence_cards",
+          "sql": "CREATE TABLE homeflow_personal_sentence_cards (\n homeflow_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n card_id TEXT NOT NULL CHECK(length(card_id)=32),\n language TEXT NOT NULL CHECK(language IN ('ja','en')),\n sentence_text TEXT NOT NULL CHECK(length(sentence_text) BETWEEN 1 AND 700),\n translation_zh TEXT NOT NULL DEFAULT '' CHECK(length(translation_zh)<=700),\n notes TEXT NOT NULL DEFAULT '' CHECK(length(notes)<=500),\n source_kind TEXT NOT NULL DEFAULT 'manual' CHECK(source_kind IN ('manual','document')),\n is_deleted INTEGER NOT NULL DEFAULT 0 CHECK(is_deleted IN (0,1)),\n version INTEGER NOT NULL DEFAULT 1 CHECK(version>=1),\n updated_by_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n updated_at TEXT NOT NULL,\n PRIMARY KEY(homeflow_user_id,card_id)\n) WITHOUT ROWID"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_personal_sentence_events",
+          "tbl_name": "homeflow_personal_sentence_events",
+          "sql": "CREATE TABLE homeflow_personal_sentence_events (\n event_id TEXT PRIMARY KEY NOT NULL,\n actor_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n card_id TEXT NOT NULL,\n action TEXT NOT NULL CHECK(action IN ('saved','edited','removed')),\n created_at TEXT NOT NULL\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_question_review_state",
+          "tbl_name": "homeflow_question_review_state",
+          "sql": "CREATE TABLE homeflow_question_review_state(\n homeflow_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n question_id TEXT NOT NULL REFERENCES questions(id) ON DELETE RESTRICT,\n track_id TEXT NOT NULL REFERENCES study_tracks(id) ON DELETE RESTRICT,\n review_count INTEGER NOT NULL DEFAULT 0 CHECK(review_count>=0),\n correct_streak INTEGER NOT NULL DEFAULT 0 CHECK(correct_streak>=0),\n last_result TEXT NOT NULL DEFAULT 'again' CHECK(last_result IN('again','remembered')),\n next_review_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n mastered INTEGER NOT NULL DEFAULT 0 CHECK(mastered IN(0,1)),\n version INTEGER NOT NULL DEFAULT 1 CHECK(version>=1),\n updated_by_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n PRIMARY KEY(homeflow_user_id,question_id)\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_saved_vocabulary",
+          "tbl_name": "homeflow_saved_vocabulary",
+          "sql": "CREATE TABLE homeflow_saved_vocabulary (\n homeflow_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id)\n   ON DELETE RESTRICT,\n language TEXT NOT NULL CHECK(language IN ('auto','en','ja','zh')),\n term TEXT NOT NULL CHECK(length(term) BETWEEN 1 AND 100),\n entry_json TEXT NOT NULL CHECK(json_valid(entry_json)),\n is_deleted INTEGER NOT NULL DEFAULT 0 CHECK(is_deleted IN (0,1)),\n updated_by_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id)\n   ON DELETE RESTRICT,\n saved_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n PRIMARY KEY(homeflow_user_id,language,term)\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_scenario_attempts",
+          "tbl_name": "homeflow_scenario_attempts",
+          "sql": "CREATE TABLE homeflow_scenario_attempts (\n  homeflow_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n  id TEXT NOT NULL,\n  scenario_id TEXT NOT NULL REFERENCES practical_scenarios(id) ON DELETE RESTRICT,\n  track_id TEXT NOT NULL CHECK(track_id IN ('exam-sg','exam-fe')),\n  selected_option TEXT NOT NULL,\n  score INTEGER NOT NULL CHECK(score BETWEEN 0 AND 100),\n  feedback TEXT NOT NULL DEFAULT '',\n  duration_seconds INTEGER NOT NULL DEFAULT 0 CHECK(duration_seconds BETWEEN 0 AND 86400),\n  answered_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY(homeflow_user_id,id)\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_study_attempts",
+          "tbl_name": "homeflow_study_attempts",
+          "sql": "CREATE TABLE homeflow_study_attempts(\n homeflow_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id) ON DELETE RESTRICT,\n id TEXT NOT NULL,\n question_id TEXT NOT NULL REFERENCES questions(id) ON DELETE RESTRICT,\n user_answer_json TEXT NOT NULL CHECK(json_valid(user_answer_json)),\n is_correct INTEGER NOT NULL CHECK(is_correct IN(0,1)),\n duration_seconds INTEGER NOT NULL DEFAULT 0 CHECK(duration_seconds BETWEEN 0 AND 86400),\n answered_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n PRIMARY KEY(homeflow_user_id,id)\n)"
+        },
+        {
+          "type": "table",
+          "name": "homeflow_vocabulary_events",
+          "tbl_name": "homeflow_vocabulary_events",
+          "sql": "CREATE TABLE homeflow_vocabulary_events (\n event_id TEXT PRIMARY KEY NOT NULL,\n actor_user_id TEXT NOT NULL REFERENCES homeflow_identity_links(homeflow_user_id)\n   ON DELETE RESTRICT,\n action TEXT NOT NULL CHECK(action IN ('legacy_adopted','saved','removed')),\n term_sha256 TEXT CHECK(term_sha256 IS NULL OR length(term_sha256)=64),\n affected_count INTEGER NOT NULL DEFAULT 1 CHECK(affected_count>=1),\n created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP\n)"
+        },
+        {
+          "type": "table",
+          "name": "language_card_progress",
+          "tbl_name": "language_card_progress",
+          "sql": "CREATE TABLE language_card_progress (\n  card_id TEXT PRIMARY KEY,\n  mastered INTEGER NOT NULL DEFAULT 0 CHECK (mastered IN (0, 1)),\n  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  FOREIGN KEY (card_id) REFERENCES language_cards(id) ON DELETE CASCADE\n)"
+        },
+        {
+          "type": "table",
+          "name": "language_card_reviews",
+          "tbl_name": "language_card_reviews",
+          "sql": "CREATE TABLE language_card_reviews (\n  card_id TEXT PRIMARY KEY REFERENCES language_cards(id) ON DELETE CASCADE,\n  review_count INTEGER NOT NULL DEFAULT 0,\n  correct_streak INTEGER NOT NULL DEFAULT 0,\n  next_review_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  last_reviewed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  last_result TEXT NOT NULL DEFAULT 'again' CHECK (last_result IN ('again', 'remembered')),\n  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP\n, last_grade TEXT CHECK (last_grade IN ('again', 'hard', 'remembered')))"
+        },
+        {
+          "type": "table",
+          "name": "language_cards",
+          "tbl_name": "language_cards",
+          "sql": "CREATE TABLE language_cards (\n  id TEXT PRIMARY KEY,\n  language TEXT NOT NULL CHECK (language IN ('ja', 'en')),\n  category TEXT NOT NULL,\n  term TEXT NOT NULL,\n  reading TEXT,\n  meaning_zh TEXT NOT NULL,\n  explanation TEXT NOT NULL DEFAULT '',\n  example TEXT NOT NULL DEFAULT '',\n  example_meaning_zh TEXT NOT NULL DEFAULT '',\n  source_type TEXT NOT NULL DEFAULT 'generated' CHECK (source_type IN ('official', 'licensed', 'generated', 'personal')),\n  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP\n, example_source_url TEXT NOT NULL DEFAULT '', content_type TEXT NOT NULL DEFAULT 'word', source_url TEXT NOT NULL DEFAULT '', highlight_json TEXT NOT NULL DEFAULT '[]', vocabulary_expansion_json TEXT NOT NULL DEFAULT '[]', grammar_expansion_json TEXT NOT NULL DEFAULT '[]')"
+        },
+        {
+          "type": "table",
+          "name": "mock_exam_submissions",
+          "tbl_name": "mock_exam_submissions",
+          "sql": "CREATE TABLE mock_exam_submissions (\n  id TEXT PRIMARY KEY,\n  track_id TEXT NOT NULL CHECK (track_id IN ('exam-sg','exam-fe')),\n  exam_section TEXT NOT NULL CHECK (exam_section IN ('SG','A','B')),\n  payload_json TEXT NOT NULL,\n  result_json TEXT NOT NULL,\n  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP\n)"
+        },
+        {
+          "type": "table",
+          "name": "mock_question_pool",
+          "tbl_name": "mock_question_pool",
+          "sql": "CREATE TABLE mock_question_pool (\n  question_id TEXT PRIMARY KEY REFERENCES questions(id) ON DELETE CASCADE,\n  track_id TEXT NOT NULL,\n  exam_section TEXT NOT NULL DEFAULT '',\n  exam_section_method TEXT NOT NULL DEFAULT '',\n  topic TEXT NOT NULL DEFAULT '',\n  source_type TEXT NOT NULL,\n  question_kind TEXT NOT NULL DEFAULT 'standard',\n  exam_origin TEXT NOT NULL DEFAULT 'general',\n  draw_key INTEGER NOT NULL CHECK (draw_key BETWEEN 0 AND 2147483647)\n)"
+        },
+        {
+          "type": "table",
+          "name": "practical_scenarios",
+          "tbl_name": "practical_scenarios",
+          "sql": "CREATE TABLE practical_scenarios (\n  id TEXT PRIMARY KEY,\n  track_id TEXT NOT NULL,\n  title TEXT NOT NULL,\n  category TEXT NOT NULL,\n  difficulty TEXT NOT NULL DEFAULT 'standard',\n  situation TEXT NOT NULL,\n  task TEXT NOT NULL,\n  options_json TEXT NOT NULL,\n  best_option TEXT NOT NULL,\n  scoring_json TEXT NOT NULL,\n  explanation TEXT NOT NULL,\n  source_type TEXT NOT NULL DEFAULT 'authored',\n  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, exam_section TEXT CHECK (exam_section IN ('A', 'B')),\n  FOREIGN KEY (track_id) REFERENCES study_tracks(id)\n)"
+        },
+        {
+          "type": "table",
+          "name": "public_dictionary_rate_limits",
+          "tbl_name": "public_dictionary_rate_limits",
+          "sql": "CREATE TABLE public_dictionary_rate_limits (\n  bucket_key TEXT PRIMARY KEY,\n  requests INTEGER NOT NULL DEFAULT 0 CHECK (requests BETWEEN 0 AND 31),\n  expires_at INTEGER NOT NULL\n)"
+        },
+        {
+          "type": "table",
+          "name": "question_review_state",
+          "tbl_name": "question_review_state",
+          "sql": "CREATE TABLE question_review_state (\n  question_id TEXT PRIMARY KEY,\n  track_id TEXT NOT NULL,\n  review_count INTEGER NOT NULL DEFAULT 0 CHECK (review_count >= 0),\n  correct_streak INTEGER NOT NULL DEFAULT 0 CHECK (correct_streak >= 0),\n  last_result TEXT NOT NULL DEFAULT 'again' CHECK (last_result IN ('again', 'remembered')),\n  next_review_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  mastered INTEGER NOT NULL DEFAULT 0 CHECK (mastered IN (0, 1)),\n  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE,\n  FOREIGN KEY (track_id) REFERENCES study_tracks(id)\n)"
+        },
+        {
+          "type": "table",
+          "name": "question_sources",
+          "tbl_name": "question_sources",
+          "sql": "CREATE TABLE question_sources (\n  id TEXT PRIMARY KEY,\n  exam_code TEXT NOT NULL,\n  year_label TEXT NOT NULL,\n  subject_label TEXT NOT NULL DEFAULT '',\n  title TEXT NOT NULL,\n  source_url TEXT NOT NULL,\n  content_mode TEXT NOT NULL DEFAULT 'link_only'\n    CHECK (content_mode IN ('link_only', 'licensed', 'full_text')),\n  license_note TEXT NOT NULL DEFAULT '',\n  checked_at TEXT,\n  notes TEXT NOT NULL DEFAULT '',\n  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  UNIQUE (exam_code, year_label, subject_label)\n)"
+        },
+        {
+          "type": "table",
+          "name": "questions",
+          "tbl_name": "questions",
+          "sql": "CREATE TABLE questions (\n  id TEXT PRIMARY KEY,\n  track_id TEXT NOT NULL,\n  topic TEXT NOT NULL,\n  difficulty TEXT NOT NULL DEFAULT 'standard',\n  question_type TEXT NOT NULL DEFAULT 'single_choice',\n  prompt TEXT NOT NULL,\n  options_json TEXT NOT NULL DEFAULT '[]',\n  answer_json TEXT NOT NULL,\n  explanation TEXT NOT NULL DEFAULT '',\n  source_type TEXT NOT NULL CHECK (source_type IN ('official', 'licensed', 'generated', 'personal')),\n  source_reference TEXT,\n  language TEXT NOT NULL DEFAULT 'ja',\n  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, exam_section TEXT\n  CHECK (exam_section IS NULL OR exam_section IN ('A', 'B')), exam_section_method TEXT\n  CHECK (exam_section_method IS NULL OR exam_section_method IN ('explicit', 'case_pattern', 'default_a', 'unclassified')), question_kind TEXT NOT NULL DEFAULT 'standard'\n  CHECK (question_kind IN ('standard', 'official_sample')), exam_origin TEXT NOT NULL DEFAULT 'general'\n  CHECK(exam_origin IN ('general','fe_exemption')),\n  FOREIGN KEY (track_id) REFERENCES study_tracks(id)\n)"
+        },
+        {
+          "type": "table",
+          "name": "saved_vocabulary_entries",
+          "tbl_name": "saved_vocabulary_entries",
+          "sql": "CREATE TABLE saved_vocabulary_entries (\n  term TEXT PRIMARY KEY,\n  language TEXT NOT NULL DEFAULT 'auto' CHECK (language IN ('auto', 'ja', 'en', 'zh')),\n  entry_json TEXT NOT NULL,\n  saved_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP\n)"
+        },
+        {
+          "type": "table",
+          "name": "saved_vocabulary_entries_v2",
+          "tbl_name": "saved_vocabulary_entries_v2",
+          "sql": "CREATE TABLE saved_vocabulary_entries_v2 (\n  language TEXT NOT NULL DEFAULT 'auto' CHECK(language IN ('auto','ja','en','zh')),\n  term TEXT NOT NULL,\n  entry_json TEXT NOT NULL,\n  saved_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (language, term)\n)"
+        },
+        {
+          "type": "table",
+          "name": "scenario_attempts",
+          "tbl_name": "scenario_attempts",
+          "sql": "CREATE TABLE scenario_attempts (\n  id TEXT PRIMARY KEY,\n  scenario_id TEXT NOT NULL,\n  track_id TEXT NOT NULL,\n  selected_option TEXT NOT NULL,\n  score INTEGER NOT NULL CHECK (score BETWEEN 0 AND 100),\n  feedback TEXT NOT NULL DEFAULT '',\n  duration_seconds INTEGER NOT NULL DEFAULT 0 CHECK (duration_seconds >= 0),\n  answered_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  FOREIGN KEY (scenario_id) REFERENCES practical_scenarios(id),\n  FOREIGN KEY (track_id) REFERENCES study_tracks(id)\n)"
+        },
+        {
+          "type": "table",
+          "name": "sqlite_sequence",
+          "tbl_name": "sqlite_sequence",
+          "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+        },
+        {
+          "type": "table",
+          "name": "study_attempts",
+          "tbl_name": "study_attempts",
+          "sql": "CREATE TABLE study_attempts (\n  id TEXT PRIMARY KEY,\n  question_id TEXT NOT NULL,\n  user_answer_json TEXT NOT NULL,\n  is_correct INTEGER NOT NULL CHECK (is_correct IN (0, 1)),\n  duration_seconds INTEGER NOT NULL DEFAULT 0,\n  answered_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  FOREIGN KEY (question_id) REFERENCES questions(id)\n)"
+        },
+        {
+          "type": "table",
+          "name": "study_tracks",
+          "tbl_name": "study_tracks",
+          "sql": "CREATE TABLE study_tracks (\n  id TEXT PRIMARY KEY,\n  kind TEXT NOT NULL CHECK (kind IN ('exam', 'language', 'dictionary')),\n  title TEXT NOT NULL,\n  subtitle TEXT NOT NULL DEFAULT '',\n  enabled INTEGER NOT NULL DEFAULT 1,\n  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP\n)"
+        },
+        {
+          "type": "table",
+          "name": "vocabulary",
+          "tbl_name": "vocabulary",
+          "sql": "CREATE TABLE vocabulary (\n  id TEXT PRIMARY KEY,\n  term TEXT NOT NULL,\n  language TEXT NOT NULL,\n  reading TEXT,\n  meaning_zh TEXT NOT NULL DEFAULT '',\n  meaning_ja TEXT NOT NULL DEFAULT '',\n  meaning_en TEXT NOT NULL DEFAULT '',\n  example TEXT NOT NULL DEFAULT '',\n  source_module TEXT NOT NULL DEFAULT 'dictionary',\n  mastery INTEGER NOT NULL DEFAULT 0 CHECK (mastery BETWEEN 0 AND 5),\n  next_review_at TEXT,\n  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP\n, aliases TEXT NOT NULL DEFAULT '')"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_attempt_check_insert",
+          "tbl_name": "homeflow_study_attempts",
+          "sql": "CREATE TRIGGER trg_hf_attempt_check_insert\n BEFORE INSERT ON homeflow_study_attempts\n WHEN NOT EXISTS(SELECT 1 FROM homeflow_identity_links WHERE homeflow_user_id=NEW.homeflow_user_id AND state='active')\n BEGIN SELECT RAISE(ABORT,'EXAM_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_daily_actor_insert",
+          "tbl_name": "homeflow_daily_task_progress",
+          "sql": "CREATE TRIGGER trg_hf_daily_actor_insert\n BEFORE INSERT ON homeflow_daily_task_progress\n WHEN NEW.homeflow_user_id!=NEW.updated_by_user_id\n   OR NOT EXISTS(SELECT 1 FROM homeflow_identity_links l\n    WHERE l.homeflow_user_id=NEW.homeflow_user_id AND l.state='active')\n BEGIN SELECT RAISE(ABORT,'DAILY_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_daily_actor_update",
+          "tbl_name": "homeflow_daily_task_progress",
+          "sql": "CREATE TRIGGER trg_hf_daily_actor_update\n BEFORE UPDATE ON homeflow_daily_task_progress\n WHEN NEW.homeflow_user_id!=OLD.homeflow_user_id\n   OR NEW.updated_by_user_id!=NEW.homeflow_user_id\n BEGIN SELECT RAISE(ABORT,'DAILY_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_daily_audit_immutable_delete",
+          "tbl_name": "homeflow_daily_task_events",
+          "sql": "CREATE TRIGGER trg_hf_daily_audit_immutable_delete\n BEFORE DELETE ON homeflow_daily_task_events\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_DAILY_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_daily_audit_immutable_update",
+          "tbl_name": "homeflow_daily_task_events",
+          "sql": "CREATE TRIGGER trg_hf_daily_audit_immutable_update\n BEFORE UPDATE ON homeflow_daily_task_events\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_DAILY_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_daily_word_event_no_delete",
+          "tbl_name": "homeflow_daily_word_events",
+          "sql": "CREATE TRIGGER trg_hf_daily_word_event_no_delete\n BEFORE DELETE ON homeflow_daily_word_events\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_DAILY_WORD_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_daily_word_event_no_update",
+          "tbl_name": "homeflow_daily_word_events",
+          "sql": "CREATE TRIGGER trg_hf_daily_word_event_no_update\n BEFORE UPDATE ON homeflow_daily_word_events\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_DAILY_WORD_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_daily_word_insert_conflict",
+          "tbl_name": "homeflow_daily_word_reviews",
+          "sql": "CREATE TRIGGER trg_hf_daily_word_insert_conflict\n BEFORE INSERT ON homeflow_daily_word_reviews\n WHEN EXISTS(SELECT 1 FROM homeflow_daily_word_reviews x\n  WHERE x.homeflow_user_id=NEW.homeflow_user_id AND x.word_key=NEW.word_key AND (\n   x.streak<>NEW.streak OR x.next_date<>NEW.next_date OR x.last_date<>NEW.last_date))\n BEGIN SELECT RAISE(ABORT,'DAILY_WORD_CONFLICT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_daily_word_insert_owner",
+          "tbl_name": "homeflow_daily_word_reviews",
+          "sql": "CREATE TRIGGER trg_hf_daily_word_insert_owner\n BEFORE INSERT ON homeflow_daily_word_reviews\n WHEN NEW.homeflow_user_id<>NEW.updated_by_user_id OR NOT EXISTS(\n  SELECT 1 FROM homeflow_identity_links l WHERE l.homeflow_user_id=NEW.homeflow_user_id AND l.state='active')\n BEGIN SELECT RAISE(ABORT,'DAILY_WORD_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_daily_word_no_delete",
+          "tbl_name": "homeflow_daily_word_reviews",
+          "sql": "CREATE TRIGGER trg_hf_daily_word_no_delete\n BEFORE DELETE ON homeflow_daily_word_reviews\n BEGIN SELECT RAISE(ABORT,'DAILY_WORD_DELETE_FORBIDDEN'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_daily_word_update_owner",
+          "tbl_name": "homeflow_daily_word_reviews",
+          "sql": "CREATE TRIGGER trg_hf_daily_word_update_owner\n BEFORE UPDATE ON homeflow_daily_word_reviews\n WHEN NEW.homeflow_user_id<>OLD.homeflow_user_id OR NEW.word_key<>OLD.word_key OR\n  NEW.updated_by_user_id<>OLD.homeflow_user_id OR NEW.version<>OLD.version+1 OR\n  NOT EXISTS(SELECT 1 FROM homeflow_identity_links l\n   WHERE l.homeflow_user_id=OLD.homeflow_user_id AND l.state='active')\n BEGIN SELECT RAISE(ABORT,'DAILY_WORD_INVALID_UPDATE'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_doc_study_audit_immutable_delete",
+          "tbl_name": "homeflow_document_study_approval_audit",
+          "sql": "CREATE TRIGGER trg_hf_doc_study_audit_immutable_delete\n BEFORE DELETE ON homeflow_document_study_approval_audit\n BEGIN SELECT RAISE(ABORT,'STUDY_APPROVER_AUDIT_IMMUTABLE'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_doc_study_audit_immutable_update",
+          "tbl_name": "homeflow_document_study_approval_audit",
+          "sql": "CREATE TRIGGER trg_hf_doc_study_audit_immutable_update\n BEFORE UPDATE ON homeflow_document_study_approval_audit\n BEGIN SELECT RAISE(ABORT,'STUDY_APPROVER_AUDIT_IMMUTABLE'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_doc_study_audit_valid",
+          "tbl_name": "homeflow_document_study_approval_audit",
+          "sql": "CREATE TRIGGER trg_hf_doc_study_audit_valid\n BEFORE INSERT ON homeflow_document_study_approval_audit\n WHEN NOT EXISTS (\n  SELECT 1 FROM homeflow_document_study_receipts r\n  JOIN homeflow_identity_links member ON member.homeflow_user_id=r.requester_user_id\n  JOIN homeflow_identity_links approver ON approver.homeflow_user_id=NEW.approver_user_id\n  WHERE r.approval_id=NEW.approval_id AND r.candidate_id=NEW.candidate_id\n   AND r.household_id=NEW.household_id\n   AND r.requester_user_id=NEW.requester_user_id\n   AND r.applied_at=NEW.applied_at\n   AND member.role='member' AND member.state='active'\n   AND approver.role='owner' AND approver.state='active'\n   AND approver.homeflow_household_id=NEW.household_id\n ) BEGIN SELECT RAISE(ABORT,'STUDY_APPROVER_AUDIT_INVALID'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_document_receipt_no_delete",
+          "tbl_name": "homeflow_document_study_receipts",
+          "sql": "CREATE TRIGGER trg_hf_document_receipt_no_delete\n BEFORE DELETE ON homeflow_document_study_receipts\n BEGIN SELECT RAISE(ABORT,'DOCUMENT_STUDY_RECEIPT_IMMUTABLE'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_document_receipt_no_update",
+          "tbl_name": "homeflow_document_study_receipts",
+          "sql": "CREATE TRIGGER trg_hf_document_receipt_no_update\n BEFORE UPDATE ON homeflow_document_study_receipts\n BEGIN SELECT RAISE(ABORT,'DOCUMENT_STUDY_RECEIPT_IMMUTABLE'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_exam_events_no_delete",
+          "tbl_name": "homeflow_exam_events",
+          "sql": "CREATE TRIGGER trg_hf_exam_events_no_delete\n BEFORE DELETE ON homeflow_exam_events BEGIN SELECT RAISE(ABORT,'IMMUTABLE_EXAM_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_exam_events_no_update",
+          "tbl_name": "homeflow_exam_events",
+          "sql": "CREATE TRIGGER trg_hf_exam_events_no_update\n BEFORE UPDATE ON homeflow_exam_events BEGIN SELECT RAISE(ABORT,'IMMUTABLE_EXAM_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_exam_history_purges_no_delete",
+          "tbl_name": "homeflow_exam_history_purges",
+          "sql": "CREATE TRIGGER trg_hf_exam_history_purges_no_delete\n BEFORE DELETE ON homeflow_exam_history_purges\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_HISTORY_PURGE_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_exam_history_purges_no_update",
+          "tbl_name": "homeflow_exam_history_purges",
+          "sql": "CREATE TRIGGER trg_hf_exam_history_purges_no_update\n BEFORE UPDATE ON homeflow_exam_history_purges\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_HISTORY_PURGE_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_grammar_answers_insert",
+          "tbl_name": "homeflow_grammar_answers",
+          "sql": "CREATE TRIGGER trg_hf_grammar_answers_insert\n BEFORE INSERT ON homeflow_grammar_answers\n WHEN NEW.homeflow_user_id!=NEW.updated_by_user_id OR\n  NOT EXISTS (SELECT 1 FROM homeflow_identity_links l\n   WHERE l.homeflow_user_id=NEW.homeflow_user_id AND l.state='active')\n BEGIN SELECT RAISE(ABORT,'GRAMMAR_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_grammar_answers_no_delete",
+          "tbl_name": "homeflow_grammar_answers",
+          "sql": "CREATE TRIGGER trg_hf_grammar_answers_no_delete\n BEFORE DELETE ON homeflow_grammar_answers\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_GRAMMAR_ANSWER'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_grammar_answers_no_update",
+          "tbl_name": "homeflow_grammar_answers",
+          "sql": "CREATE TRIGGER trg_hf_grammar_answers_no_update\n BEFORE UPDATE ON homeflow_grammar_answers\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_GRAMMAR_ANSWER'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_grammar_conflicting_insert",
+          "tbl_name": "homeflow_grammar_answers",
+          "sql": "CREATE TRIGGER trg_hf_grammar_conflicting_insert\n BEFORE INSERT ON homeflow_grammar_answers\n WHEN EXISTS (SELECT 1 FROM homeflow_grammar_answers existing\n  WHERE existing.homeflow_user_id=NEW.homeflow_user_id\n   AND existing.study_date=NEW.study_date\n   AND existing.language=NEW.language\n   AND existing.question_id=NEW.question_id\n   AND existing.answer_index<>NEW.answer_index)\n BEGIN SELECT RAISE(ABORT,'GRAMMAR_ANSWER_CONFLICT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_grammar_events_no_delete",
+          "tbl_name": "homeflow_grammar_events",
+          "sql": "CREATE TRIGGER trg_hf_grammar_events_no_delete\n BEFORE DELETE ON homeflow_grammar_events\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_GRAMMAR_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_grammar_events_no_update",
+          "tbl_name": "homeflow_grammar_events",
+          "sql": "CREATE TRIGGER trg_hf_grammar_events_no_update\n BEFORE UPDATE ON homeflow_grammar_events\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_GRAMMAR_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_history_check_insert",
+          "tbl_name": "homeflow_exam_history",
+          "sql": "CREATE TRIGGER trg_hf_history_check_insert\n BEFORE INSERT ON homeflow_exam_history\n WHEN NOT EXISTS(SELECT 1 FROM homeflow_identity_links WHERE homeflow_user_id=NEW.homeflow_user_id AND state='active')\n BEGIN SELECT RAISE(ABORT,'EXAM_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_language_event_immutable_delete",
+          "tbl_name": "homeflow_language_events",
+          "sql": "CREATE TRIGGER trg_hf_language_event_immutable_delete\n BEFORE DELETE ON homeflow_language_events\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_LANGUAGE_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_language_event_immutable_update",
+          "tbl_name": "homeflow_language_events",
+          "sql": "CREATE TRIGGER trg_hf_language_event_immutable_update\n BEFORE UPDATE ON homeflow_language_events\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_LANGUAGE_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_language_mastery_actor_insert",
+          "tbl_name": "homeflow_language_mastery",
+          "sql": "CREATE TRIGGER trg_hf_language_mastery_actor_insert\n BEFORE INSERT ON homeflow_language_mastery\n WHEN NEW.homeflow_user_id!=NEW.updated_by_user_id OR\n  NOT EXISTS(SELECT 1 FROM homeflow_identity_links l\n   WHERE l.homeflow_user_id=NEW.homeflow_user_id AND l.state='active')\n BEGIN SELECT RAISE(ABORT,'LANGUAGE_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_language_mastery_actor_update",
+          "tbl_name": "homeflow_language_mastery",
+          "sql": "CREATE TRIGGER trg_hf_language_mastery_actor_update\n BEFORE UPDATE ON homeflow_language_mastery\n WHEN NEW.homeflow_user_id!=OLD.homeflow_user_id OR\n  NEW.updated_by_user_id!=NEW.homeflow_user_id\n BEGIN SELECT RAISE(ABORT,'LANGUAGE_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_language_review_actor_insert",
+          "tbl_name": "homeflow_language_reviews",
+          "sql": "CREATE TRIGGER trg_hf_language_review_actor_insert\n BEFORE INSERT ON homeflow_language_reviews\n WHEN NEW.homeflow_user_id!=NEW.updated_by_user_id OR\n  NOT EXISTS(SELECT 1 FROM homeflow_identity_links l\n   WHERE l.homeflow_user_id=NEW.homeflow_user_id AND l.state='active')\n BEGIN SELECT RAISE(ABORT,'LANGUAGE_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_language_review_actor_update",
+          "tbl_name": "homeflow_language_reviews",
+          "sql": "CREATE TRIGGER trg_hf_language_review_actor_update\n BEFORE UPDATE ON homeflow_language_reviews\n WHEN NEW.homeflow_user_id!=OLD.homeflow_user_id OR\n  NEW.updated_by_user_id!=NEW.homeflow_user_id\n BEGIN SELECT RAISE(ABORT,'LANGUAGE_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_listening_actor_insert",
+          "tbl_name": "homeflow_listening_answers",
+          "sql": "CREATE TRIGGER trg_hf_listening_actor_insert\n BEFORE INSERT ON homeflow_listening_answers\n WHEN NEW.homeflow_user_id<>NEW.updated_by_user_id OR NOT EXISTS(\n  SELECT 1 FROM homeflow_identity_links l\n  WHERE l.homeflow_user_id=NEW.homeflow_user_id AND l.state='active')\n BEGIN SELECT RAISE(ABORT,'LISTENING_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_listening_answer_conflict",
+          "tbl_name": "homeflow_listening_answers",
+          "sql": "CREATE TRIGGER trg_hf_listening_answer_conflict\n BEFORE INSERT ON homeflow_listening_answers\n WHEN EXISTS(SELECT 1 FROM homeflow_listening_answers x\n  WHERE x.homeflow_user_id=NEW.homeflow_user_id\n   AND x.study_date=NEW.study_date AND x.language=NEW.language\n   AND x.scene_id=NEW.scene_id AND x.answer_index<>NEW.answer_index)\n BEGIN SELECT RAISE(ABORT,'LISTENING_ANSWER_CONFLICT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_listening_answer_immutable_delete",
+          "tbl_name": "homeflow_listening_answers",
+          "sql": "CREATE TRIGGER trg_hf_listening_answer_immutable_delete\n BEFORE DELETE ON homeflow_listening_answers\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_LISTENING_ANSWER'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_listening_answer_immutable_update",
+          "tbl_name": "homeflow_listening_answers",
+          "sql": "CREATE TRIGGER trg_hf_listening_answer_immutable_update\n BEFORE UPDATE ON homeflow_listening_answers\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_LISTENING_ANSWER'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_listening_event_immutable_delete",
+          "tbl_name": "homeflow_listening_events",
+          "sql": "CREATE TRIGGER trg_hf_listening_event_immutable_delete\n BEFORE DELETE ON homeflow_listening_events\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_LISTENING_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_listening_event_immutable_update",
+          "tbl_name": "homeflow_listening_events",
+          "sql": "CREATE TRIGGER trg_hf_listening_event_immutable_update\n BEFORE UPDATE ON homeflow_listening_events\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_LISTENING_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_mock_adoption_immutable_delete",
+          "tbl_name": "homeflow_mock_legacy_adoptions",
+          "sql": "CREATE TRIGGER trg_hf_mock_adoption_immutable_delete\n BEFORE DELETE ON homeflow_mock_legacy_adoptions\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_MOCK_ADOPTION_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_mock_adoption_immutable_update",
+          "tbl_name": "homeflow_mock_legacy_adoptions",
+          "sql": "CREATE TRIGGER trg_hf_mock_adoption_immutable_update\n BEFORE UPDATE ON homeflow_mock_legacy_adoptions\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_MOCK_ADOPTION_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_mock_immutable_delete",
+          "tbl_name": "homeflow_mock_exam_submissions",
+          "sql": "CREATE TRIGGER trg_hf_mock_immutable_delete\n BEFORE DELETE ON homeflow_mock_exam_submissions\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_MOCK_RECEIPT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_mock_immutable_update",
+          "tbl_name": "homeflow_mock_exam_submissions",
+          "sql": "CREATE TRIGGER trg_hf_mock_immutable_update\n BEFORE UPDATE ON homeflow_mock_exam_submissions\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_MOCK_RECEIPT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_mock_insert_active",
+          "tbl_name": "homeflow_mock_exam_submissions",
+          "sql": "CREATE TRIGGER trg_hf_mock_insert_active\n BEFORE INSERT ON homeflow_mock_exam_submissions\n WHEN NOT EXISTS(SELECT 1 FROM homeflow_identity_links l\n  WHERE l.homeflow_user_id=NEW.homeflow_user_id AND l.state='active')\n BEGIN SELECT RAISE(ABORT,'MOCK_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_review_check_insert",
+          "tbl_name": "homeflow_question_review_state",
+          "sql": "CREATE TRIGGER trg_hf_review_check_insert\n BEFORE INSERT ON homeflow_question_review_state\n WHEN NEW.homeflow_user_id!=NEW.updated_by_user_id OR NOT EXISTS(\n  SELECT 1 FROM homeflow_identity_links WHERE homeflow_user_id=NEW.homeflow_user_id AND state='active')\n BEGIN SELECT RAISE(ABORT,'EXAM_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_review_check_update",
+          "tbl_name": "homeflow_question_review_state",
+          "sql": "CREATE TRIGGER trg_hf_review_check_update\n BEFORE UPDATE ON homeflow_question_review_state\n WHEN OLD.homeflow_user_id!=NEW.homeflow_user_id OR NEW.updated_by_user_id!=NEW.homeflow_user_id\n BEGIN SELECT RAISE(ABORT,'EXAM_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_scenario_immutable_delete",
+          "tbl_name": "homeflow_scenario_attempts",
+          "sql": "CREATE TRIGGER trg_hf_scenario_immutable_delete\n BEFORE DELETE ON homeflow_scenario_attempts\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_PERSONAL_SCENARIO_ATTEMPT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_scenario_immutable_update",
+          "tbl_name": "homeflow_scenario_attempts",
+          "sql": "CREATE TRIGGER trg_hf_scenario_immutable_update\n BEFORE UPDATE ON homeflow_scenario_attempts\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_PERSONAL_SCENARIO_ATTEMPT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_scenario_insert_active",
+          "tbl_name": "homeflow_scenario_attempts",
+          "sql": "CREATE TRIGGER trg_hf_scenario_insert_active\n BEFORE INSERT ON homeflow_scenario_attempts\n WHEN NOT EXISTS(SELECT 1 FROM homeflow_identity_links\n  WHERE homeflow_user_id=NEW.homeflow_user_id AND state='active')\n BEGIN SELECT RAISE(ABORT,'SCENARIO_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_sentence_audit_no_delete",
+          "tbl_name": "homeflow_personal_sentence_events",
+          "sql": "CREATE TRIGGER trg_hf_sentence_audit_no_delete\n BEFORE DELETE ON homeflow_personal_sentence_events\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_SENTENCE_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_sentence_audit_no_update",
+          "tbl_name": "homeflow_personal_sentence_events",
+          "sql": "CREATE TRIGGER trg_hf_sentence_audit_no_update\n BEFORE UPDATE ON homeflow_personal_sentence_events\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_SENTENCE_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_sentence_no_delete",
+          "tbl_name": "homeflow_personal_sentence_cards",
+          "sql": "CREATE TRIGGER trg_hf_sentence_no_delete\n BEFORE DELETE ON homeflow_personal_sentence_cards\n BEGIN SELECT RAISE(ABORT,'SENTENCE_PHYSICAL_DELETE_FORBIDDEN'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_sentence_owner_insert",
+          "tbl_name": "homeflow_personal_sentence_cards",
+          "sql": "CREATE TRIGGER trg_hf_sentence_owner_insert\n BEFORE INSERT ON homeflow_personal_sentence_cards\n WHEN NEW.homeflow_user_id<>NEW.updated_by_user_id OR NOT EXISTS(\n  SELECT 1 FROM homeflow_identity_links l WHERE l.homeflow_user_id=NEW.homeflow_user_id\n   AND l.state='active')\n BEGIN SELECT RAISE(ABORT,'SENTENCE_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_sentence_owner_update",
+          "tbl_name": "homeflow_personal_sentence_cards",
+          "sql": "CREATE TRIGGER trg_hf_sentence_owner_update\n BEFORE UPDATE ON homeflow_personal_sentence_cards\n WHEN NEW.homeflow_user_id<>OLD.homeflow_user_id OR NEW.card_id<>OLD.card_id\n  OR NEW.updated_by_user_id<>OLD.homeflow_user_id OR NEW.version<>OLD.version+1\n  OR NEW.source_kind<>OLD.source_kind OR NOT EXISTS(\n   SELECT 1 FROM homeflow_identity_links l WHERE l.homeflow_user_id=OLD.homeflow_user_id\n    AND l.state='active')\n BEGIN SELECT RAISE(ABORT,'SENTENCE_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_vocabulary_actor_matches_owner_insert",
+          "tbl_name": "homeflow_saved_vocabulary",
+          "sql": "CREATE TRIGGER trg_hf_vocabulary_actor_matches_owner_insert\n BEFORE INSERT ON homeflow_saved_vocabulary\n WHEN NEW.homeflow_user_id!=NEW.updated_by_user_id\n  OR NOT EXISTS (SELECT 1 FROM homeflow_identity_links l\n    WHERE l.homeflow_user_id=NEW.homeflow_user_id AND l.state='active')\n BEGIN SELECT RAISE(ABORT,'VOCABULARY_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_vocabulary_actor_matches_owner_update",
+          "tbl_name": "homeflow_saved_vocabulary",
+          "sql": "CREATE TRIGGER trg_hf_vocabulary_actor_matches_owner_update\n BEFORE UPDATE ON homeflow_saved_vocabulary\n WHEN NEW.homeflow_user_id!=OLD.homeflow_user_id\n  OR NEW.updated_by_user_id!=NEW.homeflow_user_id\n BEGIN SELECT RAISE(ABORT,'VOCABULARY_OWNER_REQUIRED'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_vocabulary_event_immutable_delete",
+          "tbl_name": "homeflow_vocabulary_events",
+          "sql": "CREATE TRIGGER trg_hf_vocabulary_event_immutable_delete\n BEFORE DELETE ON homeflow_vocabulary_events\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_VOCABULARY_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_hf_vocabulary_event_immutable_update",
+          "tbl_name": "homeflow_vocabulary_events",
+          "sql": "CREATE TRIGGER trg_hf_vocabulary_event_immutable_update\n BEFORE UPDATE ON homeflow_vocabulary_events\n BEGIN SELECT RAISE(ABORT,'IMMUTABLE_VOCABULARY_AUDIT'); END"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_mock_pool_question_delete",
+          "tbl_name": "questions",
+          "sql": "CREATE TRIGGER trg_mock_pool_question_delete\nAFTER DELETE ON questions\nBEGIN\n  DELETE FROM mock_question_pool WHERE question_id = OLD.id;\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_mock_pool_question_insert",
+          "tbl_name": "questions",
+          "sql": "CREATE TRIGGER trg_mock_pool_question_insert\nAFTER INSERT ON questions\nWHEN NEW.track_id IN ('exam-fe', 'exam-sg')\nBEGIN\n  INSERT OR IGNORE INTO mock_question_pool\n    (question_id, track_id, exam_section, exam_section_method, topic,\n     source_type, question_kind, exam_origin, draw_key)\n  VALUES (NEW.id, NEW.track_id, COALESCE(NEW.exam_section, ''),\n          COALESCE(NEW.exam_section_method, ''), COALESCE(NEW.topic, ''),\n          NEW.source_type, COALESCE(NEW.question_kind, 'standard'),\n          COALESCE(NEW.exam_origin, 'general'), (random() & 2147483647));\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_mock_pool_question_update",
+          "tbl_name": "questions",
+          "sql": "CREATE TRIGGER trg_mock_pool_question_update\nAFTER UPDATE OF track_id, exam_section, exam_section_method, topic,\n                source_type, question_kind, exam_origin ON questions\nBEGIN\n  DELETE FROM mock_question_pool\n  WHERE question_id = NEW.id AND NEW.track_id NOT IN ('exam-fe', 'exam-sg');\n  INSERT INTO mock_question_pool\n    (question_id, track_id, exam_section, exam_section_method, topic,\n     source_type, question_kind, exam_origin, draw_key)\n  SELECT NEW.id, NEW.track_id, COALESCE(NEW.exam_section, ''),\n         COALESCE(NEW.exam_section_method, ''), COALESCE(NEW.topic, ''),\n         NEW.source_type, COALESCE(NEW.question_kind, 'standard'),\n         COALESCE(NEW.exam_origin, 'general'), (random() & 2147483647)\n  WHERE NEW.track_id IN ('exam-fe', 'exam-sg')\n  ON CONFLICT(question_id) DO UPDATE SET\n    track_id=excluded.track_id,\n    exam_section=excluded.exam_section,\n    exam_section_method=excluded.exam_section_method,\n    topic=excluded.topic,\n    source_type=excluded.source_type,\n    question_kind=excluded.question_kind,\n    exam_origin=excluded.exam_origin;\nEND"
+        },
+        {
+          "type": "trigger",
+          "name": "trg_study_hf_link_immutable",
+          "tbl_name": "homeflow_identity_links",
+          "sql": "CREATE TRIGGER trg_study_hf_link_immutable\n  BEFORE UPDATE OF homeflow_user_id,homeflow_household_id,role ON homeflow_identity_links\n  BEGIN SELECT RAISE(ABORT,'immutable HomeFlow study identity'); END"
+        }
+      ],
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "APAC",
+        "served_by_colo": "NRT",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 3.6047
+        },
+        "duration": 3.6047,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 35553280,
+        "rows_read": 450,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    "migrations": {
+      "sql": "SELECT id,name,applied_at FROM d1_migrations ORDER BY id",
+      "success": true,
+      "results": [
+        {
+          "id": 1,
+          "name": "0001_initial.sql",
+          "applied_at": "2026-10-22 14:50:29"
+        },
+        {
+          "id": 2,
+          "name": "0002_learning_records.sql",
+          "applied_at": "2026-10-22 14:52:12"
+        },
+        {
+          "id": 3,
+          "name": "0003_language_and_dictionary_content.sql",
+          "applied_at": "2026-10-22 23:11:32"
+        },
+        {
+          "id": 4,
+          "name": "0004_technical_aliases.sql",
+          "applied_at": "2026-10-22 23:11:32"
+        },
+        {
+          "id": 5,
+          "name": "0003_language_and_scenarios.sql",
+          "applied_at": "2026-10-22 23:28:10"
+        },
+        {
+          "id": 6,
+          "name": "0004_personal_progress.sql",
+          "applied_at": "2026-10-22 23:28:10"
+        },
+        {
+          "id": 7,
+          "name": "0005_expand_technical_glossary.sql",
+          "applied_at": "2026-10-23 04:59:02"
+        },
+        {
+          "id": 8,
+          "name": "0006_expand_sg_practice_and_scenarios.sql",
+          "applied_at": "2026-10-23 04:59:02"
+        },
+        {
+          "id": 9,
+          "name": "0007_expand_sg_technical_glossary.sql",
+          "applied_at": "2026-10-23 04:59:03"
+        },
+        {
+          "id": 10,
+          "name": "0008_complete_sg_learning_modules.sql",
+          "applied_at": "2026-10-23 04:59:03"
+        },
+        {
+          "id": 11,
+          "name": "0009_expand_sg_and_language_content.sql",
+          "applied_at": "2026-10-23 04:59:03"
+        },
+        {
+          "id": 12,
+          "name": "0010_wrong_review_indexes.sql",
+          "applied_at": "2026-10-23 04:59:03"
+        },
+        {
+          "id": 13,
+          "name": "0011_question_source_catalog.sql",
+          "applied_at": "2026-10-23 04:59:04"
+        },
+        {
+          "id": 14,
+          "name": "0012_seed_official_sg_sources.sql",
+          "applied_at": "2026-10-23 04:59:04"
+        },
+        {
+          "id": 15,
+          "name": "0013_language_spaced_repetition.sql",
+          "applied_at": "2026-10-23 04:59:04"
+        },
+        {
+          "id": 16,
+          "name": "0014_exam_history.sql",
+          "applied_at": "2026-10-23 05:12:26"
+        },
+        {
+          "id": 17,
+          "name": "0015_expand_sg_question_bank.sql",
+          "applied_at": "2026-10-23 05:27:58"
+        },
+        {
+          "id": 18,
+          "name": "0014_sg_question_bank_pack_2.sql",
+          "applied_at": "2026-10-23 08:46:41"
+        },
+        {
+          "id": 19,
+          "name": "0015_sg_prediction_pack_3.sql",
+          "applied_at": "2026-10-23 08:46:41"
+        },
+        {
+          "id": 20,
+          "name": "0016_sg_official_2025_public_questions.sql",
+          "applied_at": "2026-10-23 08:46:41"
+        },
+        {
+          "id": 21,
+          "name": "0017_sg_practical_scenarios_pack.sql",
+          "applied_at": "2026-10-23 08:46:41"
+        },
+        {
+          "id": 22,
+          "name": "0018_sg_official_2026_public_questions.sql",
+          "applied_at": "2026-10-23 08:46:41"
+        },
+        {
+          "id": 23,
+          "name": "0019_sg_official_2024_public_questions.sql",
+          "applied_at": "2026-10-23 08:46:42"
+        },
+        {
+          "id": 24,
+          "name": "0020_sg_official_2023_public_questions.sql",
+          "applied_at": "2026-10-23 08:46:42"
+        },
+        {
+          "id": 25,
+          "name": "0021_sg_official_2019_autumn_am_questions_01_15.sql",
+          "applied_at": "2026-10-23 08:46:42"
+        },
+        {
+          "id": 26,
+          "name": "0022_sg_official_2019_autumn_am_questions_16_20.sql",
+          "applied_at": "2026-10-23 08:46:42"
+        },
+        {
+          "id": 27,
+          "name": "0023_sg_prediction_pack_4.sql",
+          "applied_at": "2026-10-23 08:46:42"
+        },
+        {
+          "id": 28,
+          "name": "0024_sg_official_2019_autumn_am_questions_21_24.sql",
+          "applied_at": "2026-10-23 08:46:43"
+        },
+        {
+          "id": 29,
+          "name": "0025_sg_official_2019_autumn_am_questions_25_30.sql",
+          "applied_at": "2026-10-23 08:46:43"
+        },
+        {
+          "id": 30,
+          "name": "0026_sg_prediction_pack_5.sql",
+          "applied_at": "2026-10-23 08:46:43"
+        },
+        {
+          "id": 31,
+          "name": "0027_sg_prediction_bulk_pack.sql",
+          "applied_at": "2026-10-23 08:46:44"
+        },
+        {
+          "id": 32,
+          "name": "0028_sg_official_2019_autumn_am_questions_31_50.sql",
+          "applied_at": "2026-10-23 08:46:44"
+        },
+        {
+          "id": 33,
+          "name": "0029_sg_official_2019_spring_am_questions_01_10.sql",
+          "applied_at": "2026-10-23 08:46:44"
+        },
+        {
+          "id": 34,
+          "name": "0030_sg_official_2019_spring_am_questions_11_20.sql",
+          "applied_at": "2026-10-23 08:46:44"
+        },
+        {
+          "id": 35,
+          "name": "0031_sg_official_2019_spring_am_questions_21_30.sql",
+          "applied_at": "2026-10-23 08:46:44"
+        },
+        {
+          "id": 36,
+          "name": "0032_sg_official_2019_spring_am_questions_31_40.sql",
+          "applied_at": "2026-10-23 08:46:45"
+        },
+        {
+          "id": 37,
+          "name": "0033_sg_official_2019_spring_am_questions_41_50.sql",
+          "applied_at": "2026-10-23 08:46:45"
+        },
+        {
+          "id": 38,
+          "name": "0034_sg_official_2018_autumn_am_verified_items.sql",
+          "applied_at": "2026-10-23 08:46:45"
+        },
+        {
+          "id": 39,
+          "name": "0035_sg_official_2018_autumn_am_questions_28_35.sql",
+          "applied_at": "2026-10-23 08:46:45"
+        },
+        {
+          "id": 40,
+          "name": "0036_sg_official_2018_autumn_am_questions_43_50.sql",
+          "applied_at": "2026-10-23 08:46:45"
+        },
+        {
+          "id": 41,
+          "name": "0037_sg_official_2018_spring_am_questions_01_12_selected.sql",
+          "applied_at": "2026-10-23 08:46:45"
+        },
+        {
+          "id": 42,
+          "name": "0038_sg_official_2018_spring_am_questions_14_22_selected.sql",
+          "applied_at": "2026-10-23 08:46:46"
+        },
+        {
+          "id": 43,
+          "name": "0039_sg_official_2018_spring_am_questions_24_28.sql",
+          "applied_at": "2026-10-23 08:46:46"
+        },
+        {
+          "id": 44,
+          "name": "0040_sg_official_2018_spring_am_questions_29_35.sql",
+          "applied_at": "2026-10-23 08:46:46"
+        },
+        {
+          "id": 45,
+          "name": "0041_sg_official_2018_spring_am_questions_36_38_40.sql",
+          "applied_at": "2026-10-23 08:46:46"
+        },
+        {
+          "id": 46,
+          "name": "0042_sg_official_2018_spring_am_questions_41_42_44_50.sql",
+          "applied_at": "2026-10-23 08:46:47"
+        },
+        {
+          "id": 47,
+          "name": "0043_sg_official_2018_spring_am_question_37.sql",
+          "applied_at": "2026-10-23 08:46:47"
+        },
+        {
+          "id": 48,
+          "name": "0044_sg_official_2018_spring_am_questions_09_13.sql",
+          "applied_at": "2026-10-23 08:46:47"
+        },
+        {
+          "id": 49,
+          "name": "0045_sg_prediction_question_452.sql",
+          "applied_at": "2026-10-23 09:00:17"
+        },
+        {
+          "id": 50,
+          "name": "0046_sg_question_review_mastery_and_prediction_pack.sql",
+          "applied_at": "2026-10-23 09:14:24"
+        },
+        {
+          "id": 51,
+          "name": "0055_sg_official_2017_autumn_questions_41_44.sql",
+          "applied_at": "2026-10-23 09:48:17"
+        },
+        {
+          "id": 52,
+          "name": "0025_sg_official_2019_autumn_am_questions_25_27_30.sql",
+          "applied_at": "2026-10-23 12:04:02"
+        },
+        {
+          "id": 53,
+          "name": "0026_sg_official_2019_autumn_am_questions_28_29.sql",
+          "applied_at": "2026-10-23 12:04:02"
+        },
+        {
+          "id": 54,
+          "name": "0047_sg_official_past_questions_r06.sql",
+          "applied_at": "2026-10-23 12:04:02"
+        },
+        {
+          "id": 55,
+          "name": "0048_sg_official_past_questions_r07.sql",
+          "applied_at": "2026-10-23 12:04:02"
+        },
+        {
+          "id": 56,
+          "name": "0049_sg_official_past_questions_r05.sql",
+          "applied_at": "2026-10-23 12:04:02"
+        },
+        {
+          "id": 57,
+          "name": "0050_sg_prediction_questions_461_468.sql",
+          "applied_at": "2026-10-23 12:04:03"
+        },
+        {
+          "id": 58,
+          "name": "0051_sg_official_2017_autumn_questions_01_10_selected.sql",
+          "applied_at": "2026-10-23 12:04:03"
+        },
+        {
+          "id": 59,
+          "name": "0052_sg_official_2017_autumn_questions_11_20.sql",
+          "applied_at": "2026-10-23 12:04:03"
+        },
+        {
+          "id": 60,
+          "name": "0053_sg_official_2017_autumn_questions_21_30_selected.sql",
+          "applied_at": "2026-10-23 12:04:03"
+        },
+        {
+          "id": 61,
+          "name": "0054_sg_official_2017_autumn_questions_31_40.sql",
+          "applied_at": "2026-10-23 12:04:03"
+        },
+        {
+          "id": 62,
+          "name": "0055_sg_official_2017_spring_questions_01_10.sql",
+          "applied_at": "2026-10-23 12:32:47"
+        },
+        {
+          "id": 63,
+          "name": "0056_sg_official_2017_spring_questions_11_20.sql",
+          "applied_at": "2026-10-23 12:32:47"
+        },
+        {
+          "id": 64,
+          "name": "0057_sg_official_2017_spring_questions_21_30.sql",
+          "applied_at": "2026-10-23 12:32:47"
+        },
+        {
+          "id": 65,
+          "name": "0058_sg_official_2017_spring_questions_31_40.sql",
+          "applied_at": "2026-10-23 12:32:48"
+        },
+        {
+          "id": 66,
+          "name": "0059_sg_official_2017_spring_questions_41_50_selected.sql",
+          "applied_at": "2026-10-23 12:32:48"
+        },
+        {
+          "id": 67,
+          "name": "0060_sg_official_2016_autumn_questions_01_10.sql",
+          "applied_at": "2026-10-23 12:32:48"
+        },
+        {
+          "id": 68,
+          "name": "0061_sg_official_2016_autumn_questions_11_20.sql",
+          "applied_at": "2026-10-23 12:32:48"
+        },
+        {
+          "id": 69,
+          "name": "0062_sg_official_2016_autumn_questions_21_30.sql",
+          "applied_at": "2026-10-23 12:32:48"
+        },
+        {
+          "id": 70,
+          "name": "0063_sg_official_2016_autumn_questions_31_40.sql",
+          "applied_at": "2026-10-23 12:32:49"
+        },
+        {
+          "id": 71,
+          "name": "0064_sg_official_2016_autumn_questions_41_50.sql",
+          "applied_at": "2026-10-23 12:32:49"
+        },
+        {
+          "id": 72,
+          "name": "0065_sg_official_2016_spring_questions_01_10.sql",
+          "applied_at": "2026-10-23 12:32:49"
+        },
+        {
+          "id": 73,
+          "name": "0066_sg_official_2016_spring_questions_11_20.sql",
+          "applied_at": "2026-10-23 12:32:49"
+        },
+        {
+          "id": 74,
+          "name": "0067_sg_official_2016_spring_questions_21_30.sql",
+          "applied_at": "2026-10-23 12:32:49"
+        },
+        {
+          "id": 75,
+          "name": "0068_sg_official_2016_spring_questions_31_40.sql",
+          "applied_at": "2026-10-23 12:32:50"
+        },
+        {
+          "id": 76,
+          "name": "0069_sg_official_2016_spring_questions_41_44.sql",
+          "applied_at": "2026-10-23 12:32:50"
+        },
+        {
+          "id": 77,
+          "name": "0070_classify_sg_question_topics.sql",
+          "applied_at": "2026-10-23 13:17:04"
+        },
+        {
+          "id": 78,
+          "name": "0071_classify_sg_exam_sections.sql",
+          "applied_at": "2026-10-23 13:17:04"
+        },
+        {
+          "id": 79,
+          "name": "0072_sg_practical_scenarios_japanese_400.sql",
+          "applied_at": "2026-10-23 14:48:47"
+        },
+        {
+          "id": 80,
+          "name": "0073_correct_sg_case_study_sections.sql",
+          "applied_at": "2026-10-23 16:02:36"
+        },
+        {
+          "id": 81,
+          "name": "0074_sg_section_b_case_study_bank.sql",
+          "applied_at": "2026-10-23 16:02:37"
+        },
+        {
+          "id": 82,
+          "name": "0075_sg_section_b_case_study_bank_pack_2.sql",
+          "applied_at": "2026-10-23 16:02:37"
+        },
+        {
+          "id": 83,
+          "name": "0076_expand_offline_it_dictionary.sql",
+          "applied_at": "2026-10-23 16:49:02"
+        },
+        {
+          "id": 84,
+          "name": "0077_expand_it_glossary_security_network_management.sql",
+          "applied_at": "2026-10-23 17:11:33"
+        },
+        {
+          "id": 85,
+          "name": "0078_restore_japanese_learning_headwords.sql",
+          "applied_at": "2026-10-23 17:34:25"
+        },
+        {
+          "id": 86,
+          "name": "0079_language_learning_6000_cards.sql",
+          "applied_at": "2026-10-23 18:34:28"
+        },
+        {
+          "id": 87,
+          "name": "0080_language_sentence_fields.sql",
+          "applied_at": "2026-10-24 02:37:55"
+        },
+        {
+          "id": 88,
+          "name": "0081_language_sentence_cards.sql",
+          "applied_at": "2026-10-24 02:37:57"
+        },
+        {
+          "id": 89,
+          "name": "0082_refresh_language_sentence_annotations.sql",
+          "applied_at": "2026-10-24 04:47:19"
+        },
+        {
+          "id": 90,
+          "name": "0083_refresh_japanese_meaningful_annotations.sql",
+          "applied_at": "2026-10-24 05:18:33"
+        },
+        {
+          "id": 91,
+          "name": "0084_refresh_contextual_bilingual_annotations.sql",
+          "applied_at": "2026-10-24 06:42:56"
+        },
+        {
+          "id": 92,
+          "name": "0085_rebuild_contextual_bilingual_sentence_cards.sql",
+          "applied_at": "2026-10-24 06:59:06"
+        },
+        {
+          "id": 93,
+          "name": "0081_auth_login_rate_limits.sql",
+          "applied_at": "2026-10-24 14:37:26"
+        },
+        {
+          "id": 94,
+          "name": "0082_production_launch_cleanup.sql",
+          "applied_at": "2026-10-25 11:39:53"
+        },
+        {
+          "id": 95,
+          "name": "0083_expand_it_dictionary_development_cloud_security.sql",
+          "applied_at": "2026-10-25 11:39:53"
+        },
+        {
+          "id": 96,
+          "name": "0086_rebuild_contextual_bilingual_sentence_cards.sql",
+          "applied_at": "2026-10-25 11:58:40"
+        },
+        {
+          "id": 97,
+          "name": "0087_rebuild_contextual_bilingual_sentence_cards.sql",
+          "applied_at": "2026-10-25 23:16:44"
+        },
+        {
+          "id": 98,
+          "name": "0088_mock_exam_submissions.sql",
+          "applied_at": "2026-10-30 17:25:46"
+        },
+        {
+          "id": 99,
+          "name": "0089_sg_2019_autumn_canonical.sql",
+          "applied_at": "2026-10-30 17:25:47"
+        },
+        {
+          "id": 100,
+          "name": "0090_fe_ipa_public_sources_2023_2026.sql",
+          "applied_at": "2026-10-31 01:14:41"
+        },
+        {
+          "id": 101,
+          "name": "0091_fe_official_verified_2025_2026.sql",
+          "applied_at": "2026-10-31 01:14:41"
+        },
+        {
+          "id": 102,
+          "name": "0092_fe_practice_bank.sql",
+          "applied_at": "2026-10-31 01:14:41"
+        },
+        {
+          "id": 103,
+          "name": "0093_fe_official_verified_2023_2024.sql",
+          "applied_at": "2026-10-31 01:14:42"
+        },
+        {
+          "id": 104,
+          "name": "0094_fe_official_2026_additional_six.sql",
+          "applied_at": "2026-10-31 01:14:42"
+        },
+        {
+          "id": 105,
+          "name": "0095_fe_official_2026_subject_b_2_6.sql",
+          "applied_at": "2026-10-31 01:14:42"
+        },
+        {
+          "id": 106,
+          "name": "0096_fe_official_2025_subject_a_additional_eleven.sql",
+          "applied_at": "2026-10-31 01:14:42"
+        },
+        {
+          "id": 107,
+          "name": "0097_fe_legacy_2018_2019_sources.sql",
+          "applied_at": "2026-10-31 01:14:43"
+        },
+        {
+          "id": 108,
+          "name": "0098_fe_official_2025_subject_b_1_2.sql",
+          "applied_at": "2026-10-31 01:14:43"
+        },
+        {
+          "id": 109,
+          "name": "0099_fe_official_2025_subject_b_3_4.sql",
+          "applied_at": "2026-10-31 01:14:43"
+        },
+        {
+          "id": 110,
+          "name": "0100_fe_original_subject_a_24.sql",
+          "applied_at": "2026-10-31 01:14:43"
+        },
+        {
+          "id": 111,
+          "name": "0101_fe_original_subject_b_20.sql",
+          "applied_at": "2026-10-31 01:14:44"
+        },
+        {
+          "id": 112,
+          "name": "0102_fe_official_2025_subject_b_05.sql",
+          "applied_at": "2026-10-31 01:14:44"
+        },
+        {
+          "id": 113,
+          "name": "0103_fe_official_2023_subject_a_nine.sql",
+          "applied_at": "2026-10-31 01:14:44"
+        },
+        {
+          "id": 114,
+          "name": "0104_fe_official_2024_subject_a_nine.sql",
+          "applied_at": "2026-10-31 01:14:44"
+        },
+        {
+          "id": 115,
+          "name": "0105_fe_official_2023_2024_subject_b_four.sql",
+          "applied_at": "2026-10-31 01:14:45"
+        },
+        {
+          "id": 116,
+          "name": "0106_fe_official_remaining_subject_a_eight.sql",
+          "applied_at": "2026-10-31 01:14:45"
+        },
+        {
+          "id": 117,
+          "name": "0107_fe_official_2023_2024_b_four.sql",
+          "applied_at": "2026-10-31 01:14:45"
+        },
+        {
+          "id": 118,
+          "name": "0108_fe_official_2023_2025_security_b6_three.sql",
+          "applied_at": "2026-10-31 01:14:45"
+        },
+        {
+          "id": 119,
+          "name": "0109_sg_fe_2019_public_exams_2022_sample_sources.sql",
+          "applied_at": "2026-10-31 06:15:55"
+        },
+        {
+          "id": 120,
+          "name": "0110_fe_official_2019_written_morning_first_twelve.sql",
+          "applied_at": "2026-10-31 06:15:55"
+        },
+        {
+          "id": 121,
+          "name": "0111_fe_practical_subject_a.sql",
+          "applied_at": "2026-10-31 08:28:02"
+        },
+        {
+          "id": 122,
+          "name": "0112_fe_practical_subject_b.sql",
+          "applied_at": "2026-10-31 08:28:02"
+        },
+        {
+          "id": 123,
+          "name": "0113_dictionary_ai_supplement.sql",
+          "applied_at": "2026-10-31 09:26:48"
+        },
+        {
+          "id": 124,
+          "name": "0114_public_dictionary_rate_limits.sql",
+          "applied_at": "2026-10-31 12:21:53"
+        },
+        {
+          "id": 125,
+          "name": "0115_refresh_precise_bilingual_annotations.sql",
+          "applied_at": "2026-10-31 14:13:08"
+        },
+        {
+          "id": 126,
+          "name": "0115_index_local_learning_dictionary.sql",
+          "applied_at": "2026-11-03 03:52:12"
+        },
+        {
+          "id": 127,
+          "name": "0116_advanced_context_language_cards.sql",
+          "applied_at": "2026-11-03 03:52:12"
+        },
+        {
+          "id": 128,
+          "name": "0117_remove_duplicate_language_index.sql",
+          "applied_at": "2026-11-03 03:52:13"
+        },
+        {
+          "id": 129,
+          "name": "0118_advanced_context_language_cards_batch2.sql",
+          "applied_at": "2026-11-03 04:27:57"
+        },
+        {
+          "id": 130,
+          "name": "0119_fe_growth_phase1_original_80.sql",
+          "applied_at": "2026-11-03 05:15:31"
+        },
+        {
+          "id": 131,
+          "name": "0120_fe_ipa_2019_spring_morning_07_27.sql",
+          "applied_at": "2026-11-03 05:55:37"
+        },
+        {
+          "id": 132,
+          "name": "0121_fe_official_sample_kind.sql",
+          "applied_at": "2026-11-03 06:43:42"
+        },
+        {
+          "id": 133,
+          "name": "0122_fe_ipa_2022_sample_training_batch1.sql",
+          "applied_at": "2026-11-03 06:43:43"
+        },
+        {
+          "id": 134,
+          "name": "0123_fe_ipa_2022_sample_completion.sql",
+          "applied_at": "2026-11-03 07:50:15"
+        },
+        {
+          "id": 135,
+          "name": "0124_fe_2020_2022_official_exemption_catalog.sql",
+          "applied_at": "2026-11-03 07:50:15"
+        },
+        {
+          "id": 136,
+          "name": "0125_fe_exemption_provenance.sql",
+          "applied_at": "2026-11-03 11:23:18"
+        },
+        {
+          "id": 137,
+          "name": "0126_fe_ipa_exemption_first23.sql",
+          "applied_at": "2026-11-03 11:23:18"
+        },
+        {
+          "id": 138,
+          "name": "0127_fe_exemption_catalog_unique_sittings.sql",
+          "applied_at": "2026-11-03 11:23:18"
+        },
+        {
+          "id": 139,
+          "name": "0128_indexed_mock_draw_pool.sql",
+          "applied_at": "2026-11-03 13:11:10"
+        },
+        {
+          "id": 140,
+          "name": "0129_fe_ipa_2019_spring_am_28_40.sql",
+          "applied_at": "2026-11-03 13:18:09"
+        },
+        {
+          "id": 141,
+          "name": "0130_fe_ipa_2019_spring_am_41_50.sql",
+          "applied_at": "2026-11-03 13:38:47"
+        },
+        {
+          "id": 142,
+          "name": "0131_fe_exemption_20200614_q07_q10.sql",
+          "applied_at": "2026-11-03 13:43:26"
+        },
+        {
+          "id": 143,
+          "name": "0132_fe_ipa_2019_spring_am_51_60.sql",
+          "applied_at": "2026-11-03 13:48:28"
+        },
+        {
+          "id": 144,
+          "name": "0133_fe_ipa_2019_spring_am_61_70.sql",
+          "applied_at": "2026-11-03 14:05:21"
+        },
+        {
+          "id": 145,
+          "name": "0134_fe_ipa_2019_spring_am_71_80.sql",
+          "applied_at": "2026-11-03 14:16:09"
+        },
+        {
+          "id": 146,
+          "name": "0132_language_review_grades.sql",
+          "applied_at": "2026-11-03 14:39:46"
+        },
+        {
+          "id": 147,
+          "name": "0133_daily_grammar_answers.sql",
+          "applied_at": "2026-11-03 14:53:37"
+        },
+        {
+          "id": 148,
+          "name": "0150_daily_listening_answers.sql",
+          "applied_at": "2026-11-04 00:38:33"
+        },
+        {
+          "id": 149,
+          "name": "0151_fix_sg_prediction_answer_json.sql",
+          "applied_at": "2026-11-07 02:24:06"
+        },
+        {
+          "id": 150,
+          "name": "0152_daily_word_reviews.sql",
+          "applied_at": "2026-11-07 02:24:06"
+        },
+        {
+          "id": 151,
+          "name": "0153_disambiguate_sg_generated_prompt.sql",
+          "applied_at": "2026-11-07 04:23:55"
+        },
+        {
+          "id": 152,
+          "name": "0154_saved_vocabulary_by_language.sql",
+          "applied_at": "2026-11-07 13:54:27"
+        },
+        {
+          "id": 153,
+          "name": "0155_fe_exemption_20201213_selected.sql",
+          "applied_at": "2026-11-10 09:54:46"
+        },
+        {
+          "id": 154,
+          "name": "0156_fe_exemption_20201213_management.sql",
+          "applied_at": "2026-11-10 14:34:55"
+        },
+        {
+          "id": 155,
+          "name": "0157_fe_exemption_20201213_basics.sql",
+          "applied_at": "2026-11-11 01:07:00"
+        },
+        {
+          "id": 156,
+          "name": "0158_fe_exemption_20201213_shared_samples.sql",
+          "applied_at": "2026-11-11 01:27:26"
+        },
+        {
+          "id": 157,
+          "name": "0159_fe_exemption_20201213_technology.sql",
+          "applied_at": "2026-11-11 12:45:56"
+        },
+        {
+          "id": 158,
+          "name": "0160_fe_exemption_20201213_visual.sql",
+          "applied_at": "2026-11-12 00:23:51"
+        },
+        {
+          "id": 159,
+          "name": "0161_fe_exemption_20201213_final.sql",
+          "applied_at": "2026-11-12 00:23:51"
+        },
+        {
+          "id": 160,
+          "name": "0162_fe_exemption_shared_2021_2022.sql",
+          "applied_at": "2026-11-12 07:15:54"
+        },
+        {
+          "id": 161,
+          "name": "0163_fe_exemption_20210613_systems.sql",
+          "applied_at": "2026-11-12 07:27:32"
+        },
+        {
+          "id": 162,
+          "name": "0164_fe_exemption_repeats_2021_2022.sql",
+          "applied_at": "2026-11-12 07:34:49"
+        },
+        {
+          "id": 163,
+          "name": "0165_fe_exemption_20210613_development.sql",
+          "applied_at": "2026-11-12 12:41:50"
+        },
+        {
+          "id": 164,
+          "name": "0166_fe_exemption_20210613_database.sql",
+          "applied_at": "2026-11-12 12:41:50"
+        },
+        {
+          "id": 165,
+          "name": "0167_fe_exemption_20210613_network.sql",
+          "applied_at": "2026-11-12 12:41:51"
+        },
+        {
+          "id": 166,
+          "name": "0168_fe_exemption_20210613_management.sql",
+          "applied_at": "2026-11-12 12:41:51"
+        },
+        {
+          "id": 167,
+          "name": "0169_fe_exemption_20210613_strategy.sql",
+          "applied_at": "2026-11-13 00:31:58"
+        },
+        {
+          "id": 168,
+          "name": "0170_fe_exemption_waf_repeats.sql",
+          "applied_at": "2026-11-13 00:40:36"
+        },
+        {
+          "id": 169,
+          "name": "0171_fe_exemption_20221211_basics.sql",
+          "applied_at": "2026-11-13 00:40:36"
+        },
+        {
+          "id": 170,
+          "name": "0172_fe_exemption_20221211_systems.sql",
+          "applied_at": "2026-11-13 00:40:36"
+        },
+        {
+          "id": 171,
+          "name": "0173_fe_exemption_20221211_network.sql",
+          "applied_at": "2026-11-13 00:56:26"
+        },
+        {
+          "id": 172,
+          "name": "0174_fe_exemption_20221211_management.sql",
+          "applied_at": "2026-11-13 05:12:41"
+        },
+        {
+          "id": 173,
+          "name": "0175_fe_exemption_20221211_strategy.sql",
+          "applied_at": "2026-11-13 05:12:41"
+        },
+        {
+          "id": 174,
+          "name": "0176_fe_exemption_sample_duplicate.sql",
+          "applied_at": "2026-11-13 06:58:24"
+        },
+        {
+          "id": 175,
+          "name": "0180_homeflow_identity_isolation.sql",
+          "applied_at": "2026-11-16 01:59:42"
+        },
+        {
+          "id": 176,
+          "name": "0181_homeflow_user_vocabulary.sql",
+          "applied_at": "2026-11-16 01:59:42"
+        },
+        {
+          "id": 177,
+          "name": "0182_homeflow_user_daily_tasks.sql",
+          "applied_at": "2026-11-16 01:59:43"
+        },
+        {
+          "id": 178,
+          "name": "0183_homeflow_language_progress.sql",
+          "applied_at": "2026-11-16 01:59:43"
+        },
+        {
+          "id": 179,
+          "name": "0184_homeflow_exam_progress.sql",
+          "applied_at": "2026-11-16 01:59:43"
+        },
+        {
+          "id": 180,
+          "name": "0185_homeflow_mock_exam_submissions.sql",
+          "applied_at": "2026-11-16 01:59:43"
+        },
+        {
+          "id": 181,
+          "name": "0186_homeflow_mock_receipt_adoption.sql",
+          "applied_at": "2026-11-16 01:59:44"
+        },
+        {
+          "id": 182,
+          "name": "0187_homeflow_grammar_answers.sql",
+          "applied_at": "2026-11-16 01:59:44"
+        },
+        {
+          "id": 183,
+          "name": "0188_homeflow_listening_answers.sql",
+          "applied_at": "2026-11-16 01:59:44"
+        },
+        {
+          "id": 184,
+          "name": "0189_homeflow_daily_word_reviews.sql",
+          "applied_at": "2026-11-16 01:59:45"
+        },
+        {
+          "id": 185,
+          "name": "0190_homeflow_personal_sentence_cards.sql",
+          "applied_at": "2026-11-16 01:59:45"
+        },
+        {
+          "id": 186,
+          "name": "0191_homeflow_document_study_receipts.sql",
+          "applied_at": "2026-11-16 01:59:45"
+        },
+        {
+          "id": 187,
+          "name": "0192_homeflow_document_study_approver_audit.sql",
+          "applied_at": "2026-11-16 01:59:45"
+        },
+        {
+          "id": 188,
+          "name": "0193_homeflow_scenario_attempts.sql",
+          "applied_at": "2026-11-16 04:51:07"
+        },
+        {
+          "id": 189,
+          "name": "0194_homeflow_exam_history_purges.sql",
+          "applied_at": "2026-11-17 01:22:15"
+        },
+        {
+          "id": 190,
+          "name": "0177_fe_exemption_20200614_systems.sql",
+          "applied_at": "2026-11-17 13:52:09"
+        },
+        {
+          "id": 191,
+          "name": "0195_fe_exemption_20200614_network_security.sql",
+          "applied_at": "2026-11-20 08:48:48"
+        },
+        {
+          "id": 192,
+          "name": "0196_fe_exemption_20200614_development.sql",
+          "applied_at": "2026-11-20 08:48:48"
+        },
+        {
+          "id": 193,
+          "name": "0197_fe_exemption_20200614_management.sql",
+          "applied_at": "2026-11-20 08:48:48"
+        },
+        {
+          "id": 194,
+          "name": "0198_fe_exemption_20200614_strategy.sql",
+          "applied_at": "2026-11-20 08:48:48"
+        },
+        {
+          "id": 195,
+          "name": "0199_fe_exemption_20210725_basics.sql",
+          "applied_at": "2026-11-21 00:44:16"
+        },
+        {
+          "id": 196,
+          "name": "0200_fe_exemption_20210725_network_security.sql",
+          "applied_at": "2026-11-21 00:44:17"
+        },
+        {
+          "id": 197,
+          "name": "0201_fe_exemption_20210725_management.sql",
+          "applied_at": "2026-11-21 00:44:17"
+        },
+        {
+          "id": 198,
+          "name": "0202_fe_exemption_20210725_strategy.sql",
+          "applied_at": "2026-11-21 00:44:18"
+        },
+        {
+          "id": 199,
+          "name": "0203_fe_exemption_20200726_basics.sql",
+          "applied_at": "2026-11-21 00:44:19"
+        },
+        {
+          "id": 200,
+          "name": "0204_fe_exemption_20211212_basics.sql",
+          "applied_at": "2026-11-21 00:44:20"
+        },
+        {
+          "id": 201,
+          "name": "0205_fe_exemption_20220123_basics.sql",
+          "applied_at": "2026-11-21 00:44:21"
+        },
+        {
+          "id": 202,
+          "name": "0206_fe_exemption_20220724_basics.sql",
+          "applied_at": "2026-11-21 00:44:22"
+        },
+        {
+          "id": 203,
+          "name": "0207_fe_exemption_20220724_management_strategy.sql",
+          "applied_at": "2026-11-21 00:44:23"
+        },
+        {
+          "id": 204,
+          "name": "0208_fe_original_practice_100.sql",
+          "applied_at": "2026-11-21 12:18:58"
+        },
+        {
+          "id": 205,
+          "name": "0209_fe_original_practice_100_b.sql",
+          "applied_at": "2026-11-21 12:43:20"
+        },
+        {
+          "id": 206,
+          "name": "0210_fe_original_practice_100_c.sql",
+          "applied_at": "2026-11-21 13:47:00"
+        },
+        {
+          "id": 207,
+          "name": "0211_fe_original_practice_100_d.sql",
+          "applied_at": "2026-11-22 02:30:25"
+        },
+        {
+          "id": 208,
+          "name": "0212_fe_section_b_algorithm_drills_1.sql",
+          "applied_at": "2026-11-22 03:44:29"
+        },
+        {
+          "id": 209,
+          "name": "0213_fe_section_b_algorithm_drills_2.sql",
+          "applied_at": "2026-11-22 03:44:29"
+        },
+        {
+          "id": 210,
+          "name": "0214_fe_section_b_scenarios_1.sql",
+          "applied_at": "2026-11-22 04:47:05"
+        },
+        {
+          "id": 211,
+          "name": "0215_fe_section_b_scenarios_2.sql",
+          "applied_at": "2026-11-22 04:47:06"
+        },
+        {
+          "id": 212,
+          "name": "0216_fe_section_b_applied_1.sql",
+          "applied_at": "2026-11-22 04:59:44"
+        },
+        {
+          "id": 213,
+          "name": "0217_fe_section_b_applied_2.sql",
+          "applied_at": "2026-11-22 04:59:44"
+        },
+        {
+          "id": 214,
+          "name": "0218_fe_section_b_traces_1.sql",
+          "applied_at": "2026-11-22 10:50:13"
+        },
+        {
+          "id": 215,
+          "name": "0219_fe_section_b_traces_2.sql",
+          "applied_at": "2026-11-22 10:50:13"
+        },
+        {
+          "id": 216,
+          "name": "0220_fe_section_b_trace_variants_1.sql",
+          "applied_at": "2026-11-22 11:26:01"
+        },
+        {
+          "id": 217,
+          "name": "0221_fe_section_b_trace_variants_2.sql",
+          "applied_at": "2026-11-22 11:26:01"
+        },
+        {
+          "id": 218,
+          "name": "0222_fe_exemption_20230122_curated.sql",
+          "applied_at": "2026-12-02 03:30:35"
+        },
+        {
+          "id": 219,
+          "name": "0223_fe_original_practice_20261127.sql",
+          "applied_at": "2026-12-02 03:30:35"
+        },
+        {
+          "id": 220,
+          "name": "0224_fe_exemption_20230122_complete.sql",
+          "applied_at": "2026-12-02 03:30:35"
+        }
+      ],
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "APAC",
+        "served_by_colo": "NRT",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 0.6044
+        },
+        "duration": 0.6044,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 35553280,
+        "rows_read": 220,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    "question_counts": {
+      "sql": "SELECT track_id,exam_section,source_type,question_kind,exam_origin,COUNT(*) AS count FROM questions GROUP BY track_id,exam_section,source_type,question_kind,exam_origin ORDER BY track_id,exam_section,source_type",
+      "success": true,
+      "results": [
+        {
+          "track_id": "exam-fe",
+          "exam_section": "A",
+          "source_type": "generated",
+          "question_kind": "standard",
+          "exam_origin": "general",
+          "count": 619
+        },
+        {
+          "track_id": "exam-fe",
+          "exam_section": "A",
+          "source_type": "licensed",
+          "question_kind": "official_sample",
+          "exam_origin": "general",
+          "count": 60
+        },
+        {
+          "track_id": "exam-fe",
+          "exam_section": "A",
+          "source_type": "licensed",
+          "question_kind": "standard",
+          "exam_origin": "fe_exemption",
+          "count": 591
+        },
+        {
+          "track_id": "exam-fe",
+          "exam_section": "A",
+          "source_type": "licensed",
+          "question_kind": "standard",
+          "exam_origin": "general",
+          "count": 130
+        },
+        {
+          "track_id": "exam-fe",
+          "exam_section": "A",
+          "source_type": "official",
+          "question_kind": "standard",
+          "exam_origin": "general",
+          "count": 92
+        },
+        {
+          "track_id": "exam-fe",
+          "exam_section": "B",
+          "source_type": "generated",
+          "question_kind": "standard",
+          "exam_origin": "general",
+          "count": 1072
+        },
+        {
+          "track_id": "exam-fe",
+          "exam_section": "B",
+          "source_type": "licensed",
+          "question_kind": "official_sample",
+          "exam_origin": "general",
+          "count": 26
+        },
+        {
+          "track_id": "exam-fe",
+          "exam_section": "B",
+          "source_type": "licensed",
+          "question_kind": "standard",
+          "exam_origin": "general",
+          "count": 18
+        },
+        {
+          "track_id": "exam-fe",
+          "exam_section": "B",
+          "source_type": "official",
+          "question_kind": "standard",
+          "exam_origin": "general",
+          "count": 24
+        },
+        {
+          "track_id": "exam-sg",
+          "exam_section": "A",
+          "source_type": "generated",
+          "question_kind": "standard",
+          "exam_origin": "general",
+          "count": 663
+        },
+        {
+          "track_id": "exam-sg",
+          "exam_section": "A",
+          "source_type": "official",
+          "question_kind": "standard",
+          "exam_origin": "general",
+          "count": 436
+        },
+        {
+          "track_id": "exam-sg",
+          "exam_section": "B",
+          "source_type": "generated",
+          "question_kind": "standard",
+          "exam_origin": "general",
+          "count": 288
+        },
+        {
+          "track_id": "exam-sg",
+          "exam_section": "B",
+          "source_type": "official",
+          "question_kind": "standard",
+          "exam_origin": "general",
+          "count": 12
+        }
+      ],
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "APAC",
+        "served_by_colo": "NRT",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 8.9015
+        },
+        "duration": 8.9015,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 35553280,
+        "rows_read": 8075,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    "language_counts": {
+      "sql": "SELECT language,content_type,source_type,COUNT(*) AS count FROM language_cards GROUP BY language,content_type,source_type ORDER BY language,content_type",
+      "success": true,
+      "results": [
+        {
+          "language": "en",
+          "content_type": "sentence",
+          "source_type": "generated",
+          "count": 72
+        },
+        {
+          "language": "en",
+          "content_type": "sentence",
+          "source_type": "licensed",
+          "count": 5000
+        },
+        {
+          "language": "en",
+          "content_type": "word",
+          "source_type": "generated",
+          "count": 11
+        },
+        {
+          "language": "en",
+          "content_type": "word",
+          "source_type": "licensed",
+          "count": 3000
+        },
+        {
+          "language": "ja",
+          "content_type": "sentence",
+          "source_type": "generated",
+          "count": 72
+        },
+        {
+          "language": "ja",
+          "content_type": "sentence",
+          "source_type": "licensed",
+          "count": 5000
+        },
+        {
+          "language": "ja",
+          "content_type": "word",
+          "source_type": "generated",
+          "count": 15
+        },
+        {
+          "language": "ja",
+          "content_type": "word",
+          "source_type": "licensed",
+          "count": 3000
+        }
+      ],
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "APAC",
+        "served_by_colo": "NRT",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 51.4367
+        },
+        "duration": 51.4367,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 35553280,
+        "rows_read": 32348,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    "exemption_occurrences": {
+      "sql": "SELECT sitting_date,fiscal_year,COUNT(*) AS count,COUNT(DISTINCT canonical_question_id) AS canonical_questions FROM fe_exemption_occurrences GROUP BY sitting_date,fiscal_year ORDER BY sitting_date",
+      "success": true,
+      "results": [
+        {
+          "sitting_date": "2020-06-14",
+          "fiscal_year": 2020,
+          "count": 80,
+          "canonical_questions": 80
+        },
+        {
+          "sitting_date": "2020-07-26",
+          "fiscal_year": 2020,
+          "count": 65,
+          "canonical_questions": 65
+        },
+        {
+          "sitting_date": "2020-12-13",
+          "fiscal_year": 2020,
+          "count": 80,
+          "canonical_questions": 80
+        },
+        {
+          "sitting_date": "2021-01-24",
+          "fiscal_year": 2020,
+          "count": 1,
+          "canonical_questions": 1
+        },
+        {
+          "sitting_date": "2021-06-13",
+          "fiscal_year": 2021,
+          "count": 80,
+          "canonical_questions": 80
+        },
+        {
+          "sitting_date": "2021-07-25",
+          "fiscal_year": 2021,
+          "count": 79,
+          "canonical_questions": 79
+        },
+        {
+          "sitting_date": "2021-12-12",
+          "fiscal_year": 2021,
+          "count": 80,
+          "canonical_questions": 80
+        },
+        {
+          "sitting_date": "2022-01-23",
+          "fiscal_year": 2021,
+          "count": 80,
+          "canonical_questions": 80
+        },
+        {
+          "sitting_date": "2022-06-12",
+          "fiscal_year": 2022,
+          "count": 21,
+          "canonical_questions": 21
+        },
+        {
+          "sitting_date": "2022-07-24",
+          "fiscal_year": 2022,
+          "count": 66,
+          "canonical_questions": 66
+        },
+        {
+          "sitting_date": "2022-12-11",
+          "fiscal_year": 2022,
+          "count": 80,
+          "canonical_questions": 80
+        },
+        {
+          "sitting_date": "2023-01-22",
+          "fiscal_year": 2022,
+          "count": 80,
+          "canonical_questions": 80
+        }
+      ],
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "APAC",
+        "served_by_colo": "NRT",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 1.5102
+        },
+        "duration": 1.5102,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 35553280,
+        "rows_read": 1596,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    "foreign_keys": {
+      "sql": "PRAGMA foreign_keys",
+      "success": true,
+      "results": [
+        {
+          "foreign_keys": 1
+        }
+      ],
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "APAC",
+        "served_by_colo": "NRT",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 0.1555
+        },
+        "duration": 0.1555,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 35553280,
+        "rows_read": 0,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    "foreign_key_check": {
+      "sql": "PRAGMA foreign_key_check",
+      "success": true,
+      "results": [],
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "APAC",
+        "served_by_colo": "NRT",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 7.3311
+        },
+        "duration": 7.3311,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 35553280,
+        "rows_read": 9394,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    "quick_check": {
+      "sql": "PRAGMA quick_check",
+      "success": true,
+      "results": [
+        {
+          "quick_check": "ok"
+        }
+      ],
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "APAC",
+        "served_by_colo": "NRT",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 95.8957
+        },
+        "duration": 95.8957,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 35553280,
+        "rows_read": 51599,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    "exact_duplicate_prompts": {
+      "sql": "SELECT track_id,COUNT(*) AS duplicate_groups,SUM(n-1) AS extra_rows FROM (SELECT track_id,prompt,COUNT(*) AS n FROM questions GROUP BY track_id,prompt HAVING COUNT(*)>1) GROUP BY track_id",
+      "success": true,
+      "results": [
+        {
+          "track_id": "exam-sg",
+          "duplicate_groups": 1,
+          "extra_rows": 1
+        }
+      ],
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "APAC",
+        "served_by_colo": "NRT",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 15.2493
+        },
+        "duration": 15.2493,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 35553280,
+        "rows_read": 8063,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    },
+    "pool_consistency": {
+      "sql": "SELECT (SELECT COUNT(*) FROM questions) AS questions,(SELECT COUNT(*) FROM mock_question_pool) AS pool,(SELECT COUNT(*) FROM questions q LEFT JOIN mock_question_pool p ON p.question_id=q.id WHERE p.question_id IS NULL) AS missing_from_pool,(SELECT COUNT(*) FROM mock_question_pool p LEFT JOIN questions q ON q.id=p.question_id WHERE q.id IS NULL) AS orphaned_pool",
+      "success": true,
+      "results": [
+        {
+          "questions": 4031,
+          "pool": 4031,
+          "missing_from_pool": 0,
+          "orphaned_pool": 0
+        }
+      ],
+      "meta": {
+        "served_by": "v3-prod",
+        "served_by_region": "APAC",
+        "served_by_colo": "NRT",
+        "served_by_primary": true,
+        "timings": {
+          "sql_duration_ms": 2.532
+        },
+        "duration": 2.532,
+        "changes": 0,
+        "last_row_id": 0,
+        "changed_db": false,
+        "size_after": 35553280,
+        "rows_read": 24186,
+        "rows_written": 0,
+        "total_attempts": 1
+      }
+    }
+  },
+  "production_asset_version": {
+    "url": "https://it-study-platform.yupan6706.workers.dev/version.json",
+    "observed_at": "2026-12-02T03:47:56Z",
+    "version": "0c0b2744f6d7d97582811ff42f47a200c6a0cc53",
+    "github_main": "4b58310d83834ae1829129427e725a2db91bb31d",
+    "matches_main": false,
+    "note": "Asset version endpoint identifies the release SHA. Worker version annotations contain no commit SHA, so Worker byte-for-byte association is not independently established."
+  },
+  "billing": {
+    "verified": false,
+    "http_status": 403,
+    "endpoint": "/accounts/{account_id}/subscriptions",
+    "reason": "Connection lacks billing:read or billing:write",
+    "no_paid_services_enabled": true
+  },
+  "metrics": {
+    "workers": {
+      "window": "24 hours ending approximately 2026-12-02T03:49Z",
+      "source": "GraphQL workersInvocationsAdaptive",
+      "requests": 2,
+      "errors": 0,
+      "cpuTimeP50": 2627,
+      "cpuTimeP99": 8035,
+      "cpu_unit": "raw API unit; not independently verified"
+    },
+    "d1": {
+      "source": "GraphQL d1AnalyticsAdaptiveGroups",
+      "date": "2026-12-02",
+      "readQueries": 25,
+      "writeQueries": 1,
+      "rowsRead": 191916,
+      "rowsWritten": 1993,
+      "queryBatchResponseBytes": 71201,
+      "queryBatchTimeMsP90": 100.65,
+      "note": "Cloudflare aggregate data can be delayed; audit queries are not necessarily included yet."
+    },
+    "logs": {
+      "window": {
+        "from": "2026-12-01T03:48:25.569Z",
+        "to": "2026-12-02T03:48:25.569Z"
+      },
+      "collection_sample_rate": 0.1,
+      "observability_usage_events": 1,
+      "aggregate_info_fetch_count": 10,
+      "aggregate_sample_interval": 10,
+      "detected_issues": 0,
+      "note": "Sparse sampled observations do not establish absence of all production errors."
+    }
+  },
+  "recovery_assessment": {
+    "bookmark_api_read": true,
+    "restore_test_performed": false,
+    "full_sql_export_performed": false,
+    "note": "A current Time Travel bookmark was obtained read-only. Retention/plan is not verified because Billing access is denied. Obtain a fresh pre-migration bookmark and a protected full export before production migration; code rollback and database restore are separate operations."
+  },
+  "coverage_limits": [
+    "No authenticated end-user flow executed",
+    "No real device testing",
+    "No secret values accessed or logged",
+    "No DNS/custom-domain modification; Worker domains list empty",
+    "Question count is a row count, not a claim of semantic answer verification",
+    "No production changes performed by this audit"
+  ]
+}
+

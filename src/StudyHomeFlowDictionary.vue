@@ -3,67 +3,73 @@ import {onMounted,onUnmounted,ref,watch} from 'vue'
 import {Search,Volume2,Languages,Bookmark,BookMarked,X} from 'lucide-vue-next'
 type Entry={term:string;reading?:string;phonetic?:string;language?:string;en?:string;
  zh?:string;translationJa?:string;tag?:string;example?:string;source?:string}
-type Saved={language:string;term:string;entry:Entry|null;is_deleted:boolean}
+type Saved={language:string;term:string;entry:Entry|null;is_deleted:boolean;revision:number}
 const props=defineProps<{userId:string}>()
 const query=ref(''),language=ref<'auto'|'ja'|'en'|'zh'|'it'>('auto')
 const results=ref<Entry[]>([]),saved=ref<Saved[]>([]),tab=ref<'search'|'saved'>('search')
 const searching=ref(false),saving=ref(false),loadingSaved=ref(false),error=ref(''),info=ref('')
-let generation=0,alive=true
+let generation=0,searchGeneration=0,savedGeneration=0,alive=true
+const revisions=new Map<string,number>()
 const modes=[{id:'auto',label:'自动'},{id:'ja',label:'日语'},{id:'en',label:'英语'},
  {id:'zh',label:'中文'},{id:'it',label:'IT 术语'}] as const
 async function api(path:string,options:RequestInit={}){
  const response=await fetch(path,{credentials:'same-origin',cache:'no-store',...options})
  const data=await response.json().catch(()=>({})) as Record<string,any>
- if(!response.ok)throw Error(String(data.error||data.code||'服务暂时不可用'))
+ if(!response.ok)throw Object.assign(Error(String(data.error||data.code||'服务暂时不可用')),{status:response.status})
  return data
 }
 async function search(){
  const q=query.value.normalize('NFKC').trim()
  if(!q||q.length>100){error.value='请输入 1～100 个字的单词或短句';return}
- const rev=++generation,actor=props.userId
+ const rev=++searchGeneration,actor=props.userId
  searching.value=true;error.value='';info.value='';results.value=[]
  try{
   const data=await api('/api/dictionary?'+new URLSearchParams({q,lang:language.value}))
-  if(rev!==generation||actor!==props.userId||!alive)return
+  if(rev!==searchGeneration||actor!==props.userId||!alive)return
   if(!Array.isArray(data.items))throw Error('词典结果格式异常')
   results.value=data.items
   if(!results.value.length)info.value='没有找到可靠词条，可以尝试切换语言'
- }catch(e){if(rev===generation&&alive)error.value=(e as Error).message}
- finally{if(rev===generation&&alive)searching.value=false}
+ }catch(e){if(rev===searchGeneration&&alive)error.value=(e as Error).message}
+ finally{if(rev===searchGeneration&&alive)searching.value=false}
 }
 async function loadSaved(){
- const rev=generation,actor=props.userId
+ const rev=++savedGeneration,actor=props.userId
  loadingSaved.value=true;error.value=''
  try{
   let after:string|null=null,all:Saved[]=[]
   for(let page=0;page<50;page++){
-   const params=new URLSearchParams({limit:'20'})
+   const params=new URLSearchParams({limit:'20',sync:'1'})
    if(after)params.set('after',after)
    const data=await api('/api/homeflow-study/vocabulary?'+params)
-   if(!alive||rev!==generation||actor!==props.userId)return
+   if(!alive||rev!==savedGeneration||actor!==props.userId)return
    if(data.ok!==true||data.scope!=='user'||data.actor_user_id!==actor||
-    !Array.isArray(data.items))throw Error('生词本身份核验失败')
+    !Array.isArray(data.items)||data.items.some((w:Saved)=>!Number.isSafeInteger(w.revision)||w.revision<1))throw Error('生词本身份核验失败')
    all=[...all,...data.items]
    after=typeof data.next_cursor==='string'?data.next_cursor:null
    if(!after)break
   }
-  if(alive&&rev===generation)saved.value=all.filter(w=>w.is_deleted===false)
- }catch(e){if(alive&&rev===generation)error.value=(e as Error).message}
- finally{if(alive&&rev===generation)loadingSaved.value=false}
+  if(after)throw Error('生词本尚未完整加载，请稍后重试')
+  if(alive&&rev===savedGeneration){
+   revisions.clear();for(const w of all)revisions.set(w.language+':'+w.term,w.revision)
+   saved.value=all.filter(w=>w.is_deleted===false)
+  }
+ }catch(e){if(alive&&rev===savedGeneration)error.value=(e as Error).message}
+ finally{if(alive&&rev===savedGeneration)loadingSaved.value=false}
 }
 function key(entry:Entry){return (entry.language==='ja'||entry.language==='en'||
  entry.language==='zh'?entry.language:'auto')+':'+entry.term}
 function already(entry:Entry){return saved.value.some(w=>w.language+':'+w.term===key(entry))}
 async function toggle(entry:Entry){
- if(saving.value)return
+ if(saving.value||loadingSaved.value)return
  const actor=props.userId,rev=generation,k=key(entry),found=already(entry)
  saving.value=true;error.value='';info.value=''
  try{
   const data=await api('/api/homeflow-study/vocabulary',{
    method:'POST',headers:{'content-type':'application/json'},
    body:JSON.stringify(found?
-    {expected_user_id:actor,language:k.split(':')[0],term:entry.term,action:'remove'}:
+    {expected_user_id:actor,language:k.split(':')[0],term:entry.term,action:'remove',expected_revision:revisions.get(k)??0}:
     {expected_user_id:actor,language:k.split(':')[0],term:entry.term,action:'save',
+     expected_revision:revisions.get(k)??0,
      explicit:true,entry:{term:entry.term,reading:entry.reading||'',phonetic:entry.phonetic||'',
       language:entry.language||'auto',en:entry.en||'',zh:entry.zh||'',
       translationJa:entry.translationJa||'',tag:entry.tag||'',example:entry.example||''}})
@@ -73,7 +79,12 @@ async function toggle(entry:Entry){
    data.saved===found)throw Error('收藏结果需要重新确认')
   info.value=found?'已从个人生词本移除':'已保存到个人生词本'
   await loadSaved()
- }catch(e){if(alive&&rev===generation)error.value=(e as Error).message}
+ }catch(e){if(alive&&rev===generation){
+  if((e as Error&{status?:number}).status===409){
+   await loadSaved()
+   if(alive&&rev===generation)error.value='生词已在另一台设备更新，已重新同步。请核对后再操作。'
+  }else error.value=(e as Error).message
+ }}
  finally{if(alive&&rev===generation)saving.value=false}
 }
 function speak(entry:Entry,lang:'ja-JP'|'en-US'|'zh-CN'){
@@ -85,9 +96,9 @@ function speak(entry:Entry,lang:'ja-JP'|'en-US'|'zh-CN'){
  window.speechSynthesis.speak(utterance)
 }
 function switchTab(t:'search'|'saved'){tab.value=t;error.value='';info.value='';if(t==='saved')void loadSaved()}
-watch(()=>props.userId,()=>{generation++;results.value=[];saved.value=[];query.value='';void loadSaved()})
+watch(()=>props.userId,()=>{generation++;searchGeneration++;savedGeneration++;revisions.clear();results.value=[];saved.value=[];query.value='';saving.value=false;searching.value=false;void loadSaved()})
 onMounted(()=>{void loadSaved()})
-onUnmounted(()=>{alive=false;generation++;window.speechSynthesis?.cancel()})
+onUnmounted(()=>{alive=false;generation++;searchGeneration++;savedGeneration++;revisions.clear();window.speechSynthesis?.cancel()})
 </script>
 <template>
  <section class="section-block module-page-section" aria-label="知学词典与个人生词本">
@@ -127,7 +138,7 @@ onUnmounted(()=>{alive=false;generation++;window.speechSynthesis?.cancel()})
       <button class="round-action" type="button" aria-label="日语发音" @click="speak(entry,'ja-JP')"><Languages :size="15"/>日</button>
       <button class="round-action" type="button" aria-label="中文发音" @click="speak(entry,'zh-CN')"><Volume2 :size="15"/>中</button>
       <button class="round-action" type="button" :class="{saved:already(entry)}"
-       :disabled="saving" :aria-label="already(entry)?'取消收藏':'收藏词条'" @click="toggle(entry)">
+       :disabled="saving||loadingSaved" :aria-label="already(entry)?'取消收藏':'收藏词条'" @click="toggle(entry)">
        <Bookmark :size="17"/></button>
      </div>
     </article>

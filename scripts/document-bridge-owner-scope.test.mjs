@@ -17,7 +17,8 @@ const hashHelper=`async function dictionaryAiHash(value:string){
  const d=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))
  return Array.from(d,x=>x.toString(16).padStart(2,'0')).join('')
 }\n`
-const js=ts.transpileModule(hashHelper+src.slice(start,end),{
+const requestSafety=readFileSync(new URL('../worker/request-safety.ts',import.meta.url),'utf8')
+const js=ts.transpileModule(requestSafety+hashHelper+src.slice(start,end),{
  compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}
 }).outputText
 const bridge=(new Function('crypto','exports',js+'\nreturn documentAssistantBridge;'))(globalThis.crypto,{})

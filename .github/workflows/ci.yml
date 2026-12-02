@@ -9,9 +9,13 @@ concurrency:
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -30,12 +34,6 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Cache Tatoeba source exports
-        uses: actions/cache@v4
-        with:
-          path: /tmp/language-sentence-sources
-          key: tatoeba-sentence-exports-v1-${{ runner.os }}
-
       - name: Generate attributed Japanese and English sentence migration
         run: python scripts/generate_language_sentence_seed.py
 
@@ -45,11 +43,29 @@ jobs:
       - name: Generate FE practice question migration
         run: node scripts/generate_fe_practice_bank.mjs
 
-      - name: Run dictionary regression tests
+      # The npm test glob includes the full migrated question-bank execution gate.
+      - name: Run complete regression and question-bank execution tests
         run: npm test
 
       - name: Type-check and build frontend
         run: npm run build
+
+      - name: Install Chromium and WebKit with system dependencies
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Verify mobile layouts and exam recovery in Chromium and WebKit
+        env:
+          BROWSER_ENGINES: chromium,webkit
+        run: npm run test:browser
+
+      - name: Archive browser simulation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-simulation-report
+          path: quality-reports/browser/
+          retention-days: 14
+          if-no-files-found: warn
 
       - name: Validate local D1 migrations
         run: npx wrangler d1 migrations apply it-study-platform-db --local

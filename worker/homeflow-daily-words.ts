@@ -1,5 +1,5 @@
 // Stage E: HomeFlow-scoped daily vocabulary recall. No legacy API or offline queue.
-import {verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
+import {readBoundedText,verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
 type Env={
  DB:D1Database;APP_ENV?:string;HOMEFLOW_STUDY_SSO_ENABLED?:string
  HOMEFLOW_STUDY_DAILY_WORDS_ENABLED?:string;STUDY_PUBLIC_ORIGIN?:string
@@ -34,7 +34,7 @@ async function body(req:Request,url:URL){
   req.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')
   return null
  try{
-  const data=await req.text()
+  const data=await readBoundedText(req,1400*3)
   if(data.length>1400)return null
   const obj=JSON.parse(data) as unknown
   return obj&&typeof obj==='object'&&!Array.isArray(obj)?

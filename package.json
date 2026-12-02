@@ -11,6 +11,7 @@
     "check:local": "bash scripts/check-local.sh",
     "pretest": "node scripts/pretest.mjs",
     "test": "node --test scripts/*.test.mjs",
+    "test:browser": "node scripts/browser-smoke.mjs",
     "prebuild": "node scripts/build-japanese-pitch.mjs"
   },
   "dependencies": {
@@ -21,12 +22,16 @@
     "@cloudflare/workers-types": "^5.20261028.1",
     "@types/node": "^22.10.5",
     "@vitejs/plugin-vue": "^5.2.1",
+    "playwright": "1.62.1",
     "typescript": "~5.7.2",
     "vite": "^6.0.7",
-    "vue-tsc": "^2.2.0",
+    "vue-tsc": "3.3.14",
     "wrangler": "^4.154.0"
   },
   "engines": {
     "node": ">=22 <23"
+  },
+  "overrides": {
+    "ws": "8.23.0"
   }
 }

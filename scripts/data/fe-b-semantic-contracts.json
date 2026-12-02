@@ -1,0 +1,423 @@
+{
+  "fe-ipa-adapt-2023-b-01": {
+    "model": "public_2023_01",
+    "content_sha256": [
+      "bbe74e6bdb76bc18865fe310ba743d8b70a6c30201745ad8e14d392b6ac00ae9"
+    ]
+  },
+  "fe-ipa-adapt-2023-b-02": {
+    "model": "public_2023_02",
+    "content_sha256": [
+      "32add312b27505d2356255aa0cdb905933548d35a41c2005f86e92db3f4289cc"
+    ]
+  },
+  "fe-ipa-adapt-2023-b-03": {
+    "model": "public_2023_03",
+    "content_sha256": [
+      "bef89edbc6d3721e6e6474af8710abd7529115a5a363e5724773f9a2e77e8e0e"
+    ]
+  },
+  "fe-ipa-adapt-2023-b-04": {
+    "model": "public_2023_04",
+    "content_sha256": [
+      "34886775ddb9f083debfa5f07a8337aa8100b126bc4abf0e8381879bc0568dc9"
+    ]
+  },
+  "fe-ipa-adapt-2023-b-05": {
+    "model": "public_2023_05",
+    "content_sha256": [
+      "eae2e600046ad5cf716adcce554beab4f8cb5db9f9842b52689a25334110e1fc"
+    ]
+  },
+  "fe-ipa-adapt-2024-b-01": {
+    "model": "public_2024_01",
+    "content_sha256": [
+      "bf204d5a9052fd645f727839c44a79fac275199f2d5ba210d0a74d43d71dbd43"
+    ]
+  },
+  "fe-ipa-adapt-2024-b-02": {
+    "model": "public_2024_02",
+    "content_sha256": [
+      "435b3779b63a6ca980f31eb9444b611891cc4210d9975ba5a45e783921a15014"
+    ]
+  },
+  "fe-ipa-adapt-2024-b-03": {
+    "model": "public_2024_03",
+    "content_sha256": [
+      "ca6807a6616d45c4bb58ca53fd21f0903099830f1e943ba6faf786a705f1ec2e"
+    ]
+  },
+  "fe-ipa-adapt-2024-b-04": {
+    "model": "public_2024_04",
+    "content_sha256": [
+      "353cb0dee527a1ddfc15efa21f1bd430eece6facd0fba5203d854e67b94d300b"
+    ]
+  },
+  "fe-ipa-adapt-2024-b-05": {
+    "model": "public_2024_05",
+    "content_sha256": [
+      "01ace200b1481e41fe04f123dbe1d88c2f36d034fc0b14f2f2ad49f101db674e"
+    ]
+  },
+  "fe-ipa-adapt-2026-b-01": {
+    "model": "public_2026_01",
+    "content_sha256": [
+      "508ac102eac8a693b8db04fdf083ad1d835f882f666956188576c9ee36f48954"
+    ]
+  },
+  "fe-ipa-adapt-2026-b-02": {
+    "model": "public_2026_02",
+    "content_sha256": [
+      "9a1dde5ea88c7d21556fa220cb62de540117a22901a75bb56cfba1745f374e47"
+    ]
+  },
+  "fe-ipa-adapt-2026-b-03": {
+    "model": "public_2026_03",
+    "content_sha256": [
+      "08cce33737302965b83396bb67bc0e7f5e8fab6655cfd876054961819012dbe8"
+    ]
+  },
+  "fe-ipa-adapt-2026-b-04": {
+    "model": "public_2026_04",
+    "content_sha256": [
+      "5e1cc5569683a07bf8656044fef99eb29bf4bbe46d133ae0aefdc0c49985b5cf"
+    ]
+  },
+  "fe-ipa-adapt-2026-b-05": {
+    "model": "public_2026_05",
+    "content_sha256": [
+      "cbbf812dbda4240e39d1ba3bf4c2f5682c59837e5ab08e50aa62089dd266e319"
+    ]
+  },
+  "fe-ipa-official-2023-b-01": {
+    "model": "public_2023_01",
+    "content_sha256": [
+      "37bd3a6c1fd0b4b9e3f6def3300a8989a9c524125c2d6aed3ae72ef57b21fbab"
+    ]
+  },
+  "fe-ipa-official-2023-b-02": {
+    "model": "public_2023_02",
+    "content_sha256": [
+      "fb7c403b1e6dc96a53eef658bf4fe975af4d6a5cd1794408bc3cc3319d62a875"
+    ]
+  },
+  "fe-ipa-official-2023-b-03": {
+    "model": "public_2023_03",
+    "content_sha256": [
+      "9fc0b1a89f5299a3da04b4f65c2effab5fc220254f914bd388c2365162c07ffc"
+    ]
+  },
+  "fe-ipa-official-2023-b-04": {
+    "model": "public_2023_04",
+    "content_sha256": [
+      "2731e11e61b93599fd100165e662fe847975306e046f400e7e178d49bf79dc06"
+    ]
+  },
+  "fe-ipa-official-2023-b-05": {
+    "model": "public_2023_05",
+    "content_sha256": [
+      "b9964c349f29fa965318de74d69e4c5afbea83a70d8816ceeda44cb8ff8f5684"
+    ]
+  },
+  "fe-ipa-official-2024-b-01": {
+    "model": "public_2024_01",
+    "content_sha256": [
+      "eba1936893fbc4864a8152b3b2a0c3a7a1bbf5cc2b7cf8a001cee2fad1fabc02"
+    ]
+  },
+  "fe-ipa-official-2024-b-02": {
+    "model": "public_2024_02",
+    "content_sha256": [
+      "1e2b7a8fd98f761965101cbf796396dccde5ce3d7bf9c606e679c0cfb8a7e4ee"
+    ]
+  },
+  "fe-ipa-official-2024-b-03": {
+    "model": "public_2024_03",
+    "content_sha256": [
+      "916d9d1af2b1ca2ec279efffde54cf28d987c4fff42d63c82e9849a51609114e"
+    ]
+  },
+  "fe-ipa-official-2024-b-04": {
+    "model": "public_2024_04",
+    "content_sha256": [
+      "d1964db6117193c767025a1e3623d9c66714ce597af69e90f428687e9d2d342b"
+    ]
+  },
+  "fe-ipa-official-2024-b-05": {
+    "model": "public_2024_05",
+    "content_sha256": [
+      "6e43b639991911916c7a922aab23e5a6ca8440a64d4b4cbf972ad6224807c618"
+    ]
+  },
+  "fe-ipa-official-2025-b-01": {
+    "model": "public_2025_01",
+    "content_sha256": [
+      "348fcbe5ae0d783168ef812db8b19e44b98ce8455e7e5e4a6dc2c38bf0c469d2"
+    ]
+  },
+  "fe-ipa-official-2025-b-02": {
+    "model": "public_2025_02",
+    "content_sha256": [
+      "61e77bc4eff67a7cdb409a861321671df6fecf380cf6400e4b6f4a27a14156b1"
+    ]
+  },
+  "fe-ipa-official-2025-b-03": {
+    "model": "public_2025_03",
+    "content_sha256": [
+      "ca5c2a0ba3a94c841c432be7210479598cdc835e598c827d446c011a72d1b8e7"
+    ]
+  },
+  "fe-ipa-official-2025-b-04": {
+    "model": "public_2025_04",
+    "content_sha256": [
+      "4719aaa2c2bedaccc7ed710ea13d8961573dc18ffd824c93b919d293945328cd",
+      "b1543cdc6e66f4f577c1f36c3fc75cfba365f05214bbbd4066a15a418c8a73a3"
+    ]
+  },
+  "fe-ipa-official-2025-b-05": {
+    "model": "public_2025_05",
+    "content_sha256": [
+      "b0d72a52b7c306cc47d066530694db185c0848b445b56c8f0913acce4498bc95"
+    ]
+  },
+  "fe-ipa-official-2026-b-01": {
+    "model": "public_2026_01",
+    "content_sha256": [
+      "0141ee237b68e65b2a08329f649fb035aef415e3ce5fded1a7b6cab5d01ba927"
+    ]
+  },
+  "fe-ipa-official-2026-b-02": {
+    "model": "public_2026_02",
+    "content_sha256": [
+      "f9fde96777906d644860c6479233de6177f16b483943b3c44d24218f55566d36"
+    ]
+  },
+  "fe-ipa-official-2026-b-03": {
+    "model": "public_2026_03",
+    "content_sha256": [
+      "b1fb11cbe61dac84da43f678333101293cf0590fab1adc4d5831b65090ed8a71"
+    ]
+  },
+  "fe-ipa-official-2026-b-04": {
+    "model": "public_2026_04",
+    "content_sha256": [
+      "12506b9687900ef38aacd29d36a098bb2b396dde5fafd7e28f3154e685968653"
+    ]
+  },
+  "fe-ipa-official-2026-b-05": {
+    "model": "public_2026_05",
+    "content_sha256": [
+      "9e69f434f6282f18aad262ca7a1069a665522242b44f2a8fdf5db17423302c49"
+    ]
+  },
+  "fe-ipa-sample-2022-april-b-001": {
+    "model": "sample_april_001",
+    "content_sha256": [
+      "7b842fc43e67850113b4f10838797f7c1c93442ba198344846c36c76a4b287fa"
+    ]
+  },
+  "fe-ipa-sample-2022-april-b-002": {
+    "model": "sample_april_002",
+    "content_sha256": [
+      "09f46cd9f4ca7556ac5d2e0fbd261cba6353fdcf25f466f7c8f26b08eaf8a2a7"
+    ]
+  },
+  "fe-ipa-sample-2022-april-b-003": {
+    "model": "sample_april_003",
+    "content_sha256": [
+      "c5f169341b5e2cc4b13887ca3800f14ac4f628cc1a549c94e22aa782787c72f4"
+    ]
+  },
+  "fe-ipa-sample-2022-april-b-004": {
+    "model": "sample_april_004",
+    "content_sha256": [
+      "b0bf8194006d920822fc28074fd285dbcfb952cd609a8f872721caa8235458b9"
+    ]
+  },
+  "fe-ipa-sample-2022-april-b-005": {
+    "model": "sample_april_005",
+    "content_sha256": [
+      "d6af549dce0cfbd2855c54e198ea8204b8d72e2b0c5bfa42c9c154221637ce16"
+    ]
+  },
+  "fe-ipa-sample-2022-b-001": {
+    "model": "sample_001",
+    "content_sha256": [
+      "669e550754ed2bb51090e928ca465908c8c4eea423edbe3f6a633370e4cf9a8d"
+    ]
+  },
+  "fe-ipa-sample-2022-b-002": {
+    "model": "sample_002",
+    "content_sha256": [
+      "ee9717f28b826b7118d28c69cb0fc46db516b87edf0ae4ceb8fc7730ecb79ea0"
+    ]
+  },
+  "fe-ipa-sample-2022-b-003": {
+    "model": "sample_003",
+    "content_sha256": [
+      "d3975906d41b2af9ef8227b99fc97e9ee3eeb5948061390f84dd0f563c6cf912"
+    ]
+  },
+  "fe-ipa-sample-2022-b-004": {
+    "model": "sample_004",
+    "content_sha256": [
+      "3a5ae4b3ff782ed3fc6d0ceabcf68e972ec8b1c24bff748afbce8167111e787d"
+    ]
+  },
+  "fe-ipa-sample-2022-b-005": {
+    "model": "sample_005",
+    "content_sha256": [
+      "9665208b7c2176d2ba94dd3040cdfea80744def215d712fd6e111ee26693ea51"
+    ]
+  },
+  "fe-ipa-sample-2022-b-006": {
+    "model": "sample_006",
+    "content_sha256": [
+      "20330974033ec7ce5a86489ec9ea748644c163d8f22a3a134286e29ee721c145"
+    ]
+  },
+  "fe-ipa-sample-2022-b-007": {
+    "model": "sample_007",
+    "content_sha256": [
+      "efc968a47b4bde63328ba78ec2fdc0709f1839f1578e4f469acf4890317557d7"
+    ]
+  },
+  "fe-ipa-sample-2022-b-008": {
+    "model": "sample_008",
+    "content_sha256": [
+      "7a292764d169671e81b37c1f335d4b2e1b190d71c81609b993a2c9869908c51f"
+    ]
+  },
+  "fe-ipa-sample-2022-b-009": {
+    "model": "sample_009",
+    "content_sha256": [
+      "c2fc280531b7ec00458e9ec4ae441cae1deda24923be318c11493bca5764ea86"
+    ]
+  },
+  "fe-ipa-sample-2022-b-010": {
+    "model": "sample_010",
+    "content_sha256": [
+      "881f1cfef68d18172245b9689b30f83526c2dd4dc33cc5652b05823dc32935bd"
+    ]
+  },
+  "fe-ipa-sample-2022-b-011": {
+    "model": "sample_011",
+    "content_sha256": [
+      "8edc089e8d583a837e28fe56311e414c20ff56ff3da85a7f4d12a92d6fcdc9dd"
+    ]
+  },
+  "fe-ipa-sample-2022-b-012": {
+    "model": "sample_012",
+    "content_sha256": [
+      "183683ed11f52e1405b56900877973c4a943a4b7891cb815f56f0275e48cf60f"
+    ]
+  },
+  "fe-ipa-sample-2022-b-013": {
+    "model": "sample_013",
+    "content_sha256": [
+      "3b12df7dd11357053694527dcdb0b4ad7f1794f4881b3d47b639073b65161aec"
+    ]
+  },
+  "fe-ipa-sample-2022-b-014": {
+    "model": "sample_014",
+    "content_sha256": [
+      "ba28fff71e1aa0513288f7387c3924a22dffdfcc9dba590d8ed2eef61c4a30cc"
+    ]
+  },
+  "fe-ipa-sample-2022-b-015": {
+    "model": "sample_015",
+    "content_sha256": [
+      "985a451f5c33522ef162bdf52d92e4c62573861731779b06c8e5a790cd076104"
+    ]
+  },
+  "fe-ipa-sample-2022-b-016": {
+    "model": "sample_016",
+    "content_sha256": [
+      "6c099f8e096466fcb668e1aba24eec74bdd75a334f5727d5cc24248fba27d1a2"
+    ]
+  },
+  "fe-original-v2-b-002": {
+    "model": "original_002",
+    "content_sha256": [
+      "db89cce5301a8b17c6a126d344d4de27f1cb14ed3796d52434423a86a6893f5c"
+    ]
+  },
+  "fe-original-v2-b-003": {
+    "model": "original_003",
+    "content_sha256": [
+      "4346032cf39ea7fa5c01ac458a25f43d3ef38777a60c7a326f2e213b696d7816"
+    ]
+  },
+  "fe-original-v2-b-004": {
+    "model": "original_004",
+    "content_sha256": [
+      "67edc5da6e1a620f4eb90943e3e8dc51ddb83073c11abc6528156bb438025f69"
+    ]
+  },
+  "fe-original-v2-b-005": {
+    "model": "original_005",
+    "content_sha256": [
+      "b8b793301684efaa0249f20dcc7af04c3fd586458188bf272d8a662d279cf1b5"
+    ]
+  },
+  "fe-original-v2-b-006": {
+    "model": "original_006",
+    "content_sha256": [
+      "15630adbaa19e718e4b869f36fe4bb740b84a01d8a16e2611ee487c3d0475f77"
+    ]
+  },
+  "fe-original-v2-b-007": {
+    "model": "original_007",
+    "content_sha256": [
+      "fb5858f55e410081a4ec4ed251c1a35885e259c0f3ba3877c1f244dbf360501f"
+    ]
+  },
+  "fe-original-v2-b-008": {
+    "model": "original_008",
+    "content_sha256": [
+      "8a069c19d9bdfa9bd81007d67a640bd0d0aedfa2bdb35e1a3b1d6cdf38bace4d"
+    ]
+  },
+  "fe-original-v2-b-009": {
+    "model": "original_009",
+    "content_sha256": [
+      "1fc9dd76525fd19111e4ef8e4880ee9e390fd5efacc5f928c66668909f63c4d7"
+    ]
+  },
+  "fe-original-v2-b-010": {
+    "model": "original_010",
+    "content_sha256": [
+      "fd01ca1a2d1629b5f068eed7547004cb03ee747646f6b0619c657a9e5bd1be54"
+    ]
+  },
+  "fe-original-v2-b-011": {
+    "model": "original_011",
+    "content_sha256": [
+      "9654ed38a2ed5fcb2bba3ca9438d4f7b49cb25f8161f244fa4e2b0b26be639ac"
+    ]
+  },
+  "fe-original-v2-b-012": {
+    "model": "original_012",
+    "content_sha256": [
+      "2a9cd39ce41d9451a7cb67b8f3bb949b71b542eacf09530de7820368f15c536e"
+    ]
+  },
+  "fe-original-v2-b-013": {
+    "model": "original_013",
+    "content_sha256": [
+      "034c916689799d9a8d1c5c30460729469eeaca6785532d297b34ff5c8510edff"
+    ]
+  },
+  "fe-original-v2-b-014": {
+    "model": "original_014",
+    "content_sha256": [
+      "416a0a88fbb6012a1bd48b65caf2a3e4b04b1f5a3886c91ff0d3d5d47963ba8c"
+    ]
+  },
+  "fe-original-v2-b-015": {
+    "model": "original_015",
+    "content_sha256": [
+      "352b9331a36d4e8ab830d36aa82c71479a8b6271fd3ddd65082ff213a9b22379"
+    ]
+  }
+}

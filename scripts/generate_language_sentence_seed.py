@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Generate 10,000 attributed sentence cards from Tatoeba's public exports."""
-import csv, hashlib, io, json, os, re, tarfile, tempfile, time, urllib.error, urllib.request
+"""Build 10,000 attributed sentence cards offline from a committed source snapshot."""
+import argparse, csv, hashlib, io, json, os, re, tarfile, tempfile, time, urllib.error, urllib.request
+from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
@@ -883,10 +884,11 @@ def expansion(hits, kind, lang=None):
         if len(output)>=8: break
     return output
 
-def main():
+def select_live_snapshot_candidate(source_cache=CACHE):
+    """Explicit maintenance only: select a candidate from the supplied public exports."""
     validate_annotation_rules()
-    sentence_archive=download(SENTENCES_URL,CACHE/"sentences.tar.bz2")
-    links_archive=download(LINKS_URL,CACHE/"links.tar.bz2")
+    sentence_archive=download(SENTENCES_URL,source_cache/"sentences.tar.bz2")
+    links_archive=download(LINKS_URL,source_cache/"links.tar.bz2")
     sentences,chinese={},{}
     archive,rows=rows_in_tar(sentence_archive,"sentences.csv",SENTENCES_URL)
     try:
@@ -899,20 +901,25 @@ def main():
     finally: archive.close()
     print("Loaded Tatoeba Japanese/English and Chinese sentences:",len(sentences),len(chinese))
     translations={}
+    translation_ids={}
     archive,rows=rows_in_tar(links_archive,"links.csv",LINKS_URL)
     try:
         for row in rows:
             if len(row)<2: continue
             left,right=row[0],row[1]
-            if left in chinese and right in sentences: translations.setdefault(right,chinese[left])
-            elif right in chinese and left in sentences: translations.setdefault(left,chinese[right])
+            if left in chinese and right in sentences and right not in translations:
+                translations[right] = chinese[left]
+                translation_ids[right] = left
+            elif right in chinese and left in sentences and left not in translations:
+                translations[left] = chinese[right]
+                translation_ids[left] = right
     finally: archive.close()
     print("Source sentences with direct Chinese translations:",len(translations))
     # Build the linked example index while both source archives are already
     # in memory. This avoids an extra download, a second archive scan, D1 reads,
     # or any AI-generated/unsourced translations.
-    from lexicon_example_matching import write_source_linked_examples
-    write_source_linked_examples(sentences, translations)
+    from lexicon_example_matching import choose_source_linked_examples, load_licensed_headwords
+    examples = choose_source_linked_examples(sentences, translations, load_licensed_headwords())
     cards=[]
     for lang in ("ja","en"):
         candidates=[]; seen=set()
@@ -945,22 +952,78 @@ def main():
         if len(chosen)!=5000:
             raise RuntimeError("Need 5,000 distinct Tatoeba sentences with Chinese translations for "+lang+", got "+str(len(chosen)))
         for (sid,sentence,translation),category in chosen:
-            hits=make_hits(sentence,lang)
-            card_id=lang+"-sentence-"+hashlib.sha1((lang+":"+sid).encode()).hexdigest()[:16]
-            cards.append({"id":card_id,"language":lang,"category":category,"term":sentence,"reading":"",
-              "meaning_zh":translation,"explanation":"句子与中文示意来自 Tatoeba 社区贡献内容；高亮为辅助学习标注，请结合上下文理解。",
-              "example":"","example_meaning_zh":"","example_source_url":"",
-              "source_url":"https://tatoeba.org/en/sentences/show/"+sid,"source_type":"licensed","content_type":"sentence",
-              "highlight_json":json.dumps(hits,ensure_ascii=False,separators=(",",":")),
-              "vocabulary_expansion_json":json.dumps(expansion(hits,"vocabulary",lang),ensure_ascii=False,separators=(",",":")),
-              "grammar_expansion_json":json.dumps(expansion(hits,"grammar",lang),ensure_ascii=False,separators=(",",":"))})
+            cards.append({"id": lang + "-sentence-" + hashlib.sha1((lang+":"+sid).encode()).hexdigest()[:16],
+                          "language": lang, "category": category, "sentence_id": sid,
+                          "text": sentence, "translation_text": translation,
+                          "translation_sentence_ids": [translation_ids[sid]],
+                          "source_verification": "archive-exact", "link_verification": "direct-link-verified"})
+    from freeze_tatoeba_snapshot import file_hash, source_pair
+    from tatoeba_snapshot import LICENSE
+    frozen_examples = {"ja": {}, "en": {}}
+    for lang, entries in examples["languages"].items():
+        for term, example in entries.items():
+            pair = source_pair(lang, example["example"], example["example_meaning_zh"], example["example_source_url"])
+            pair.update({"translation_sentence_ids": [translation_ids[pair["sentence_id"]]],
+                         "source_verification": "archive-exact", "link_verification": "direct-link-verified"})
+            frozen_examples[lang][term] = pair
+    return {"schema_version": 1, "license": LICENSE,
+            "captured_at": datetime.now(timezone.utc).isoformat(),
+            "source_version": "explicit-upstream-reselection",
+            "archives": [{"url": url, "sha256": file_hash(path), "bytes": path.stat().st_size}
+                         for url,path in ((SENTENCES_URL,sentence_archive),(LINKS_URL,links_archive))],
+            "cards": cards, "lexicon_examples": frozen_examples}
+
+
+def annotate_frozen_cards(records):
+    """Annotate the reviewed selection without changing sentence IDs or text."""
+    cards = []
+    for record in records:
+        lang, sentence = record["language"], record["text"]
+        hits = make_hits(sentence, lang)
+        cards.append({"id":record["id"],"language":lang,"category":record["category"],"term":sentence,"reading":"",
+          "meaning_zh":record["translation_text"],"explanation":"句子与中文示意来自 Tatoeba 社区贡献内容；高亮为辅助学习标注，请结合上下文理解。",
+          "example":"","example_meaning_zh":"","example_source_url":"",
+          "source_url":"https://tatoeba.org/en/sentences/show/"+record["sentence_id"],"source_type":"licensed","content_type":"sentence",
+          "highlight_json":json.dumps(hits,ensure_ascii=False,separators=(",",":")),
+          "vocabulary_expansion_json":json.dumps(expansion(hits,"vocabulary",lang),ensure_ascii=False,separators=(",",":")),
+          "grammar_expansion_json":json.dumps(expansion(hits,"grammar",lang),ensure_ascii=False,separators=(",",":"))})
+    return cards
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh-snapshot-output", type=Path,
+                        help="Explicitly reselect from upstream exports into a NEW candidate directory; never activate or deploy it")
+    parser.add_argument("--source-cache-dir", type=Path,
+                        help="Public export cache for explicit refresh only; use a new directory to fetch a later export")
+    args = parser.parse_args()
+    from tatoeba_snapshot import DEFAULT_MANIFEST, load_snapshot, write_snapshot, write_frozen_examples, write_immutable_fixture
+    if args.refresh_snapshot_output:
+        if (args.refresh_snapshot_output / "manifest.json").exists():
+            parser.error("Candidate directory already has a manifest; refusing to replace it")
+        candidate = select_live_snapshot_candidate(args.source_cache_dir or CACHE)
+        manifest = write_snapshot(candidate, args.refresh_snapshot_output)
+        current, _ = load_snapshot(DEFAULT_MANIFEST)
+        old_ids = {row["id"] for row in current["cards"]}
+        new_ids = {row["id"] for row in candidate["cards"]}
+        print(json.dumps({"candidate": str(args.refresh_snapshot_output), "sha256": manifest["sha256"],
+                          "added_ids": sorted(new_ids - old_ids), "removed_ids": sorted(old_ids - new_ids)}, ensure_ascii=False))
+        print("Review candidate source pairs and ID changes. Existing snapshot, migrations, and production were not changed.")
+        return
+    if args.source_cache_dir:
+        parser.error("--source-cache-dir is only valid with --refresh-snapshot-output")
+    validate_annotation_rules()
+    snapshot, snapshot_manifest = load_snapshot()
+    cards = annotate_frozen_cards(snapshot["cards"])
+    write_frozen_examples(snapshot, snapshot_manifest, ROOT / "scripts/.generated/lexicon-source-examples.json")
     if len({item["id"] for item in cards})!=10000: raise RuntimeError("Duplicate sentence IDs")
+    print("Using hash-verified frozen public sources (offline):", snapshot_manifest["sha256"])
     # Public licensed learning content is generated at build time and served as
     # immutable, fingerprinted static assets. Viewing or changing the lesson
     # language must never read 5,000 rows from a user's D1 allowance.
     static_root = ROOT / "public/language-cards"
     static_root.mkdir(parents=True, exist_ok=True)
-    manifest = {"version": 1}
+    manifest = {"version": 1, "source_snapshot_sha256": snapshot_manifest["sha256"]}
     for language in ("ja", "en"):
         language_cards = [item for item in cards if item["language"] == language]
         if len(language_cards) != 5000:
@@ -985,7 +1048,7 @@ def main():
         # Each batch is a separate SQL statement to stay below D1's statement-size limit.
         batch = values[start:start+5]
         lines.append(insert_prefix+"\n"+",\n".join(batch)+";")
-    OUT.write_text("\n".join(lines)+"\n",encoding="utf-8")
+    write_immutable_fixture(OUT, "\n".join(lines)+"\n")
     # 0081 may already have been applied in production before annotation fixes were made.
     # A new versioned migration is therefore required: INSERT OR IGNORE cannot repair
     # existing rows. 0082 refreshes the three annotation columns for every stable card ID.
@@ -997,8 +1060,8 @@ def main():
             ", grammar_expansion_json = " + sql(item["grammar_expansion_json"]) +
             " WHERE id = " + sql(item["id"]) + " AND content_type = 'sentence';"
         )
-    OUT_REFRESH.write_text("\n".join(refresh)+"\n",encoding="utf-8")
-    OUT_REFRESH_LATEST.write_text("\n".join(refresh)+"\n",encoding="utf-8")
+    write_immutable_fixture(OUT_REFRESH, "\n".join(refresh)+"\n")
+    write_immutable_fixture(OUT_REFRESH_LATEST, "\n".join(refresh)+"\n")
     # Refresh existing sentence annotations in place on production. This does not
     # delete/reinsert cards, so spaced-repetition and mastery records are preserved.
     # Only matching IDs are changed; newly eligible sentences are NOT inserted.
@@ -1006,7 +1069,7 @@ def main():
         "-- In-place repair of existing Tatoeba sentence annotations.",
         "-- Only update annotation columns; personal study history stays untouched.",
     ] + refresh[1:]
-    OUT_PRECISION_REFRESH.write_text("\n".join(precision)+"\n", encoding="utf-8")
+    write_immutable_fixture(OUT_PRECISION_REFRESH, "\n".join(precision)+"\n")
 
     # Existing IDs must be updated in place. A delete/re-insert destroys
     # language_card_reviews through ON DELETE CASCADE even when mastery is restored.
@@ -1021,7 +1084,7 @@ def main():
     for start in range(0, len(values), 5):
         batch = values[start:start+5]
         rebuild.append(upsert_prefix + "\n" + ",\n".join(batch) + " ON CONFLICT(id) DO UPDATE SET " + upsert_columns + ";")
-    OUT_REBUILD.write_text("\n".join(rebuild) + "\n", encoding="utf-8")
+    write_immutable_fixture(OUT_REBUILD, "\n".join(rebuild) + "\n")
 
     # Whole-corpus quality summary: every accepted card must have concrete, non-overlapping
     # source spans and non-placeholder explanations. Fail closed if any generic filler leaks in.

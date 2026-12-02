@@ -20,12 +20,15 @@ FIELDS = (
 SOURCE_EXAMPLES = ROOT / "scripts/.generated/lexicon-source-examples.json"
 
 def read_attested_examples():
-    # The source generator writes this in CI from the same Tatoeba export.
-    # Standalone local builds can use the original pinned data without it.
-    if not SOURCE_EXAMPLES.exists():
-        print("No locally generated Tatoeba headword index; keeping original examples")
-        return {"ja": {}, "en": {}}
-    payload = json.loads(SOURCE_EXAMPLES.read_text(encoding="utf-8"))
+    # Standalone and CI builds use the same committed, hash-checked source
+    # snapshot. A missing cache must never silently drop bilingual examples.
+    from tatoeba_snapshot import load_snapshot, example_index
+    snapshot, manifest = load_snapshot()
+    payload = example_index(snapshot, manifest)
+    if SOURCE_EXAMPLES.exists():
+        cached = json.loads(SOURCE_EXAMPLES.read_text(encoding="utf-8"))
+        if cached != payload:
+            raise ValueError("Stale Tatoeba example index; regenerate from the committed snapshot")
     if payload.get("version") != 1 or not isinstance(payload.get("languages"), dict):
         raise ValueError("Invalid Tatoeba example index version")
     from lexicon_example_matching import find_exact_headword_matches, compile_headword_patterns
@@ -94,6 +97,7 @@ def main():
                     "example": example["example"],
                     "example_meaning_zh": example["example_meaning_zh"],
                     "example_source_url": example["example_source_url"],
+                    "example_translation_source_urls": example["example_translation_source_urls"],
                     # Source proves the text and direct translation pairing,
                     # never an independently reviewed dictionary sense.
                     "example_provenance": example["example_provenance"],
@@ -111,7 +115,10 @@ def main():
             raise ValueError("Curated entry lacks bilingual explanation or example: " + str(row.get("id")))
         grouped[row["language"]].append(row)
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    manifest = {"version": 1, "sources": ["ECDICT (MIT)", "OpenJLPT / Tomoshi (CC BY-SA 4.0)", "original reviewed entries"]}
+    from tatoeba_snapshot import load_snapshot
+    _, source_manifest = load_snapshot()
+    manifest = {"version": 1, "source_snapshot_sha256": source_manifest["sha256"],
+                "sources": ["ECDICT (MIT)", "OpenJLPT / Tomoshi (CC BY-SA 4.0)", "original reviewed entries"]}
     for language, words in grouped.items():
         terms = set()
         for word in words:

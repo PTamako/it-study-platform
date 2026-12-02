@@ -43,3 +43,30 @@ test('mock snapshots remain resumable without answer keys before grading', () =>
   for (const question of before.questions) delete question.answer
   assert.deepEqual(parseMockSnapshot(before), before)
 })
+
+test('corrupt options, impossible selections and mismatched section metadata cannot resume', () => {
+  for (const corrupt of [
+    s => { s.questions[0].options = [null, { id: 'b', text: 'no' }] },
+    s => { s.questions[0].options[1].id = 'a' },
+    s => { s.questions[0].options[1].text = '' },
+    s => { s.questions[0].prompt = '   ' },
+    s => { s.questions[0].id = '' },
+    s => { s.answers['exam-sg-0'] = 'unknown' },
+    s => { s.started_at = -1; s.deadline = -1 + 120 * 60000 },
+  ]) {
+    const snapshot = mk()
+    corrupt(snapshot)
+    assert.equal(parseMockSnapshot(snapshot), null)
+  }
+  const mixed = mk('exam-fe', 'A')
+  mixed.questions[0].exam_section = 'B'
+  assert.equal(parseMockSnapshot(mixed), null)
+  const blank = mk()
+  blank.answers['exam-sg-0'] = ''
+  assert.deepEqual(parseMockSnapshot(blank), blank, 'unanswered questions remain resumable')
+  const balanced = mk()
+  balanced.questions.forEach((q, i) => { q.exam_section = i < 48 ? 'A' : 'B' })
+  assert.deepEqual(parseMockSnapshot(balanced), balanced)
+  balanced.questions[59].exam_section = 'A'
+  assert.equal(parseMockSnapshot(balanced), null, 'SG section counts must remain 48 A and 12 B')
+})

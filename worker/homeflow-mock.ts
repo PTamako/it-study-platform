@@ -1,7 +1,7 @@
 // Stage E: independent per-HomeFlow-person official-style SG/FE mock exams.
 // Original single-user /api/mock-exam-questions and /api/mock-exam/submit are
 // untouched; this handler never grants that legacy auth.
-import {verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
+import {BodyTooLargeError,readBoundedText,verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
 
 type Env={DB:D1Database;APP_ENV?:string;HOMEFLOW_STUDY_SSO_ENABLED?:string;
  HOMEFLOW_STUDY_EXAMS_ENABLED?:string;HOMEFLOW_STUDY_MOCK_ENABLED?:string;
@@ -119,12 +119,12 @@ async function submit(req:Request,env:Env,url:URL,actor:Actor){
   return json({code:'BAD_ORIGIN_OR_BODY'},403)
  let v:Record<string,unknown>
  try{
-  const text=await req.text()
+  const text=await readBoundedText(req,32000*3)
   if(text.length>32000)return json({code:'MOCK_PAYLOAD_TOO_LARGE'},413)
   const obj=JSON.parse(text)
   if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error('bad')
   v=obj as Record<string,unknown>
- }catch{return json({code:'INVALID_MOCK_BODY'},400)}
+ }catch(error){return error instanceof BodyTooLargeError?json({code:'MOCK_PAYLOAD_TOO_LARGE'},413):json({code:'INVALID_MOCK_BODY'},400)}
  // A stale PWA request queued under another HomeFlow user must NEVER be
  // attributed to whichever user happened to sign in before it was retried.
  // The actor still comes exclusively from the verified HttpOnly session.

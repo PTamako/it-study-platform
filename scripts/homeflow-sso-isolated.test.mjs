@@ -11,8 +11,10 @@ if(!globalThis.crypto)globalThis.crypto=webcrypto
 const dir=mkdtempSync(join(tmpdir(),'study-homeflow-sso-'))
 const source=readFileSync(new URL('../worker/homeflow-identity.ts',import.meta.url),'utf8')
  .replace("from './auth'","from './auth.mts'")
+ .replace("from './request-safety'","from './request-safety.mts'")
 writeFileSync(join(dir,'homeflow-identity.mts'),source)
 writeFileSync(join(dir,'auth.mts'),readFileSync(new URL('../worker/auth.ts',import.meta.url),'utf8'))
+writeFileSync(join(dir,'request-safety.mts'),readFileSync(new URL('../worker/request-safety.ts',import.meta.url),'utf8'))
 writeFileSync(join(dir,'homeflow-vocabulary.mts'),
  readFileSync(new URL('../worker/homeflow-vocabulary.ts',import.meta.url),'utf8')
   .replace("from './homeflow-identity'","from './homeflow-identity.mts'"))
@@ -34,7 +36,7 @@ writeFileSync(join(dir,'homeflow-mock.mts'),
 writeFileSync(join(dir,'homeflow-mock-receipts.mts'),
  readFileSync(new URL('../worker/homeflow-mock-receipts.ts',import.meta.url),'utf8')
   .replace("from './homeflow-identity'","from './homeflow-identity.mts'"))
-const {homeflowStudyIdentity,homeflowStudyReady}=
+const {homeflowStudyIdentity,homeflowStudyReady,verifiedStudyActor}=
  await import(pathToFileURL(join(dir,'homeflow-identity.mts')))
 const {homeflowVocabulary}=
  await import(pathToFileURL(join(dir,'homeflow-vocabulary.mts')))
@@ -76,6 +78,7 @@ const legacyCookie=encoded+'.'+createHmac('sha256',legacySecret).update(encoded)
 function sqliteEnv(){
  const raw=new DatabaseSync(':memory:')
  raw.exec('PRAGMA foreign_keys=ON;')
+ raw.exec(readFileSync(new URL('../migrations/0081_auth_login_rate_limits.sql',import.meta.url),'utf8'))
  raw.exec(readFileSync(new URL('../migrations/0180_homeflow_identity_isolation.sql',import.meta.url),'utf8'))
  raw.exec(readFileSync(new URL('../migrations/0181_homeflow_user_vocabulary.sql',import.meta.url),'utf8'))
  raw.exec(readFileSync(new URL('../migrations/0190_homeflow_personal_sentence_cards.sql',import.meta.url),'utf8'))
@@ -175,6 +178,7 @@ function sqliteEnv(){
  lr.run('ja-sentence-001',3,0,'2026-11-18 00:00:00','2026-11-12 00:00:00','again','hard')
  lr.run('en-sentence-001',2,2,'2026-11-20 00:00:00','2026-11-12 00:00:00','remembered','remembered')
  raw.exec("CREATE TABLE saved_vocabulary_entries_v2(language TEXT,term TEXT,entry_json TEXT,saved_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(language,term));")
+ raw.exec(readFileSync(new URL('../migrations/0228_vocabulary_optimistic_revisions.sql',import.meta.url),'utf8'))
  raw.exec("CREATE TABLE daily_task_completions(task_id TEXT NOT NULL,study_date TEXT NOT NULL,completed INTEGER NOT NULL DEFAULT 0,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(task_id,study_date));")
  raw.prepare("INSERT INTO daily_task_completions(task_id,study_date,completed) VALUES(?,?,?)")
   .run('daily-grammar','2026-11-13',1)
@@ -462,21 +466,23 @@ test('Stage E new vocabulary is per-actor; owner adopts old terms but member sta
   assert.equal(read.status,200)
   assert.equal((await read.json()).items.length,0,"member never inherits original owner's vocabulary")
   assert.equal((await scoped(memberCookie,'/legacy/adopt','POST',{confirm:true})).status,403)
-  const save=async(cookie,meaning)=>scoped(cookie,'','POST',{
+  const save=async(cookie,meaning,expected_revision=0)=>scoped(cookie,'','POST',{
    language:'ja',term:'報告',action:'save',explicit:true,
-   entry:{term:'報告',zh:meaning}
+   expected_revision,entry:{term:'報告',zh:meaning}
   })
   assert.equal((await save(memberCookie,'报告（成员）')).status,200)
   assert.equal((await save(memberCookie,'报告（成员）')).status,200)
   let memberItems=(await (await scoped(memberCookie)).json()).items
   assert.equal(memberItems.length,1)
   assert.equal(memberItems[0].entry.zh,'报告（成员）')
-  assert.equal((await save(ownerCookie,'报告（管理员）')).status,200)
+  const ownerRevision=(await (await scoped(ownerCookie)).json()).items[0].revision
+  assert.equal(ownerRevision,1)
+  assert.equal((await save(ownerCookie,'报告（管理员）',ownerRevision)).status,200)
   const ownerItems=(await (await scoped(ownerCookie)).json()).items
   assert.equal(ownerItems[0].entry.zh,'报告（管理员）')
   memberItems=(await (await scoped(memberCookie)).json()).items
   assert.equal(memberItems[0].entry.zh,'报告（成员）','duplicate term must not overwrite spouse')
-  const remove=()=>scoped(memberCookie,'','POST',{language:'ja',term:'報告',action:'remove'})
+  const remove=()=>scoped(memberCookie,'','POST',{language:'ja',term:'報告',action:'remove',expected_revision:memberItems[0].revision})
   assert.equal((await remove()).status,200)
   assert.equal((await remove()).status,200)
   assert.equal((await (await scoped(memberCookie)).json()).items.length,0)
@@ -1883,4 +1889,147 @@ test('Stage E HomeFlow vocabulary original actor fence rejects stale spouse and 
   assert.equal((await send(memberToken,'',{...item,expected_user_id:member})).status,401)
   assert.equal(count('homeflow_vocabulary_events'),2)
  }finally{f.raw.close()}
+})
+
+test('SSO complete rejects a deceptive oversized stream before reading it in full',async()=>{
+ const f=sqliteEnv()
+ try{
+  let pulls=0,cancelled=false
+  const body=new ReadableStream({
+   pull(controller){pulls++;controller.enqueue(new TextEncoder().encode('x'.repeat(4096)));if(pulls===100)controller.close()},
+   cancel(){cancelled=true}
+  })
+  const response=await homeflowStudyIdentity(new Request(app+'/api/homeflow-sso/complete',{
+   method:'POST',headers:{origin:app,'content-type':'application/json','content-length':'1'},body,duplex:'half'}),f.env)
+  assert.equal(response.status,403)
+  assert.equal(cancelled,true)
+  assert.ok(pulls<=2)
+  assert.equal(f.raw.prepare('SELECT COUNT(*) n FROM homeflow_identity_sessions').get().n,0)
+ }finally{f.raw.close()}
+})
+test('malformed token or live introspection responses never escape the authentication boundary',async()=>{
+ const f=sqliteEnv()
+ try{
+  const liveFetch=f.env.HOMEFLOW_STUDY_SERVICE.fetch
+  const flow=await f.begin(true);await f.callback(flow)
+  f.env.HOMEFLOW_STUDY_SERVICE.fetch=async()=>Response.json(null)
+  const rejected=await f.finish(flow,{legacy:true})
+  assert.equal(rejected.status,403)
+  assert.equal((await rejected.json()).code,'UNVERIFIED_IDENTITY')
+  assert.equal(f.raw.prepare('SELECT status FROM homeflow_oauth_pending').get().status,'failed')
+  f.env.HOMEFLOW_STUDY_SERVICE.fetch=liveFetch
+  const next=await f.begin(true);await f.callback(next)
+  const accepted=await f.finish(next,{legacy:true})
+  assert.equal(accepted.status,200)
+  const cookie=accepted.headers.get('set-cookie').split(';')[0]
+  for(const raw of ['null','[]','invalid','x'.repeat(20000)]){
+   f.env.HOMEFLOW_STUDY_SERVICE.fetch=async()=>new Response(raw)
+   const req=new Request(app+'/api/homeflow-sso/me',{headers:{cookie}})
+   assert.equal(await verifiedStudyActor(req,f.env),null)
+   assert.equal((await homeflowStudyIdentity(req,f.env)).status,401)
+  }
+ }finally{f.raw.close()}
+})
+test('asynchronous identity database failures return a controlled unavailable response',async()=>{
+ const f=sqliteEnv()
+ try{
+  f.env.DB={prepare(){throw Error('storage temporarily unavailable')}}
+  const response=await f.call('start','POST')
+  assert.equal(response.status,503)
+  assert.equal((await response.json()).code,'SSO_RATE_LIMIT_UNAVAILABLE')
+ }finally{f.raw.close()}
+})
+test('public SSO start admits twenty retries per five minute client bucket and stores no raw IP',async()=>{
+ const f=sqliteEnv()
+ try{
+  const request=()=>new Request(app+'/api/homeflow-sso/start',{
+   method:'POST',headers:{origin:app,'cf-connecting-ip':'192.0.2.73'}})
+  const responses=await Promise.all(Array.from({length:30},()=>homeflowStudyIdentity(request(),f.env)))
+  assert.equal(responses.filter(r=>r.status===200).length,20)
+  assert.equal(responses.filter(r=>r.status===429).length,10)
+  const limited=responses.find(r=>r.status===429)
+  assert.ok(Number(limited.headers.get('retry-after'))>0)
+  assert.ok(Number(limited.headers.get('retry-after'))<=300)
+  assert.equal(f.raw.prepare('SELECT COUNT(*) n FROM homeflow_oauth_pending').get().n,20)
+  const bucket=f.raw.prepare('SELECT bucket_key,failures FROM auth_login_rate_limits').get()
+  assert.equal(bucket.failures,21)
+  assert.match(bucket.bucket_key,/^sso-start:/)
+  assert.equal(bucket.bucket_key.includes('192.0.2.73'),false)
+  assert.equal(f.raw.prepare('SELECT COUNT(*) n FROM homeflow_identity_sessions').get().n,0)
+ }finally{f.raw.close()}
+})
+test('SSO start only prunes expired temporary proofs and preserves current proof and personal data',async()=>{
+ const f=sqliteEnv()
+ try{
+  await f.begin()
+  f.raw.prepare('UPDATE homeflow_oauth_pending SET expires_at=?').run(Date.now()-1)
+  const oldPending=f.raw.prepare('SELECT state_hash FROM homeflow_oauth_pending').get().state_hash
+  const privateBefore=f.raw.prepare('SELECT * FROM saved_vocabulary_entries_v2').all()
+  const request=ip=>new Request(app+'/api/homeflow-sso/start',{
+   method:'POST',headers:{origin:app,'cf-connecting-ip':ip}})
+  assert.equal((await homeflowStudyIdentity(request('192.0.2.74'),f.env)).status,200)
+  assert.equal(f.raw.prepare('SELECT COUNT(*) n FROM homeflow_oauth_pending WHERE state_hash=?').get(oldPending).n,0)
+  assert.equal((await homeflowStudyIdentity(request('192.0.2.75'),f.env)).status,200)
+  assert.equal(f.raw.prepare('SELECT COUNT(*) n FROM homeflow_oauth_pending').get().n,2)
+  assert.deepEqual(f.raw.prepare('SELECT * FROM saved_vocabulary_entries_v2').all(),privateBefore)
+ }finally{f.raw.close()}
+})
+
+test('scoped vocabulary CAS rejects concurrent device edits and preserves actor isolation and audit receipts',async()=>{
+ const f=sqliteEnv()
+ try{
+  const {ownerToken,memberToken}=await linkedDailyPair(f)
+  f.env.HOMEFLOW_STUDY_VOCAB_ENABLED='true'
+  const send=(cookie,body)=>homeflowVocabulary(new Request(app+'/api/homeflow-study/vocabulary',{
+   method:'POST',headers:{Origin:app,'Content-Type':'application/json',Cookie:'__Host-study_hf='+cookie},
+   body:JSON.stringify({...body,expected_user_id:f.homeflowActors.get(cookie)})}),f.env)
+  const payload=(zh,expected_revision)=>({language:'ja',term:'共同',action:'save',explicit:true,
+   entry:{term:'共同',zh},expected_revision})
+  assert.equal((await send(memberToken,payload('初始',0))).status,200)
+  const edits=await Promise.all([send(memberToken,payload('手机修改',1)),send(memberToken,payload('平板旧修改',1))])
+  assert.deepEqual(edits.map(x=>x.status).sort(),[200,409])
+  const row=f.raw.prepare('SELECT * FROM homeflow_saved_vocabulary WHERE homeflow_user_id=? AND term=?').get(member,'共同')
+  assert.equal(row.revision,2)
+  assert.equal(JSON.parse(row.entry_json).zh,'手机修改')
+  const replay=await send(memberToken,payload('手机修改',1))
+  assert.equal(replay.status,200)
+  assert.equal((await replay.json()).replayed,true)
+  assert.equal(f.raw.prepare('SELECT COUNT(*) n FROM homeflow_vocabulary_events WHERE actor_user_id=?').get(member).n,2)
+  assert.equal((await send(ownerToken,payload('管理员独立释义',0))).status,200)
+  assert.equal(f.raw.prepare('SELECT revision FROM homeflow_saved_vocabulary WHERE homeflow_user_id=? AND term=?').get(owner,'共同').revision,1)
+  assert.equal(JSON.parse(f.raw.prepare('SELECT entry_json FROM homeflow_saved_vocabulary WHERE homeflow_user_id=? AND term=?').get(member,'共同').entry_json).zh,'手机修改')
+ }finally{f.raw.close()}
+})
+
+test('scoped vocabulary same-millisecond ABA and legacy retries cannot remove or resurrect newer state',async()=>{
+ const f=sqliteEnv(),originalNow=Date.now
+ try{
+  const {memberToken}=await linkedDailyPair(f)
+  f.env.HOMEFLOW_STUDY_VOCAB_ENABLED='true'
+  const now=Date.now();Date.now=()=>now
+  const send=body=>homeflowVocabulary(new Request(app+'/api/homeflow-study/vocabulary',{
+   method:'POST',headers:{Origin:app,'Content-Type':'application/json',Cookie:'__Host-study_hf='+memberToken},
+   body:JSON.stringify({...body,expected_user_id:member})}),f.env)
+  const save=(zh,expected_revision)=>send({language:'ja',term:'競合',action:'save',explicit:true,
+   entry:{term:'競合',zh},...(expected_revision===undefined?{}:{expected_revision})})
+  assert.equal((await save('A',0)).status,200)
+  assert.equal((await save('B',1)).status,200)
+  assert.equal((await save('A',2)).status,200)
+  const select=()=>f.raw.prepare('SELECT * FROM homeflow_saved_vocabulary WHERE homeflow_user_id=? AND term=?').get(member,'競合')
+  assert.equal(select().revision,3)
+  const remove=revision=>send({language:'ja',term:'競合',action:'remove',expected_revision:revision})
+  assert.equal((await remove(1)).status,409,'same content after ABA does not authorize an old delete')
+  assert.equal(select().is_deleted,0)
+  assert.equal((await remove(3)).status,200)
+  assert.equal(select().revision,4)
+  assert.equal(select().is_deleted,1)
+  assert.equal((await save('A',2)).status,409)
+  const oldClient=await save('A')
+  assert.equal(oldClient.status,409)
+  assert.equal((await oldClient.json()).code,'VOCABULARY_REFRESH_REQUIRED')
+  assert.equal(select().is_deleted,1)
+  assert.equal((await save('用户确认恢复',4)).status,200)
+  assert.equal(select().revision,5)
+  assert.equal(f.raw.prepare('SELECT COUNT(*) n FROM homeflow_vocabulary_events WHERE actor_user_id=?').get(member).n,5)
+ }finally{Date.now=originalNow;f.raw.close()}
 })

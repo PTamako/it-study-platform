@@ -19,24 +19,28 @@ function bodyOf(init?:RequestInit):Dict|null{
 }
 export function createClassicStudyFetch(actorId:Actor){
  const versions=new Map<string,number>()
- const checked=async(response:Response,actor:string)=>{
+ let sessionGeneration=0
+ const current=(actor:string,generation:number)=>actorId()===actor&&sessionGeneration===generation
+ const checked=async(response:Response,actor:string,generation:number)=>{
   // A stale PWA promise cannot update a new actor's original UI refs.
-  if(actorId()!==actor)return err('ACCOUNT_CHANGED',409)
+  if(!current(actor,generation))return err('ACCOUNT_CHANGED',409)
   return response
  }
- const verified=async(response:Response,actor:string)=>{
-  if(actorId()!==actor)return err('ACCOUNT_CHANGED',409)
+ const verified=async(response:Response,actor:string,generation:number)=>{
+  if(!current(actor,generation))return err('ACCOUNT_CHANGED',409)
   if(!response.ok)return response
   const payload=await response.clone().json().catch(()=>null) as Dict|null
+  if(!current(actor,generation))return err('ACCOUNT_CHANGED',409)
   if(payload&&(payload.scope&&payload.scope!=='user'||
     payload.actor_user_id&&payload.actor_user_id!==actor))
    return err('ACTOR_RESPONSE_MISMATCH',409)
   return response
  }
- const oldToNew=async(url:URL,init:RequestInit|undefined,actor:string):Promise<Response>=>{
+ const oldToNew=async(url:URL,init:RequestInit|undefined,actor:string,generation:number):Promise<Response>=>{
   // Freeze the ORIGINAL actor into every actor-specific network request.
   // A cookie switch between queued operations can never re-attribute writes.
   const api=async(path:string,options?:RequestInit)=>{
+   if(!current(actor,generation))return err('ACCOUNT_CHANGED',409)
    const headers=new Headers(options?.headers)
    headers.set('x-zhixue-expected-actor',actor)
    return globalThis.fetch(path,{...options,headers,
@@ -47,28 +51,28 @@ export function createClassicStudyFetch(actorId:Actor){
   const path=url.pathname,method=(init?.method||'GET').toUpperCase()
   if(path.startsWith('/api/homeflow-sso/'))
    return checked(await globalThis.fetch(url.pathname+url.search,{
-    ...init,cache:'no-store',credentials:'same-origin'}),actor)
+    ...init,cache:'no-store',credentials:'same-origin'}),actor,generation)
   if(path.startsWith('/api/homeflow-study/'))
-   return verified(await api(url.pathname+url.search,init),actor)
+   return verified(await api(url.pathname+url.search,init),actor,generation)
   const payload=bodyOf(init)
   const params=url.searchParams
   if(sharedReadOnly.has(path)&&method==='GET'||signedShared.has(path)){
-   return checked(await api(url.pathname+url.search,init),actor)
+   return checked(await api(url.pathname+url.search,init),actor,generation)
   }
   if(path==='/api/dashboard'&&method==='GET')
-   return verified(await api('/api/homeflow-classic/dashboard'),actor)
+   return verified(await api('/api/homeflow-classic/dashboard'),actor,generation)
   if(path==='/api/question-progress'){
    if(method==='GET'){
-    const result=await verified(await api('/api/homeflow-classic/question-progress'+url.search),actor)
+    const result=await verified(await api('/api/homeflow-classic/question-progress'+url.search),actor,generation)
     if(result.ok){const data=await result.clone().json() as Dict
-     for(const item of data.items||[])versions.set(actor+':q:'+item.question_id,item.version||0)}
+     for(const item of data.items||[])versions.set(generation+':'+actor+':q:'+item.question_id,item.version||0)}
     return result
    }
    if(method==='POST'&&payload&&typeof payload.question_id==='string'){
-    const key=actor+':q:'+payload.question_id
+    const key=generation+':'+actor+':q:'+payload.question_id
     const result=await verified(await post('/api/homeflow-classic/question-progress',{
      expected_user_id:actor,question_id:payload.question_id,mastered:payload.mastered,
-     expected_version:versions.get(key)||0}),actor)
+     expected_version:versions.get(key)||0}),actor,generation)
     if(result.ok){const data=await result.clone().json() as Dict
      if(data.progress)versions.set(key,data.progress.version||0)}
     return result
@@ -76,24 +80,24 @@ export function createClassicStudyFetch(actorId:Actor){
    return err('INVALID_SCOPED_QUESTION_REQUEST',400)
   }
   if(path==='/api/wrong-questions'&&method==='GET')
-   return verified(await api('/api/homeflow-classic/review-questions'+url.search),actor)
+   return verified(await api('/api/homeflow-classic/review-questions'+url.search),actor,generation)
   if(path==='/api/attempts'&&method==='POST'&&payload){
    return verified(await post('/api/homeflow-study/exams/attempts',{
-    ...payload,expected_user_id:actor}),actor)
+    ...payload,expected_user_id:actor}),actor,generation)
   }
   if(path==='/api/scenario-attempts'&&method==='POST'&&payload){
    return verified(await post('/api/homeflow-study/scenarios',{
-    ...payload,expected_user_id:actor}),actor)
+    ...payload,expected_user_id:actor}),actor,generation)
   }
   if(path==='/api/daily-tasks'){
    if(method==='GET'){
     const date=params.get('date')||new Date(Date.now()+9*3600000).toISOString().slice(0,10)
     const result=await verified(await api('/api/homeflow-study/daily-tasks?'+
-     new URLSearchParams({date,limit:'50'})),actor)
+     new URLSearchParams({date,limit:'50'})),actor,generation)
     if(!result.ok)return result
     const data=await result.json() as Dict
     for(const x of data.items||[])
-     versions.set(actor+':task:'+x.study_date+':'+x.task_id,x.version||0)
+     versions.set(generation+':'+actor+':task:'+x.study_date+':'+x.task_id,x.version||0)
     return jsonResponse({items:(data.items||[]).map((x:Dict)=>({
      task_id:x.task_id,study_date:x.study_date,completed:x.completed?1:0,
      updated_at:x.updated_at}))})
@@ -102,11 +106,11 @@ export function createClassicStudyFetch(actorId:Actor){
     // The original password PWA may try to re-import localStorage tasks.
     // Never silently assign those old snapshots to a HomeFlow actor.
     if(payload.import_only)return err('OLD_DEVICE_IMPORT_REQUIRES_OWNER_VERIFICATION')
-    const key=actor+':task:'+payload.study_date+':'+payload.task_id
+    const key=generation+':'+actor+':task:'+payload.study_date+':'+payload.task_id
     const desired=payload.completed===true
     const result=await verified(await post('/api/homeflow-study/daily-tasks',{
      task_id:payload.task_id,study_date:payload.study_date,completed:desired,
-     version:versions.get(key)||0}),actor)
+     version:versions.get(key)||0}),actor,generation)
     if(result.ok){const data=await result.clone().json() as Dict
      versions.set(key,Number(data.version)||0)}
     return result
@@ -114,19 +118,19 @@ export function createClassicStudyFetch(actorId:Actor){
   }
   if(path==='/api/language-progress'){
    if(method==='GET'){
-    const result=await verified(await api('/api/homeflow-classic/language-progress'),actor)
+    const result=await verified(await api('/api/homeflow-classic/language-progress'),actor,generation)
     if(!result.ok)return result
     const data=await result.json() as Dict
-    for(const x of data.items||[])versions.set(actor+':lm:'+x.card_id,x.version||0)
+    for(const x of data.items||[])versions.set(generation+':'+actor+':lm:'+x.card_id,x.version||0)
     return jsonResponse({items:data.items||[]})
    }
    if(method==='POST'&&payload){
     if(payload.legacy_card_ids)return err('OLD_LANGUAGE_CACHE_IMPORT_NOT_ALLOWED')
     const id=String(payload.card_id||'')
-    const key=actor+':lm:'+id
+    const key=generation+':'+actor+':lm:'+id
     const result=await verified(await post('/api/homeflow-study/language/mastery',{
      expected_user_id:actor,card_id:id,mastered:payload.mastered===true,
-     version:versions.get(key)||0}),actor)
+     version:versions.get(key)||0}),actor,generation)
     if(result.ok){const data=await result.clone().json() as Dict
      versions.set(key,data.version||0)}
     return result
@@ -134,18 +138,18 @@ export function createClassicStudyFetch(actorId:Actor){
   }
   if(path==='/api/language-review'){
    if(method==='GET'){
-    const result=await verified(await api('/api/homeflow-classic/language-review'),actor)
+    const result=await verified(await api('/api/homeflow-classic/language-review'),actor,generation)
     if(!result.ok)return result
     const data=await result.json() as Dict
-    for(const x of data.items||[])versions.set(actor+':lr:'+x.card_id,x.version||0)
+    for(const x of data.items||[])versions.set(generation+':'+actor+':lr:'+x.card_id,x.version||0)
     return jsonResponse({items:data.items||[]})
    }
    if(method==='POST'&&payload){
     const id=String(payload.card_id||'')
-    const key=actor+':lr:'+id
+    const key=generation+':'+actor+':lr:'+id
     const result=await verified(await post('/api/homeflow-study/language/review',{
      card_id:id,grade:payload.result,version:versions.get(key)||0,
-     request_id:crypto.randomUUID().replace(/-/g,''),expected_user_id:actor}),actor)
+     request_id:crypto.randomUUID().replace(/-/g,''),expected_user_id:actor}),actor,generation)
     if(!result.ok)return result
     const data=await result.json() as Dict
     if(data.review)versions.set(key,data.review.version||0)
@@ -158,13 +162,16 @@ export function createClassicStudyFetch(actorId:Actor){
     let cursor=after,items:Dict[]=[],more=false
     for(let step=0;step<10;step++){
      const result=await verified(await api('/api/homeflow-study/vocabulary?'+
-      new URLSearchParams({limit:'20',sync:'1',...(cursor?{after:cursor}:{})})),actor)
+      new URLSearchParams({limit:'20',sync:'1',...(cursor?{after:cursor}:{})})),actor,generation)
      if(!result.ok)return result
      const data=await result.json() as Dict
      if(!Array.isArray(data.items))return err('VOCABULARY_PAGE_INVALID',503)
+     for(const row of data.items)
+      if(Number.isSafeInteger(row.revision)&&row.revision>0)
+       versions.set(generation+':'+actor+':v:'+row.language+':'+row.term,row.revision)
      items=items.concat(data.items.map((x:Dict)=>({
       term:x.term,language:x.language,deleted:x.is_deleted===true,
-      entry:x.is_deleted===true?undefined:x.entry})))
+      revision:x.revision,entry:x.is_deleted===true?undefined:x.entry})))
      more=typeof data.next_cursor==='string'
      if(!more)break
      cursor=data.next_cursor
@@ -172,11 +179,16 @@ export function createClassicStudyFetch(actorId:Actor){
     return jsonResponse({items,next:more?cursor:null})
    }
    if(method==='POST'&&payload){
+    const key=generation+':'+actor+':v:'+payload.language+':'+payload.term
+    const expected=payload.expected_revision===undefined?versions.get(key)||0:payload.expected_revision
     const result=await verified(await post('/api/homeflow-study/vocabulary',{
      expected_user_id:actor,language:payload.language,term:payload.term,
+     expected_revision:expected,
      action:payload.action==='remove'?'remove':'save',
      ...(payload.action==='remove'?{}:{entry:payload.entry,explicit:true})
-    }),actor)
+    }),actor,generation)
+    if(result.ok){const data=await result.clone().json() as Dict
+     if(Number.isSafeInteger(data.revision)&&data.revision>0)versions.set(key,data.revision)}
     return result
    }
   }
@@ -185,7 +197,7 @@ export function createClassicStudyFetch(actorId:Actor){
     let cursor='',items:Dict[]=[]
     for(let step=0;step<25;step++){
      const result=await verified(await api('/api/homeflow-study/exams/history?'+
-      new URLSearchParams({limit:'40',...(cursor?{after:cursor}:{})})),actor)
+      new URLSearchParams({limit:'40',...(cursor?{after:cursor}:{})})),actor,generation)
      if(!result.ok)return result
      const data=await result.json() as Dict
      items=items.concat(data.items||[])
@@ -196,36 +208,36 @@ export function createClassicStudyFetch(actorId:Actor){
    }
    if(method==='POST'&&payload)
     return verified(await post('/api/homeflow-study/exams/history',{
-     ...payload,expected_user_id:actor}),actor)
+     ...payload,expected_user_id:actor}),actor,generation)
    // The original clear-history button is enabled only for the current verified
    // HomeFlow actor. The legacy owner table and spouse's records remain intact.
    if(method==='DELETE'&&payload?.confirmation==='清除'&&Object.keys(payload).length===1)
     return verified(await api('/api/homeflow-study/exams/history',{
      method:'DELETE',headers:{'content-type':'application/json'},
      body:JSON.stringify({confirmation:'清除',expected_user_id:actor})
-    }),actor)
+    }),actor,generation)
    if(method==='DELETE')return err('SCOPED_HISTORY_CONFIRMATION_REQUIRED',403)
   }
   if(path==='/api/mock-exam-questions'&&method==='GET'){
-   return checked(await api(url.pathname+url.search,init),actor)
+   return checked(await api(url.pathname+url.search,init),actor,generation)
   }
   if(path==='/api/mock-exam/submit'&&method==='POST'&&payload)
    return verified(await post('/api/homeflow-study/exams/mock/submit',{
-    ...payload,expected_user_id:actor}),actor)
+    ...payload,expected_user_id:actor}),actor,generation)
   if(path==='/api/grammar-progress'||path==='/api/listening-progress'){
    const dest=path==='/api/grammar-progress'?'grammar':'listening'
    if(method==='GET')
-    return verified(await api('/api/homeflow-study/'+dest+url.search),actor)
+    return verified(await api('/api/homeflow-study/'+dest+url.search),actor,generation)
    if(method==='POST'&&payload)
     return verified(await post('/api/homeflow-study/'+dest,{
-     ...payload,expected_user_id:actor}),actor)
+     ...payload,expected_user_id:actor}),actor,generation)
   }
   if(path==='/api/daily-word-reviews'){
    if(method==='GET'){
     let cursor=params.get('after')||'',items:Dict[]=[],more=false
     for(let step=0;step<10;step++){
      const result=await verified(await api('/api/homeflow-study/daily-words'+
-      (cursor?'?after='+encodeURIComponent(cursor):'')),actor)
+      (cursor?'?after='+encodeURIComponent(cursor):'')),actor,generation)
      if(!result.ok)return result
      const data=await result.json() as Dict
      if(!Array.isArray(data.items))return err('WORDS_PAGE_INVALID',503)
@@ -242,15 +254,16 @@ export function createClassicStudyFetch(actorId:Actor){
   return err('UNMAPPED_PERSONAL_API:'+path,403)
  }
  const request=(async(input:RequestInfo|URL,init?:RequestInit):Promise<Response>=>{
-  const actor=actorId()
+  const actor=actorId(),generation=sessionGeneration
   if(!actor)return globalThis.fetch(input,init)
   if(typeof input!=='string'&&! (input instanceof URL))
    return err('UNMAPPED_REQUEST_OBJECT_FOR_SSO',403)
   const raw=String(input),url=new URL(raw,globalThis.location.origin)
   if(url.origin!==globalThis.location.origin)return globalThis.fetch(input,init)
   if(!url.pathname.startsWith('/api/'))return globalThis.fetch(input,init)
-  try{return await oldToNew(url,init,actor)}
+  try{const result=await oldToNew(url,init,actor,generation)
+   return current(actor,generation)?result:err('ACCOUNT_CHANGED',409)}
   catch{return err('SCOPED_API_UNAVAILABLE',503)}
  }) as typeof globalThis.fetch
- return {request,clear:()=>versions.clear()}
+ return {request,clear:()=>{sessionGeneration++;versions.clear()}}
 }

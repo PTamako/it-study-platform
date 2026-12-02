@@ -23,6 +23,39 @@ const conf = { GAS_TRANSLATOR_URL: deployment, GAS_TRANSLATOR_TOKEN: token }
 const url = term => 'https://study.test/api/dictionary?q=' + encodeURIComponent(term) + '&lang=zh'
 const authorized = term => new Request(url(term), { headers: { 'x-test-auth': 'yes' } })
 
+test('provider errors and cache URLs never contain submitted text or echoed provider details', async () => {
+  const originalFetch = globalThis.fetch, originalCaches = globalThis.caches, originalWarn = console.warn
+  const query = '私人学习内容隐私测试', sentinel = 'SENSITIVE_PROVIDER_ECHO_123', logs = [], keys = []
+  globalThis.caches = { default: {
+    match: async request => { keys.push(request.url); return undefined },
+    put: async () => {},
+  } }
+  console.warn = (...args) => logs.push(args)
+  globalThis.fetch = async input => {
+    if (String(input).includes('mymemory.translated.net')) return new Response(JSON.stringify({
+      responseStatus: 429, responseDetails: sentinel + ':' + query,
+    }))
+    throw new Error(sentinel + ':' + query)
+  }
+  try {
+    await worker.fetch(authorized(query), {})
+    assert.ok(keys.length >= 2)
+    for (const value of keys) {
+      const key = new URL(value)
+      assert.equal(key.searchParams.has('q'), false)
+      assert.match(key.searchParams.get('hash') || '', /^[a-f0-9]{64}$/)
+      assert.ok(!decodeURIComponent(value).includes(query))
+    }
+    assert.ok(logs.length > 0, 'failures still provide sanitized diagnostics')
+    assert.ok(!JSON.stringify(logs).includes(sentinel))
+    assert.ok(!JSON.stringify(logs).includes(query))
+  } finally {
+    globalThis.fetch = originalFetch
+    globalThis.caches = originalCaches
+    console.warn = originalWarn
+  }
+})
+
 test('logged-in dictionary uses protected Apps Script for Japanese and English; verifies redirect host', async () => {
   const oldFetch = globalThis.fetch
   const posts = []

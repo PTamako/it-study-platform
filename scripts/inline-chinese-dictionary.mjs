@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs'
 // or temporary .mts module. Inline the real lexical provider implementation so
 // relative imports resolve without network access or special TS loaders.
 const moduleSource = readFileSync(new URL('../worker/chinese-word-dictionary.ts', import.meta.url), 'utf8')
+const requestSafetySource = readFileSync(new URL('../worker/request-safety.ts', import.meta.url), 'utf8')
+const requestSafetyImport = "import { BodyTooLargeError, readBoundedText, readJsonObject } from './request-safety'"
 const providerImport = "import { eligibleChineseWord, fetchChineseWordMetadata } from './chinese-word-dictionary'"
 const studyIdentityImport = "import { homeflowStudyIdentity, verifiedStudyActor } from './homeflow-identity'"
 const studyClassicImport = "import { homeflowClassicPersonal } from './homeflow-classic-personal'"
@@ -23,7 +25,7 @@ export function inlineChineseDictionary(workerSource) {
   // Existing single-user Worker tests load isolated data: URLs. A relative
   // identity-only SSO module import cannot resolve there; those tests exercise
   // only legacy routes and must NEVER treat an SSO token as legacy auth.
-  const withProvider = workerSource.replace(providerImport, moduleSource)
+  const withProvider = workerSource.replace(providerImport, moduleSource).replace(requestSafetyImport, requestSafetySource)
   return withProvider
     .replace(studyIdentityImport,
       "const homeflowStudyIdentity = async () => new Response('SSO disabled', {status:503});const verifiedStudyActor = async()=>null")

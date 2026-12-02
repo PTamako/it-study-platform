@@ -1,5 +1,5 @@
 export type VocabularyLanguage = 'auto'|'ja'|'en'|'zh'
-export type VocabularySyncRow = {term:string;language:VocabularyLanguage;deleted:boolean;entry?:unknown}
+export type VocabularySyncRow = {term:string;language:VocabularyLanguage;deleted:boolean;entry?:unknown;revision?:number}
 export function vocabularyKey(term:string,language:string='auto'):string {
  return (['auto','ja','en','zh'].includes(language)?language:'auto')+':'+term
 }
@@ -19,6 +19,8 @@ export async function fetchVocabularySnapshot(request:typeof fetch):Promise<Voca
    if(!row||typeof row!=='object'||typeof row.term!=='string'||
      !['auto','ja','en','zh'].includes(row.language)||typeof row.deleted!=='boolean')
      throw Error('Invalid vocabulary item')
+   if(row.revision!==undefined&&(!Number.isSafeInteger(row.revision)||row.revision<1))
+     throw Error('Invalid vocabulary revision')
    if(!row.deleted&&(!row.entry||typeof row.entry!=='object'))throw Error('Invalid vocabulary entry')
    const key=vocabularyKey(row.term,row.language)
    if(key<=last)throw Error('Unsorted vocabulary rows')

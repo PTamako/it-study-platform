@@ -1,7 +1,7 @@
 // Stage E: manual sentence cards have NEW private HomeFlow-user IDs.
 // NO legacy single-password cookie, no automatic import and no document
 // bridge writes. Document sync will require separate signed target execution.
-import {verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
+import {readBoundedText,verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
 type Env={
  DB:D1Database;APP_ENV?:string;HOMEFLOW_STUDY_SSO_ENABLED?:string
  HOMEFLOW_STUDY_SENTENCES_ENABLED?:string;STUDY_PUBLIC_ORIGIN?:string
@@ -25,7 +25,7 @@ async function readJson(req:Request,url:URL){
   req.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')
   return null
  try{
-  const raw=await req.text()
+  const raw=await readBoundedText(req,5000*3)
   const body=raw.length<=5000?JSON.parse(raw):null
   return body&&typeof body==='object'&&!Array.isArray(body)?
    body as Record<string,unknown>:null

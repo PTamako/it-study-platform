@@ -2508,6 +2508,7 @@ const vocabularyHydrating = ref(true)
 const vocabularySyncReady = ref(false)
 const vocabularyPending = ref(new Map<string, 'deleted' | 'unknown'>())
 const vocabularyStatus = ref('')
+const vocabularyRevisions = new Map<string, number>()
 let vocabularyLoadId = 0
 watch(authenticated, value => {
   if (!value) { vocabularyLoadId++; vocabularyHydrating.value = true }
@@ -2521,6 +2522,9 @@ async function hydrateVocabulary() {
   try {
     const rows = await fetchVocabularySnapshot(fetch)
     if (loadId !== vocabularyLoadId || !studyAuthenticated.value) return
+    vocabularyRevisions.clear()
+    for (const row of rows) if (Number.isSafeInteger(row.revision) && row.revision! > 0)
+      vocabularyRevisions.set(vocabularyKey(row.term,row.language),row.revision!)
     const localWords = [...savedWords.value]
     const cloudRows = new Map(rows.map(row => [vocabularyKey(row.term,row.language),row]))
     const pending = new Map<string, 'deleted' | 'unknown'>()
@@ -2557,6 +2561,16 @@ async function hydrateVocabulary() {
   }
 }
 
+async function reconcileVocabularyConflict(sessionId: number) {
+  if (sessionId !== vocabularyLoadId || !studyAuthenticated.value) return
+  const generation = legacyOperationGeneration
+  await hydrateVocabulary()
+  if (generation === legacyOperationGeneration && studyAuthenticated.value)
+    vocabularyStatus.value = vocabularySyncReady.value
+      ? '生词已在另一台设备更新，已重新同步。请核对最新内容后再操作。'
+      : '生词版本已变化，同步暂未完成，请联网刷新后再操作。'
+}
+
 async function restoreVocabulary(key: string) {
   if (vocabularyHydrating.value || !vocabularySyncReady.value || savedWordRequests.has(key)) return
   const {term,language}=parseVocabularyKey(key)
@@ -2567,9 +2581,12 @@ async function restoreVocabulary(key: string) {
   const sessionId = vocabularyLoadId
   try {
     const response = await fetch('/api/vocabulary/saved', { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ term, language, entry, explicit: true }) })
+      body: JSON.stringify({ term, language, entry, explicit: true, expected_revision: vocabularyRevisions.get(key) ?? 0 }) })
+    if (response.status === 409) { await reconcileVocabularyConflict(sessionId); return }
     if (!response.ok) throw new Error('同步未成功，请稍后重试。')
+    const data = await response.json() as { revision?: number }
     if (sessionId !== vocabularyLoadId || !studyAuthenticated.value) return
+    if (Number.isSafeInteger(data.revision) && data.revision! > 0) vocabularyRevisions.set(key,data.revision!)
     const pending = new Map(vocabularyPending.value); pending.delete(key); vocabularyPending.value = pending
     vocabularyStatus.value = ''
     void loadCloudDashboard()
@@ -2612,11 +2629,13 @@ async function toggleSaved(entry: DictionaryEntry) {
       }
       const response = await fetch('/api/vocabulary/saved', {
         method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ term, language, action: 'remove' }),
+        body: JSON.stringify({ term, language, action: 'remove', expected_revision: vocabularyRevisions.get(key) ?? 0 }),
       })
-      const data = await response.json().catch(() => ({})) as { error?: string }
+      if (response.status === 409) { await reconcileVocabularyConflict(sessionId); return }
+      const data = await response.json().catch(() => ({})) as { error?: string; revision?: number }
       if (!response.ok) throw new Error(data.error || '云端生词删除失败；本地收藏状态未更改。')
       if (sessionId !== vocabularyLoadId || !studyAuthenticated.value) return
+      if (Number.isSafeInteger(data.revision) && data.revision! > 0) vocabularyRevisions.set(key,data.revision!)
       const pending = new Map(vocabularyPending.value); pending.delete(key); vocabularyPending.value = pending
       savedWords.value = savedWords.value.filter(word => word !== key)
       savedDictionaryEntries.value = savedDictionaryEntries.value.filter(entry => vocabularyKey(entry.term,entry.language||'auto')!==key)
@@ -2634,11 +2653,13 @@ async function toggleSaved(entry: DictionaryEntry) {
 
     const response = await fetch('/api/vocabulary/saved', {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ term, language, entry:word, explicit: true }),
+      body: JSON.stringify({ term, language, entry:word, explicit: true, expected_revision: vocabularyRevisions.get(key) ?? 0 }),
     })
-    const data = await response.json().catch(() => ({})) as { error?: string }
+    if (response.status === 409) { await reconcileVocabularyConflict(sessionId); return }
+    const data = await response.json().catch(() => ({})) as { error?: string; revision?: number }
     if (!response.ok) throw new Error(data.error || '生词未能保存到云端；本地收藏状态未更改。')
     if (sessionId !== vocabularyLoadId || !studyAuthenticated.value) return
+    if (Number.isSafeInteger(data.revision) && data.revision! > 0) vocabularyRevisions.set(key,data.revision!)
     savedWords.value = [...savedWords.value, key]
     if(!savedDictionaryEntries.value.some(item=>vocabularyKey(item.term,item.language||'auto')===key)){
       savedDictionaryEntries.value=[word,...savedDictionaryEntries.value]
@@ -3089,6 +3110,7 @@ function resetVisiblePersonalStudyState(){
   dailyWordConflicts.value={};dailyWordSelections.value={}
   dailySceneAssignments.value={}
   savedWords.value=[];savedDictionaryEntries.value=[];recentDictionaryEntries.value=[]
+  vocabularyRevisions.clear()
   vocabularyPending.value=new Map();vocabularySyncReady.value=false
   vocabularyHydrating.value=true;onlineEntries.value=[];dictionaryAiAnswers.value={}
   activeModule.value='home';showMobileMenu.value=false

@@ -1,5 +1,5 @@
 // Stage E HomeFlow listening answers: independently authenticated, no legacy cache.
-import {verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
+import {readBoundedText,verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
 type Env={
  DB:D1Database;APP_ENV?:string;HOMEFLOW_STUDY_SSO_ENABLED?:string
  HOMEFLOW_STUDY_LISTENING_ENABLED?:string;STUDY_PUBLIC_ORIGIN?:string
@@ -36,7 +36,7 @@ async function requestBody(req:Request,url:URL){
   req.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')
   return null
  try{
-  const raw=await req.text()
+  const raw=await readBoundedText(req,1800*3)
   if(raw.length>1800)return null
   const data=JSON.parse(raw) as unknown
   return data&&typeof data==='object'&&!Array.isArray(data)?

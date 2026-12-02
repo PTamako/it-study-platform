@@ -132,3 +132,35 @@ test('PWA does not intercept or persist timestamped version checks',()=> {
  assert.match(sw,/cachedRequests\.filter\(request =>/)
  assert.match(sw,/pathname === '\/version\.json'/)
 })
+
+test('SPA fallback HTML cannot poison JavaScript or CSS caches and stale poisoned entries recover',async()=>{
+ for(const [path,type,body] of [
+  ['/assets/app-old.js','text/javascript','export const ready = true'],
+  ['/assets/app-old.css','text/css','body { color: black }'],
+ ]){
+  const handlers={},stored=[]
+  let networkBody=body,networkType=type,networkCalls=0
+  const basic=(value,mime)=>{
+   const response=new Response(value,{headers:{'content-type':mime}})
+   Object.defineProperty(response,'type',{value:'basic'})
+   response.clone=()=>basic(value,mime)
+   return response
+  }
+  runInNewContext(sw,{
+   self:{location:{origin:'https://study.example'},addEventListener(name,fn){handlers[name]=fn}},
+   URL,Response,Request,
+   caches:{match:async()=>spa(),open:async()=>({put:async(request,response)=>stored.push(await response.text())})},
+   fetch:async()=>{networkCalls++;return basic(networkBody,networkType)},
+  })
+  let pending
+  const request=new Request('https://study.example'+path)
+  handlers.fetch({request,respondWith(value){pending=value},waitUntil(){}})
+  assert.equal(await (await pending).text(),body,'discard previously cached HTML and recover the real asset')
+  assert.equal(networkCalls,1)
+  assert.deepEqual(stored,[body])
+  networkBody='<!doctype html><title>Missing asset</title>';networkType='text/html'
+  handlers.fetch({request,respondWith(value){pending=value},waitUntil(){}})
+  await pending
+  assert.deepEqual(stored,[body],'a missing chunk served as SPA HTML must not overwrite a valid asset')
+ }
+})
