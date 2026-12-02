@@ -2,7 +2,7 @@
  * The actor's stable canonical question ID and answer ID must NEVER change:
  * both exam history and per-user review state depend on them.
  */
-export type PresentationFilter = { source?: string; paper?: string; sitting?: string }
+export type PresentationFilter = { source?: string; year?: string; paper?: string; sitting?: string }
 export type FeQuestionRow = Record<string, unknown>
 
 type Image = { src: string; alt: string; caption?: string }
@@ -56,7 +56,7 @@ export async function officialPapers(db: D1Database,year: string) {
   return data.results
 }
 
-export async function attachFeSourcePresentations(db:D1Database,rows:FeQuestionRow[],filter:PresentationFilter) {
+export async function attachFeSourcePresentations(db:D1Database,rows:FeQuestionRow[],filter:PresentationFilter): Promise<FeQuestionRow[]> {
   if (!rows.length || !(filter.paper && filter.source==='official') && !(filter.sitting && filter.source==='exemption')) return rows
   const ids=rows.map(row=>String(row.id))
   const placeholders=ids.map(()=>'?').join(',')
