@@ -1831,3 +1831,11 @@ button[aria-disabled="true"] {
 .question-source-figure{margin:12px 0;max-width:100%;overflow:hidden}
 .question-source-figure img{display:block;width:auto;max-width:100%;height:auto;max-height:68vh;object-fit:contain}
 .question-source-figure figcaption{font-size:12px;line-height:1.5;color:var(--muted,#777789);margin-top:6px}
+
+.study-sheet{box-sizing:border-box;width:min(100%,42rem);max-height:88dvh;margin:auto auto 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));border:1px solid var(--border);border-radius:20px 20px 0 0;background:var(--surface,#fff);color:var(--text-primary);overflow:auto;overscroll-behavior:contain}
+.study-sheet::backdrop{background:#18213380}
+.study-sheet header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-16px;z-index:1;background:var(--surface,#fff);padding:8px 0}
+.study-sheet header button,.practice-filter-trigger{min-height:44px}
+.question-zoom-trigger{display:block;width:100%;background:transparent;color:inherit;border:0;cursor:zoom-in}
+.study-zoom-scroll{overflow:auto;max-height:65dvh}
+.study-zoom-scroll img{display:block;min-width:100%;max-width:none;width:auto;height:auto}
