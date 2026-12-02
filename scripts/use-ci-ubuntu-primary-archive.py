@@ -13,6 +13,8 @@ import tempfile
 from urllib.parse import urlsplit
 
 SOURCE_PATH = Path('/etc/apt/sources.list.d/ubuntu.sources')
+MIRROR_PATH = Path('/etc/apt/apt-mirrors.txt')
+MIRROR_URI = 'mirror+file:/etc/apt/apt-mirrors.txt'
 OBSERVED_HOST = 'us-west-2.ec2.archive.ubuntu.com'
 PRIMARY_HOST = 'archive.ubuntu.com'
 ARCHIVE_KEYRING = '/usr/share/keyrings/ubuntu-archive-keyring.gpg'
@@ -27,7 +29,51 @@ def require_ubuntu_24(info):
         raise SourceError('expected Ubuntu 24.04')
 
 
-def rewrite_sources(source):
+def read_runner_mirrors():
+    # One observed runner file only; never follow a source-provided path.
+    try:
+        descriptor = os.open(MIRROR_PATH, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(descriptor, 'rb') as handle:
+            if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
+                raise SourceError('expected regular runner mirror file')
+            raw = handle.read(65537)
+    except OSError:
+        raise SourceError('runner mirror file unavailable or unsafe') from None
+    if len(raw) > 65536:
+        raise SourceError('runner mirror file too large')
+    return raw
+
+
+def mirror_hosts(raw):
+    try:
+        lines = raw.decode('utf-8', errors='strict').splitlines()
+    except UnicodeError:
+        raise SourceError('invalid runner mirror encoding') from None
+    hosts, priorities = set(), set()
+    for line in lines:
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        entry = re.fullmatch(r'https?://([A-Za-z0-9.-]+)/ubuntu/?(?:[ \t]+priority:([1-9][0-9]*))?', line)
+        if not entry or (entry[2] and entry[2] in priorities):
+            raise SourceError('invalid runner mirror entry')
+        hosts.add(entry[1].lower())
+        if entry[2]:
+            priorities.add(entry[2])
+    if not hosts:
+        raise SourceError('empty runner mirror file')
+    return hosts
+
+
+def require_archive_trust(fields):
+    if fields.get('signed-by') != [ARCHIVE_KEYRING]:
+        raise SourceError('unexpected Ubuntu archive trust anchor')
+    for option in ('trusted', 'allow-insecure', 'allow-weak', 'allow-downgrade-to-insecure'):
+        if option in fields and fields[option] != ['no']:
+            raise SourceError('insecure archive source option')
+
+
+def rewrite_sources(source, read_mirrors=None):
     try:
         text = source.decode('utf-8', errors='strict')
     except UnicodeError:
@@ -40,6 +86,8 @@ def rewrite_sources(source):
     fields = {}
     uri_segments = []
     current = None
+    source_kinds = set()
+    checked_mirrors = None
 
     def finish_stanza():
         nonlocal changes, active_sources
@@ -59,7 +107,7 @@ def rewrite_sources(source):
         active_sources += 1
         for index, start in uri_segments:
             def rewrite_token(match):
-                nonlocal changes
+                nonlocal changes, checked_mirrors
                 value = match.group()
                 try:
                     uri = urlsplit(value)
@@ -69,6 +117,26 @@ def rewrite_sources(source):
                     port = uri.port
                 except ValueError:
                     raise SourceError('invalid active source URI') from None
+                if uri.scheme == 'mirror+file' and uri.path == str(MIRROR_PATH):
+                    if value != MIRROR_URI:
+                        raise SourceError('unexpected runner mirror URI shape')
+                    require_archive_trust(fields)
+                    suites = set(fields['suites'])
+                    if suites <= {'noble', 'noble-updates', 'noble-backports'}:
+                        target_host = PRIMARY_HOST
+                    elif suites == {'noble-security'}:
+                        target_host = 'security.ubuntu.com'
+                    else:
+                        raise SourceError('mixed or unknown runner mirror suites')
+                    if checked_mirrors is None:
+                        if read_mirrors is None:
+                            raise SourceError('runner mirror reader required')
+                        checked_mirrors = mirror_hosts(read_mirrors())
+                    if OBSERVED_HOST not in checked_mirrors and target_host not in checked_mirrors:
+                        raise SourceError('expected Ubuntu runner mirror not present')
+                    source_kinds.add('runner_mirrorlist')
+                    changes += 1
+                    return 'https://' + target_host + '/ubuntu/'
                 if uri.hostname != OBSERVED_HOST:
                     return value
                 if (uri.scheme not in ('http', 'https') or uri.username is not None
@@ -77,11 +145,8 @@ def rewrite_sources(source):
                         or uri.path not in ('/ubuntu', '/ubuntu/')
                         or '?' in value or '#' in value):
                     raise SourceError('unexpected observed mirror URI shape')
-                if fields.get('signed-by') != [ARCHIVE_KEYRING]:
-                    raise SourceError('unexpected Ubuntu archive trust anchor')
-                for option in ('trusted', 'allow-insecure', 'allow-weak', 'allow-downgrade-to-insecure'):
-                    if option in fields and fields[option] != ['no']:
-                        raise SourceError('insecure archive source option')
+                require_archive_trust(fields)
+                source_kinds.add('literal_archive')
                 prefix = value[:value.index('://') + 3]
                 changes += 1
                 return prefix + PRIMARY_HOST + value[len(prefix) + len(uri.netloc):]
@@ -111,7 +176,8 @@ def rewrite_sources(source):
     finish_stanza()
     if active_sources == 0:
         raise SourceError('no active Ubuntu source stanzas')
-    return ''.join(lines).encode('utf-8'), changes
+    source_kind = next(iter(source_kinds)) if len(source_kinds) == 1 else 'mixed' if source_kinds else 'unchanged'
+    return ''.join(lines).encode('utf-8'), changes, source_kind
 
 
 def main():
@@ -121,7 +187,7 @@ def main():
     if SOURCE_PATH.is_symlink() or not SOURCE_PATH.is_file():
         raise SourceError('expected standard Ubuntu deb822 source file')
     original = SOURCE_PATH.read_bytes()
-    updated, changes = rewrite_sources(original)
+    updated, changes, source_kind = rewrite_sources(original, read_runner_mirrors)
     if changes:
         mode = stat.S_IMODE(SOURCE_PATH.stat().st_mode)
         pending = None
@@ -134,7 +200,7 @@ def main():
         finally:
             if pending is not None and pending.exists():
                 pending.unlink()
-    print(json.dumps({'source': str(SOURCE_PATH), 'replacements': changes,
+    print(json.dumps({'source': str(SOURCE_PATH), 'source_kind': source_kind, 'replacements': changes,
                       'before_sha256': hashlib.sha256(original).hexdigest(),
                       'after_sha256': hashlib.sha256(updated).hexdigest()}))
 
