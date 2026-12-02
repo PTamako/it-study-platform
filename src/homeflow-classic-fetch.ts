@@ -5,7 +5,7 @@ type Dict=Record<string,any>
 type Actor=()=>string|null
 const sharedReadOnly=new Set(['/api/tracks','/api/questions',
  '/api/mock-exam-questions','/api/question-categories','/api/question-classification-stats',
- '/api/question-sources','/api/fe-exemption-sittings','/api/scenarios',
+ '/api/question-sources','/api/fe-exemption-sittings','/api/fe-official-papers','/api/scenarios',
  '/api/language-cards','/api/dictionary'])
 const signedShared=new Set(['/api/translate-explanation','/api/dictionary/ai',
  '/api/dictionary/ai/status','/api/fe-question-bank/install'])

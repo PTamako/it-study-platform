@@ -2,6 +2,8 @@
 // No second UI, no access to legacy single-password personal tables.
 // Every SQL personal-data query is bound to the verified HttpOnly SSO actor.
 import {readBoundedText,homeflowStudyReady,verifiedStudyActor} from './homeflow-identity'
+import {questionSourceFilter} from './question-source-filters'
+import {attachFeSourcePresentations} from './fe-source-presentations'
 type Env={DB:D1Database;APP_ENV?:string;HOMEFLOW_STUDY_SSO_ENABLED?:string;
  HOMEFLOW_STUDY_EXAMS_ENABLED?:string;HOMEFLOW_STUDY_LANGUAGE_ENABLED?:string;
  STUDY_PUBLIC_ORIGIN?:string;HOMEFLOW_OAUTH_ORIGIN?:string;
@@ -110,7 +112,7 @@ async function reviewQuestions(env:Env,actor:Actor,url:URL){
  if(!track(t)||!reviewValues.some(x=>x===mode)||limit===null||offset===null)
   return json({code:'INVALID_REVIEW_FILTER'},400)
  const source=q.get('source')||'all',year=q.get('year')||'',
-  sitting=q.get('sitting')||'',section=q.get('section')||'',
+  sitting=q.get('sitting')||'',paper=q.get('paper')||'',section=q.get('section')||'',
   topic=q.get('topic')||''
  if(!sourceValues.some(x=>x===source)||
   year&&!/^20[0-2][0-9]$/.test(year)||
@@ -121,29 +123,11 @@ async function reviewQuestions(env:Env,actor:Actor,url:URL){
  let where="q.track_id=? AND q.question_type='single_choice'"
  // SELECT has two scalar actor references plus one LEFT JOIN before WHERE.
  const bind:unknown[]=[actor.user_id,actor.user_id,actor.user_id,t]
- if(source==='official'||source==='generated'){
-  where+=' AND q.source_type=?';bind.push(source)
- }else if(source==='licensed'){
-  where+=" AND q.source_type='licensed' AND q.question_kind='standard'"+
-   " AND q.exam_origin='general'"
- }else if(source==='sample'){
-  where+=" AND q.question_kind='official_sample'"
- }else if(source==='exemption'){
-  where+=' AND q.id IN (SELECT canonical_question_id FROM fe_exemption_occurrences)'
- }
- if(year){
-  if(t==='exam-fe'&&(source==='exemption'||source==='all')){
-   where+=' AND q.id IN (SELECT canonical_question_id FROM fe_exemption_occurrences WHERE fiscal_year=?)'
-   bind.push(Number(year))
-  }else{
-   where+=' AND q.id LIKE ?'
-   bind.push(t==='exam-sg'?'sg-official-%'+year+'%':'%-'+year+'-%')
-  }
- }
- if(sitting){
-  where+=' AND q.id IN (SELECT canonical_question_id FROM fe_exemption_occurrences WHERE sitting_date=?)'
-  bind.push(sitting)
- }
+ let sourceFilter: ReturnType<typeof questionSourceFilter>
+ try { sourceFilter=questionSourceFilter(t,source,year,sitting,paper,'q.id') }
+ catch { return json({code:'INVALID_REVIEW_FILTER'},400) }
+ where+=' AND '+sourceFilter.sql
+ bind.push(...sourceFilter.bindings)
  if(section){where+=' AND q.exam_section=?';bind.push(section)}
  if(topic){where+=' AND q.topic=?';bind.push(topic)}
  const wrongExists='EXISTS(SELECT 1 FROM homeflow_study_attempts wa '+
@@ -182,7 +166,8 @@ async function reviewQuestions(env:Env,actor:Actor,url:URL){
   " ORDER BY CASE WHEN COALESCE(s.last_result,'again')='again' THEN 0 ELSE 1 END,"+
   'wrong_count DESC,next_review_at ASC,q.id LIMIT ? OFFSET ?'
  const result=await env.DB.prepare(sql).bind(...bind,limit,offset).all<Row>()
- const rows=result.results||[],total=Number(rows[0]?.filtered_total||0)
+ const rows=t==='exam-fe'?await attachFeSourcePresentations(env.DB,result.results||[],{source,year,sitting,paper}):result.results||[]
+ const total=Number(rows[0]?.filtered_total||0)
  return json({mode,total,offset,limit,has_more:offset+rows.length<total,
   items:rows.map(r=>({
    ...r,filtered_total:undefined,options:JSON.parse(String(r.options_json||'[]')),

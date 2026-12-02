@@ -8,6 +8,7 @@ const schema=readFileSync(new URL('../migrations/0125_fe_exemption_provenance.sq
 const importSql=readFileSync(new URL('../migrations/0126_fe_ipa_exemption_first23.sql',import.meta.url),'utf8')
 const app=readFileSync(new URL('../src/App.vue',import.meta.url),'utf8')
 const worker=readFileSync(new URL('../worker/index.ts',import.meta.url),'utf8')
+const sourceFilters=readFileSync(new URL('../worker/question-source-filters.ts',import.meta.url),'utf8')
 const key={
 '2020-06-14':{1:'c',2:'d',3:'a',4:'b',5:'c',6:'b',8:'c',9:'b'},
 '2021-06-13':{1:'a',2:'a',3:'d',4:'c',6:'d',7:'c',8:'b',9:'b'},
@@ -75,8 +76,8 @@ test('practice filters isolate 修了試験 from official samples, original CBT 
  assert.match(app,/exemption_question_count/)
  assert.match(app,/2022, 2021, 2020, 2019/)
  assert.match(worker,/exemption_question_count/)
- assert.match(worker,/WHEN 'exemption' THEN (q\.)?id IN \(SELECT canonical_question_id FROM fe_exemption_occurrences\)/)
- assert.match(worker,/AND (q\.)?exam_origin = 'general'/)
+ assert.match(sourceFilters,/SELECT canonical_question_id FROM fe_exemption_occurrences/)
+ assert.match(sourceFilters,/\$\{prefix\}exam_origin = 'general'/)
  assert.match(worker,/exam_origin/)
  assert.doesNotMatch(importSql,/DROP TABLE|DELETE FROM|REPLACE INTO|UPDATE questions/i)
 })
