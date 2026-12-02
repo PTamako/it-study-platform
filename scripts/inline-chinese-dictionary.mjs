@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs'
 // relative imports resolve without network access or special TS loaders.
 const moduleSource = readFileSync(new URL('../worker/chinese-word-dictionary.ts', import.meta.url), 'utf8')
 const requestSafetySource = readFileSync(new URL('../worker/request-safety.ts', import.meta.url), 'utf8')
+const questionSourceFilterSource = readFileSync(new URL('../worker/question-source-filters.ts',import.meta.url),'utf8')
+const feSourcePresentationSource = readFileSync(new URL('../worker/fe-source-presentations.ts',import.meta.url),'utf8')
 const examQuestionPolicySource = readFileSync(new URL('../worker/exam-question-policy.ts', import.meta.url), 'utf8')
 const examQuestionPolicyImport = "import { reviewedFeSampleIds, sgSameSittingAliasExclusionSql, hasEquivalentSgQuestions, isReviewedFeSample } from './exam-question-policy'"
 const requestSafetyImport = "import { BodyTooLargeError, readBoundedText, readJsonObject } from './request-safety'"
@@ -29,6 +31,8 @@ export function inlineChineseDictionary(workerSource) {
   // only legacy routes and must NEVER treat an SSO token as legacy auth.
   const withProvider = workerSource.replace(providerImport, moduleSource).replace(requestSafetyImport, requestSafetySource)
     .replace(examQuestionPolicyImport, examQuestionPolicySource)
+    .replace("import { questionSourceFilter } from './question-source-filters'", questionSourceFilterSource)
+    .replace("import { attachFeSourcePresentations, officialPapers } from './fe-source-presentations'", feSourcePresentationSource)
   return withProvider
     .replace(studyIdentityImport,
       "const homeflowStudyIdentity = async () => new Response('SSO disabled', {status:503});const verifiedStudyActor = async()=>null")

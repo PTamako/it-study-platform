@@ -16,6 +16,8 @@ import { homeflowPractical } from './homeflow-practical'
 import { feSeeds, seedUrl } from './fe-question-bank'
 import { reviewedFeSampleIds, sgSameSittingAliasExclusionSql, hasEquivalentSgQuestions, isReviewedFeSample } from './exam-question-policy'
 import { eligibleChineseWord, fetchChineseWordMetadata } from './chinese-word-dictionary'
+import { questionSourceFilter } from './question-source-filters'
+import { attachFeSourcePresentations, officialPapers } from './fe-source-presentations'
 
 // Personal state is never readable or writable without an authenticated session.
 const protectedPersonalPaths = new Set([
@@ -46,6 +48,7 @@ const protectedPersonalPaths = new Set([
   '/api/question-classification-stats',
   '/api/question-sources',
   '/api/fe-exemption-sittings',
+  '/api/fe-official-papers',
   '/api/scenarios',
   '/api/language-cards',
 ])
@@ -1565,7 +1568,7 @@ export default {
       const classicSharedReads = new Set([
         '/api/tracks','/api/questions','/api/mock-exam-questions',
         '/api/question-categories','/api/question-classification-stats',
-        '/api/question-sources','/api/fe-exemption-sittings',
+        '/api/question-sources','/api/fe-exemption-sittings','/api/fe-official-papers',
         '/api/scenarios','/api/language-cards'
       ])
       const classicSharedActions = new Set([
@@ -1802,7 +1805,7 @@ export default {
            FROM study_tracks st
            LEFT JOIN (
              SELECT track_id, COUNT(*) AS question_count,
-                    SUM(CASE WHEN source_type = 'official' THEN 1 ELSE 0 END) AS official_question_count,
+                    SUM(CASE WHEN source_type = 'official' OR id IN (SELECT canonical_question_id FROM fe_official_occurrences) THEN 1 ELSE 0 END) AS official_question_count,
                     SUM(CASE WHEN source_type = 'generated' THEN 1 ELSE 0 END) AS prediction_question_count,
                     SUM(CASE WHEN source_type = 'licensed' AND question_kind = 'standard' AND exam_origin = 'general' THEN 1 ELSE 0 END) AS adapted_question_count,
                     SUM(CASE WHEN question_kind = 'official_sample' THEN 1 ELSE 0 END) AS sample_question_count
@@ -2598,16 +2601,16 @@ export default {
       const requestedSource = (url.searchParams.get('source') || '').trim()
       const source = ['official', 'generated', 'licensed', 'sample', 'exemption'].includes(requestedSource) ? requestedSource : ''
       const year = (trackId === 'exam-fe' || trackId === 'exam-sg') && /^20[0-2][0-9]$/.test(url.searchParams.get('year') || '') ? url.searchParams.get('year')! : ''
-      // SG official IDs contain the release year, including legacy ids such as
-      // sg-official-2019f-am-25 and sg-official-h29a-2017-q01.
-      // A year selection must never silently count user-generated SG predictions.
-      const yearPattern = year ? (trackId === 'exam-sg' ? 'sg-official-%' + year + '%' : '%-' + year + '-%') : ''
       const section = (trackId === 'exam-fe' || trackId === 'exam-sg') && ['A', 'B'].includes(url.searchParams.get('section') || '') ? url.searchParams.get('section')! : ''
       const selectedTopic = (trackId === 'exam-fe' || trackId === 'exam-sg') ? (url.searchParams.get('topic') || '').trim().slice(0,100) : ''
       const sitting = (url.searchParams.get('sitting') || '').trim()
+      const paper = (url.searchParams.get('paper') || '').trim()
       if (sitting && (trackId !== 'exam-fe' || source !== 'exemption' || !/^202[0-3]-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])$/.test(sitting))) {
         return json({ error: '场次只能用于 FE 修了試験，格式为 YYYY-MM-DD。' }, 400)
       }
+      let sourceFilter: ReturnType<typeof questionSourceFilter>
+      try { sourceFilter=questionSourceFilter(trackId,source,year,sitting,paper,'q.id') }
+      catch { return json({ error: '试卷、年份或来源筛选条件无效。' },400) }
       try {
         const { results } = await env.DB.prepare(
           `SELECT q.id, q.track_id, q.topic, q.difficulty, q.question_type, q.prompt,
@@ -2622,9 +2625,7 @@ export default {
                   (SELECT MAX(wa.answered_at) FROM study_attempts wa WHERE wa.question_id = q.id AND wa.is_correct = 0) AS last_wrong_at,
                   COUNT(*) OVER() AS filtered_total
            FROM questions q
-           LEFT JOIN question_review_state s ON s.question_id = q.id           WHERE q.track_id = ? AND (CASE ? WHEN '' THEN 1 WHEN 'sample' THEN q.question_kind = 'official_sample' WHEN 'exemption' THEN q.id IN (SELECT canonical_question_id FROM fe_exemption_occurrences) WHEN 'licensed' THEN q.source_type = 'licensed' AND q.question_kind = 'standard' AND q.exam_origin = 'general' ELSE q.source_type = ? END)
-             AND (? = '' OR ((? IN ('', 'all', 'exemption') OR q.exam_origin = 'fe_exemption') AND q.id IN (SELECT canonical_question_id FROM fe_exemption_occurrences WHERE fiscal_year = CAST(? AS INTEGER))) OR (? <> 'exemption' AND q.exam_origin <> 'fe_exemption' AND q.id LIKE ?))
-             AND (? = '' OR q.id IN (SELECT canonical_question_id FROM fe_exemption_occurrences WHERE sitting_date = ?))
+           LEFT JOIN question_review_state s ON s.question_id = q.id           WHERE q.track_id = ? AND ${sourceFilter.sql}
              AND (? = '' OR q.exam_section = ?)
              AND (? = '' OR q.topic = ?)
              AND (
@@ -2643,8 +2644,8 @@ export default {
            ORDER BY CASE WHEN COALESCE(s.last_result, 'again') = 'again' THEN 0 ELSE 1 END,
                     wrong_count DESC, next_review_at ASC, q.id
            LIMIT ? OFFSET ?`,
-        ).bind(trackId, source, source, year, source, year, source, yearPattern, sitting, sitting, section, section, selectedTopic, selectedTopic, mode, mode, mode, mode, mode, limit, offset).all()
-        const rows = results as Record<string, unknown>[]
+        ).bind(trackId, ...sourceFilter.bindings, section, section, selectedTopic, selectedTopic, mode, mode, mode, mode, mode, limit, offset).all()
+        const rows = trackId === 'exam-fe' ? await attachFeSourcePresentations(env.DB,results as Record<string, unknown>[],{source,year,sitting,paper}) : results as Record<string, unknown>[]
         const matchedTotal = Number(rows[0]?.filtered_total || 0)
         return json({
           mode,
@@ -2925,6 +2926,15 @@ export default {
       }
     }
 
+    // Indexed archive metadata: source URLs are official; a catalogue row is NOT
+    // evidence that its 80 paper positions have been reviewed and imported.
+    if (url.pathname === '/api/fe-official-papers' && request.method === 'GET') {
+      const year=(url.searchParams.get('year')||'').trim()
+      if (year && !/^20[0-2][0-9]$/.test(year)) return json({error:'官方试卷年度不正确。'},400)
+      try { return json({items:await officialPapers(env.DB,year)}) }
+      catch { return json({items:[],error:'官方试卷目录暂不可用，请确认迁移 0235。'},503) }
+    }
+
     // Source-verified 修了試験 sittings. Small metadata query, never load question bodies.
     if (url.pathname === '/api/fe-exemption-sittings' && request.method === 'GET') {
       const year = (url.searchParams.get('year') || '').trim()
@@ -2967,27 +2977,25 @@ export default {
       const requestedSource = (url.searchParams.get('source') || 'all').trim().toLowerCase()
       const source = ['all', 'official', 'generated', 'licensed', 'sample', 'exemption'].includes(requestedSource) ? requestedSource : 'all'
       const year = (trackId === 'exam-fe' || trackId === 'exam-sg') && /^20[0-2][0-9]$/.test(url.searchParams.get('year') || '') ? url.searchParams.get('year')! : ''
-      // SG official IDs contain the release year, including legacy ids such as
-      // sg-official-2019f-am-25 and sg-official-h29a-2017-q01.
-      // A year selection must never silently count user-generated SG predictions.
-      const yearPattern = year ? (trackId === 'exam-sg' ? 'sg-official-%' + year + '%' : '%-' + year + '-%') : ''
       const section = (trackId === 'exam-fe' || trackId === 'exam-sg') && ['A', 'B'].includes(url.searchParams.get('section') || '') ? url.searchParams.get('section')! : ''
 
       const sitting = (url.searchParams.get('sitting') || '').trim()
+      const paper = (url.searchParams.get('paper') || '').trim()
       if (sitting && (trackId !== 'exam-fe' || source !== 'exemption' || !/^202[0-3]-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])$/.test(sitting))) {
         return json({ error: '场次只能用于 FE 修了試験，格式为 YYYY-MM-DD。' }, 400)
       }
+      let sourceFilter: ReturnType<typeof questionSourceFilter>
+      try { sourceFilter=questionSourceFilter(trackId,source,year,sitting,paper,'id') }
+      catch { return json({ error: '试卷、年份或来源筛选条件无效。' },400) }
       try {
         const { results } = await env.DB.prepare(
           `SELECT topic, COUNT(*) AS question_count
            FROM questions
-           WHERE track_id = ? AND (CASE ? WHEN 'all' THEN 1 WHEN 'sample' THEN question_kind = 'official_sample' WHEN 'exemption' THEN id IN (SELECT canonical_question_id FROM fe_exemption_occurrences) WHEN 'licensed' THEN source_type = 'licensed' AND question_kind = 'standard' AND exam_origin = 'general' ELSE source_type = ? END)
-             AND (? = '' OR ((? IN ('all', 'exemption') OR exam_origin = 'fe_exemption') AND id IN (SELECT canonical_question_id FROM fe_exemption_occurrences WHERE fiscal_year = CAST(? AS INTEGER))) OR (? <> 'exemption' AND exam_origin <> 'fe_exemption' AND id LIKE ?))
-             AND (? = '' OR id IN (SELECT canonical_question_id FROM fe_exemption_occurrences WHERE sitting_date = ?))
+           WHERE track_id = ? AND ${sourceFilter.sql}
              AND (? = '' OR exam_section = ?)
            GROUP BY topic
            ORDER BY topic`,
-        ).bind(trackId, source, source, year, source, year, source, yearPattern, sitting, sitting, section, section).all()
+        ).bind(trackId, ...sourceFilter.bindings, section, section).all()
         return json({ items: results })
       } catch {
         return json({ items: [], error: '题库分类暂不可用，请确认数据库迁移已应用。' }, 503)
@@ -2999,17 +3007,20 @@ export default {
       const trackId = (url.searchParams.get('track') || 'exam-sg').trim().slice(0, 80)
       const requestedSource = (url.searchParams.get('source') || 'all').trim().toLowerCase()
       const source = ['all', 'official', 'generated', 'licensed', 'sample', 'exemption'].includes(requestedSource) ? requestedSource : 'all'
+      let sourceFilter: ReturnType<typeof questionSourceFilter>
+      try { sourceFilter=questionSourceFilter(trackId,source,'','','','id') }
+      catch { return json({error:'来源筛选条件无效。'},400) }
       try {
         const { results } = await env.DB.prepare(
           `SELECT COALESCE(exam_section, 'unclassified') AS exam_section,
                   COALESCE(exam_section_method, 'unclassified') AS method,
                   COUNT(*) AS question_count
            FROM questions
-           WHERE track_id = ? AND (CASE ? WHEN 'all' THEN 1 WHEN 'sample' THEN question_kind = 'official_sample' WHEN 'exemption' THEN id IN (SELECT canonical_question_id FROM fe_exemption_occurrences) WHEN 'licensed' THEN source_type = 'licensed' AND question_kind = 'standard' AND exam_origin = 'general' ELSE source_type = ? END)
+           WHERE track_id = ? AND ${sourceFilter.sql}
            GROUP BY COALESCE(exam_section, 'unclassified'),
                     COALESCE(exam_section_method, 'unclassified')
            ORDER BY exam_section, method`,
-        ).bind(trackId, source, source).all()
+        ).bind(trackId,...sourceFilter.bindings).all()
         const counts = { A: 0, B: 0, unclassified: 0, explicit: 0, inferred: 0 }
         for (const row of results as Record<string, unknown>[]) {
           const count = Number(row.question_count || 0)
@@ -3159,37 +3170,33 @@ export default {
       const requestedSource = (url.searchParams.get('source') || 'all').trim().toLowerCase()
       const source = ['all', 'official', 'generated', 'licensed', 'sample', 'exemption'].includes(requestedSource) ? requestedSource : 'all'
       const year = (trackId === 'exam-fe' || trackId === 'exam-sg') && /^20[0-2][0-9]$/.test(url.searchParams.get('year') || '') ? url.searchParams.get('year')! : ''
-      // SG official IDs contain the release year, including legacy ids such as
-      // sg-official-2019f-am-25 and sg-official-h29a-2017-q01.
-      // A year selection must never silently count user-generated SG predictions.
-      const yearPattern = year ? (trackId === 'exam-sg' ? 'sg-official-%' + year + '%' : '%-' + year + '-%') : ''
       const section = (trackId === 'exam-fe' || trackId === 'exam-sg') && ['A', 'B'].includes(url.searchParams.get('section') || '') ? url.searchParams.get('section')! : ''
 
       const sitting = (url.searchParams.get('sitting') || '').trim()
+      const paper = (url.searchParams.get('paper') || '').trim()
       if (sitting && (trackId !== 'exam-fe' || source !== 'exemption' || !/^202[0-3]-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])$/.test(sitting))) {
         return json({ error: '场次只能用于 FE 修了試験，格式为 YYYY-MM-DD。' }, 400)
       }
+      let sourceFilter: ReturnType<typeof questionSourceFilter>
+      try { sourceFilter=questionSourceFilter(trackId,source,year,sitting,paper,'id') }
+      catch { return json({ error: '试卷、年份或来源筛选条件无效。' },400) }
       try {
         const totalRow = await env.DB.prepare(
           `SELECT COUNT(*) AS total FROM questions
            WHERE track_id = ? AND (? = '' OR topic = ?)
              ${trackId === 'exam-sg' ? 'AND ' + sgSameSittingAliasExclusionSql('id') : ''}
-             AND (CASE ? WHEN 'all' THEN 1 WHEN 'sample' THEN question_kind = 'official_sample' WHEN 'exemption' THEN id IN (SELECT canonical_question_id FROM fe_exemption_occurrences) WHEN 'licensed' THEN source_type = 'licensed' AND question_kind = 'standard' AND exam_origin = 'general' ELSE source_type = ? END)
-             AND (? = '' OR ((? IN ('all', 'exemption') OR exam_origin = 'fe_exemption') AND id IN (SELECT canonical_question_id FROM fe_exemption_occurrences WHERE fiscal_year = CAST(? AS INTEGER))) OR (? <> 'exemption' AND exam_origin <> 'fe_exemption' AND id LIKE ?))
-             AND (? = '' OR id IN (SELECT canonical_question_id FROM fe_exemption_occurrences WHERE sitting_date = ?))
+             AND ${sourceFilter.sql}
              AND (? = '' OR exam_section = ?)`,
-        ) .bind(trackId, topic, topic, source, source, year, source, year, source, yearPattern, sitting, sitting, section, section).first() as { total?: number } | null
+        ) .bind(trackId, topic, topic, ...sourceFilter.bindings, section, section).first() as { total?: number } | null
         const { results } = await env.DB.prepare(
           `SELECT id, track_id, topic, difficulty, question_type, prompt,
                   options_json, answer_json, explanation, source_type, source_reference, language, question_kind, exam_origin,
                   exam_section, exam_section_method,
-                  (CASE WHEN ? <> '' THEN (SELECT MIN(e.original_question) FROM fe_exemption_occurrences e WHERE e.sitting_date = ? AND e.canonical_question_id = questions.id) ELSE NULL END) AS original_question
+                  ${paper ? '(SELECT MIN(o.original_question) FROM fe_official_occurrences o WHERE o.paper_id = ? AND o.canonical_question_id = questions.id)' : sitting ? '(SELECT MIN(e.original_question) FROM fe_exemption_occurrences e WHERE e.sitting_date = ? AND e.canonical_question_id = questions.id)' : 'NULL'} AS original_question
            FROM questions
            WHERE track_id = ? AND (? = '' OR topic = ?)
              ${trackId === 'exam-sg' ? 'AND ' + sgSameSittingAliasExclusionSql('id') : ''}
-             AND (CASE ? WHEN 'all' THEN 1 WHEN 'sample' THEN question_kind = 'official_sample' WHEN 'exemption' THEN id IN (SELECT canonical_question_id FROM fe_exemption_occurrences) WHEN 'licensed' THEN source_type = 'licensed' AND question_kind = 'standard' AND exam_origin = 'general' ELSE source_type = ? END)
-             AND (? = '' OR ((? IN ('all', 'exemption') OR exam_origin = 'fe_exemption') AND id IN (SELECT canonical_question_id FROM fe_exemption_occurrences WHERE fiscal_year = CAST(? AS INTEGER))) OR (? <> 'exemption' AND exam_origin <> 'fe_exemption' AND id LIKE ?))
-             AND (? = '' OR id IN (SELECT canonical_question_id FROM fe_exemption_occurrences WHERE sitting_date = ?))
+             AND ${sourceFilter.sql}
              AND (? = '' OR exam_section = ?)
            ORDER BY CASE WHEN ? = 'ordered' AND ? <> '' THEN original_question END,
                     CASE WHEN ? = 'ordered' THEN id END,
@@ -3201,10 +3208,11 @@ export default {
                        + length(id) * 991 + ? * 10007) % 104729
                     ) END, id
            LIMIT ? OFFSET ?`,
-        ).bind(sitting, sitting, trackId, topic, topic, source, source, year, source, year, source, yearPattern, sitting, sitting, section, section, mode, sitting, mode, mode, seed, limit, offset).all()
+        ).bind(...(paper ? [paper] : sitting ? [sitting] : []), trackId, topic, topic, ...sourceFilter.bindings, section, section, mode, sitting || paper, mode, mode, seed, limit, offset).all()
+        const presented = trackId === 'exam-fe' ? await attachFeSourcePresentations(env.DB,results as Record<string, unknown>[],{source,year,sitting,paper}) : results
         const total = Number(totalRow?.total || 0)
         return json({
-          items: results.map((row: Record<string, unknown>) => ({
+          items: presented.map((row: Record<string, unknown>) => ({
             ...row,
             options: JSON.parse(String(row.options_json || '[]')),
             answer: JSON.parse(String(row.answer_json || 'null')),

@@ -1821,3 +1821,13 @@ button[aria-disabled="true"] {
  :root .scratch-drawing-canvas{color-scheme:light;background-color:#fff}
  :root :is(.question-card,.hf-question,.hf-exams .hf-card) img{background-color:#fff}
 }
+
+/* Source-verified original-paper figures are local, constrained assets only. */
+.question-source-figure{max-width:100%;margin:12px 0 16px;padding:12px;border:1px solid var(--line,#e8e8ee);border-radius:12px;overflow:hidden;text-align:center;background:var(--surface,#fff)}
+.question-source-figure img{display:block;width:auto;max-width:100%;height:auto;max-height:56rem;margin:0 auto;object-fit:contain}
+.question-source-figure figcaption{font-size:12px;line-height:1.5;margin-top:8px;color:var(--muted,#6a7080)}
+
+/* Same-origin, audit-approved source diagrams resize on narrow iPhone/iPad layouts. */
+.question-source-figure{margin:12px 0;max-width:100%;overflow:hidden}
+.question-source-figure img{display:block;width:auto;max-width:100%;height:auto;max-height:68vh;object-fit:contain}
+.question-source-figure figcaption{font-size:12px;line-height:1.5;color:var(--muted,#777789);margin-top:6px}

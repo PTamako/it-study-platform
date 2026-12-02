@@ -736,14 +736,28 @@ type PracticeQuestion = {
   id: string; track_id: string; topic: string; difficulty: string; prompt: string;
   options: PracticeOption[]; answer: string; explanation: string; source_type: string; source_reference?: string; question_kind?: 'standard' | 'official_sample'; exam_origin?: 'general' | 'fe_exemption'; language: string; exam_section?: 'A' | 'B' | null; exam_section_method?: 'explicit' | 'case_pattern' | 'default_a' | 'unclassified' | null
   original_question?: number | null
+  original_source_url?: string; original_paper_id?: string; source_view_verified?: boolean
+  option_label_map?: Record<string,string>
+  media?: { src: string; alt: string; caption?: string }[]
 }
 // IPA FE questions use Japanese answer labels ア～コ; internal answer IDs remain a～j.
 function practiceOptionLabel(question: PracticeQuestion, optionId: string): string {
+  if (question.option_label_map?.[optionId]) return question.option_label_map[optionId]
   if (question.track_id === 'exam-fe' && (question.source_type === 'official' || question.question_kind === 'official_sample' || question.exam_origin === 'fe_exemption')) {
     const index = 'abcdefghij'.indexOf(optionId.toLowerCase())
     if (index >= 0) return 'アイウエオカキクケコ'[index]
   }
   return optionId.toUpperCase()
+}
+function practiceSourceLabel(question: PracticeQuestion): string {
+  if (question.source_view_verified) return 'IPA 原卷 · 逐题核验'
+  if (question.original_paper_id) return 'IPA 来源改编 · 原卷序号'
+  if (question.exam_origin === 'fe_exemption') return '修了試験'
+  if (question.question_kind === 'official_sample') return '公式サンプル問題'
+  if (question.source_type === 'generated') return '预测题库 · 原创'
+  if (question.source_type === 'official') return '历年真题'
+  if (question.source_type === 'licensed') return '真题改编'
+  return '其他题目'
 }
 type QuestionExplanationTranslation = { source_text: string; translation_zh: string }
 const questionExplanationTranslations = ref<Record<string, QuestionExplanationTranslation>>(readStored('zhixue:question-explanation-zh', {}))
@@ -766,13 +780,16 @@ const questionBankHasMore = ref(false)
 const practiceYear = ref('')
 const practiceSitting = ref('')
 const feExemptionSittings = ref<{ sitting_date: string; fiscal_year: number; available_positions: number }[]>([])
+const practicePaper = ref('')
+const feOfficialPapers = ref<{paper_id:string;calendar_year:number;season:string;title:string;available_positions:number}[]>([])
+
 const practiceSection = ref<'all' | 'A' | 'B'>('all')
 const practiceTopic = ref('')
 const practiceTopicOptions = ref<{ topic: string; question_count: number }[]>([])
 let practiceTopicLoadId = 0
 const practiceYearOptions = computed(() => selectedTrackId.value === 'exam-sg'
   ? [2026, 2025, 2024, 2023, 2019, 2018, 2017, 2016]
-  : [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019])
+  : [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, ...Array.from({length: 10}, (_,i)=>2018-i)])
 const practiceHasDetailedFilters = computed(() => selectedTrackId.value === 'exam-fe' || selectedTrackId.value === 'exam-sg')
 type ExamTrack = { id: string; kind: string; title: string; subtitle: string; question_count: number; official_question_count?: number; prediction_question_count?: number; adapted_question_count?: number; sample_question_count?: number; exemption_question_count?: number }
 const examTracks = ref<ExamTrack[]>([])
@@ -1287,6 +1304,29 @@ async function loadFeExemptionSittings() {
     if (requestedYear === practiceYear.value) feExemptionSittings.value = []
   }
 }
+async function loadFeOfficialPapers() {
+  if (selectedTrackId.value !== 'exam-fe' || questionSourceFilter.value !== 'official') {
+    practicePaper.value = ''
+    feOfficialPapers.value = []
+    return
+  }
+  const year = practiceYear.value
+  try {
+    const params = new URLSearchParams()
+    if (year) params.set('year',year)
+    const response = await fetch('/api/fe-official-papers?' + params)
+    if (!response.ok) throw new Error('原卷目录暂不可用')
+    const data = await response.json() as {items?: typeof feOfficialPapers.value}
+    if (year !== practiceYear.value || selectedTrackId.value !== 'exam-fe' || questionSourceFilter.value !== 'official') return
+    feOfficialPapers.value = (data.items || []).filter(item => item.available_positions > 0)
+    if (practicePaper.value && !feOfficialPapers.value.some(item=>item.paper_id===practicePaper.value)) practicePaper.value = ''
+  } catch { if (year===practiceYear.value) feOfficialPapers.value = [] }
+}
+function selectPracticePaper() {
+  practiceTopic.value = ''
+  void loadPracticeTopics()
+  selectReviewMode('all')
+}
 function selectPracticeSitting() {
   practiceTopic.value = ''
   void loadPracticeTopics()
@@ -1301,6 +1341,7 @@ async function loadPracticeTopics() {
       source: questionSourceFilter.value,
       year: practiceYear.value,
       sitting: questionSourceFilter.value === 'exemption' ? practiceSitting.value : '',
+      paper: questionSourceFilter.value === 'official' ? practicePaper.value : '',
       section: practiceSection.value === 'all' ? '' : practiceSection.value,
     })
     const response = await fetch('/api/question-categories?' + params)
@@ -1319,6 +1360,10 @@ function applyPracticeFilter(changed: 'year' | 'section' | 'topic') {
   // SG's legacy and CBT year filters represent IPA official questions only.
   if (changed === 'year' && selectedTrackId.value === 'exam-sg' && practiceYear.value) {
     questionSourceFilter.value = 'official'
+  }
+  if (changed === 'year' && selectedTrackId.value === 'exam-fe' && questionSourceFilter.value === 'official') {
+    practicePaper.value = ''
+    void loadFeOfficialPapers()
   }
   if (changed === 'year' && selectedTrackId.value === 'exam-fe' && questionSourceFilter.value === 'exemption') {
     practiceSitting.value = ''
@@ -1362,6 +1407,8 @@ function selectExam(track: ExamTrack) {
   practiceYear.value = ''
   practiceSitting.value = ''
   feExemptionSittings.value = []
+  practicePaper.value = ''
+  feOfficialPapers.value = []
   practiceSection.value = 'all'
   practiceTopic.value = ''
   practiceTopicOptions.value = []
@@ -1386,6 +1433,8 @@ async function selectQuestionSource(source: 'all' | 'official' | 'generated' | '
   questionSourceFilter.value = source
   practiceSitting.value = ''
   feExemptionSittings.value = []
+  practicePaper.value = ''
+  feOfficialPapers.value = []
   if (selectedTrackId.value === 'exam-fe') {
     if (source === 'sample') practiceYear.value = '2022'
     else if (previousSource === 'sample' && practiceYear.value === '2022') practiceYear.value = ''
@@ -1396,6 +1445,7 @@ async function selectQuestionSource(source: 'all' | 'official' | 'generated' | '
     if (selectedTrackId.value === 'exam-sg' && source !== 'official') practiceYear.value = ''
     practiceTopic.value = ''
     if (source === 'exemption') await loadFeExemptionSittings()
+    if (source === 'official') await loadFeOfficialPapers()
     await loadPracticeTopics()
   }
   questionBatchOffset.value = 0
@@ -1466,6 +1516,7 @@ async function startPractice() {
       if (trackId === 'exam-fe' || trackId === 'exam-sg') {
         if (practiceYear.value) params.set('year', practiceYear.value)
         if (questionSourceFilter.value === 'exemption' && practiceSitting.value) params.set('sitting', practiceSitting.value)
+        if (questionSourceFilter.value === 'official' && practicePaper.value) params.set('paper',practicePaper.value)
         if (practiceSection.value !== 'all') params.set('section', practiceSection.value)
         if (practiceTopic.value) params.set('topic', practiceTopic.value)
       }
@@ -1486,6 +1537,7 @@ async function startPractice() {
       if (trackId === 'exam-fe' || trackId === 'exam-sg') {
         if (practiceYear.value) params.set('year', practiceYear.value)
         if (questionSourceFilter.value === 'exemption' && practiceSitting.value) params.set('sitting', practiceSitting.value)
+        if (questionSourceFilter.value === 'official' && practicePaper.value) params.set('paper',practicePaper.value)
         if (practiceSection.value !== 'all') params.set('section', practiceSection.value)
         if (practiceTopic.value) params.set('topic', practiceTopic.value)
       }
@@ -3619,7 +3671,7 @@ function speakDictionaryChinese(entry: DictionaryEntry) {
                 <button type="button" class="text-link" :disabled="practiceSaving" @click="syncPendingPracticeAttempt">{{ practiceSaving ? '同步中…' : '重试同步' }}</button>
               </p>
               <div class="question-source-filters" role="group" aria-label="题目来源筛选">
-                <button v-for="filter in questionSourceFilters.filter(item => (item.id !== 'licensed' && item.id !== 'sample' && item.id !== 'exemption') || selectedTrackId === 'exam-fe')" :key="filter.id" type="button" class="source-filter-button" :class="{ active: questionSourceFilter === filter.id }" :aria-pressed="questionSourceFilter === filter.id" :disabled="selectedTrackId === 'exam-fe' && feBankLoading" @click="selectQuestionSource(filter.id)">{{ filter.label }}（{{ filter.id === 'all' ? (selectedTrack?.question_count || 0) : filter.id === 'official' ? (selectedTrack?.official_question_count || 0) : filter.id === 'licensed' ? (selectedTrack?.adapted_question_count || 0) : filter.id === 'sample' ? (selectedTrack?.sample_question_count || 0) : filter.id === 'exemption' ? (selectedTrack?.exemption_question_count || 0) : (selectedTrack?.prediction_question_count || 0) }}）</button>
+                <button v-for="filter in questionSourceFilters.filter(item => (item.id !== 'licensed' && item.id !== 'sample' && item.id !== 'exemption') || selectedTrackId === 'exam-fe')" :key="filter.id" type="button" class="source-filter-button" :class="{ active: questionSourceFilter === filter.id }" :aria-pressed="questionSourceFilter === filter.id" :disabled="selectedTrackId === 'exam-fe' && feBankLoading" @click="selectQuestionSource(filter.id)">{{ filter.id === 'official' && selectedTrackId === 'exam-fe' ? 'IPA 原卷及改编' : filter.label }}（{{ filter.id === 'all' ? (selectedTrack?.question_count || 0) : filter.id === 'official' ? (selectedTrack?.official_question_count || 0) : filter.id === 'licensed' ? (selectedTrack?.adapted_question_count || 0) : filter.id === 'sample' ? (selectedTrack?.sample_question_count || 0) : filter.id === 'exemption' ? (selectedTrack?.exemption_question_count || 0) : (selectedTrack?.prediction_question_count || 0) }}）</button>
               </div>
               <p v-if="selectedTrackId === 'exam-fe' && (questionSourceFilter === 'sample' || practiceYear === '2022')" class="language-source">2022 年 IPA 官方样题可以直接练习；2020～2022 年普通 FE CBT 正式题未公开，但这三年另有官方修了試験资料，可选择「修了試験」练习。</p>
               <div v-if="practiceHasDetailedFilters" class="question-category-section">
@@ -3635,6 +3687,12 @@ function speakDictionaryChinese(entry: DictionaryEntry) {
                     <select v-model="practiceSitting" aria-label="FE 修了試験场次" @change="selectPracticeSitting">
                       <option value="">全部场次（去重）</option>
                       <option v-for="item in feExemptionSittings" :key="item.sitting_date" :value="item.sitting_date">{{ item.sitting_date }}（已核验 {{ item.available_positions }} 题）</option>
+                    </select>
+                  </label>
+                  <label v-if="selectedTrackId === 'exam-fe' && questionSourceFilter === 'official' && feOfficialPapers.length">官方原卷
+                    <select v-model="practicePaper" aria-label="FE 公开原卷" @change="selectPracticePaper">
+                      <option value="">全部原卷（规范题去重）</option>
+                      <option v-for="item in feOfficialPapers" :key="item.paper_id" :value="item.paper_id">{{ item.title }}（已核验 {{ item.available_positions }} 题位）</option>
                     </select>
                   </label>
                   <label>科目
@@ -3685,7 +3743,7 @@ function speakDictionaryChinese(entry: DictionaryEntry) {
                 </template>
               </div>
               <div v-else-if="currentQuestion" class="panel question-card">
-                <div class="question-topline"><span>{{ selectedTrack?.title || '考试练习' }} · 第 {{ quizIndex + 1 }} / {{ quizQuestions.length }} 题 · {{ currentQuestion.exam_section ? '科目' + currentQuestion.exam_section : '题型待复核' }}<template v-if="practiceSitting && currentQuestion.original_question"> · 原卷问{{ currentQuestion.original_question }}</template><template v-if="currentQuestion.exam_section && currentQuestion.exam_section_method !== 'explicit'"></template></span><span class="source-pill">{{ currentQuestion?.exam_origin === 'fe_exemption' ? '修了試験' : currentQuestion?.question_kind === 'official_sample' ? '公式サンプル問題' : currentQuestion?.source_type === 'generated' ? '预测题库 · 原创' : currentQuestion?.source_type === 'official' ? '历年真题' : currentQuestion?.source_type === 'licensed' ? '真题改编' : '其他题目' }}</span></div>
+                <div class="question-topline"><span>{{ selectedTrack?.title || '考试练习' }} · 第 {{ quizIndex + 1 }} / {{ quizQuestions.length }} 题 · {{ currentQuestion.exam_section ? '科目' + currentQuestion.exam_section : '题型待复核' }}<template v-if="currentQuestion.original_question"> · 原卷问{{ currentQuestion.original_question }}</template><template v-if="currentQuestion.exam_section && currentQuestion.exam_section_method !== 'explicit'"></template></span><span class="source-pill">{{ practiceSourceLabel(currentQuestion) }}</span></div>
                 <div class="question-progress"><span :style="{ width: ((quizIndex + 1) / quizQuestions.length * 100) + '%' }"></span></div>
                 <div class="question-topic">{{ currentQuestion.topic }}</div>
                 <div class="question-mastery-row">
@@ -3695,12 +3753,17 @@ function speakDictionaryChinese(entry: DictionaryEntry) {
                   <span>连续答对 {{ questionProgressById[currentQuestion.id]?.correct_streak || 0 }} 次</span>
                   <span>复习 {{ questionProgressById[currentQuestion.id]?.review_count || 0 }} 次</span>
                 </div>
+                <a v-if="currentQuestion.original_source_url" class="language-source" :href="currentQuestion.original_source_url" target="_blank" rel="noopener noreferrer">查看本场 IPA 原卷 ↗</a>
                 <a v-if="(currentQuestion.source_type === 'official' || currentQuestion.source_type === 'licensed') && currentQuestion.source_reference" class="language-source" :href="currentQuestion.source_reference" target="_blank" rel="noreferrer">查看 IPA 原题 ↗</a>
                 <p v-if="currentQuestion.id === 'fe-ipa-official-2026-a-06'" class="dictionary-status">波形图以 0、1 表示各区间；可查看 IPA 原图。</p>
                 <div class="question-prompt-row">
                   <h3 class="question-prompt">{{ currentQuestion.prompt }}</h3>
                   <button type="button" class="question-speak-button" @click="speakQuestion(currentQuestion)" aria-label="日语朗读题目" title="日语朗读题目"><Volume2 :size="14" /> 听题</button>
                 </div>
+                <figure v-for="media in currentQuestion.media || []" :key="media.src" class="question-source-figure">
+                  <img :src="media.src" :alt="media.alt" loading="lazy" decoding="async" />
+                  <figcaption v-if="media.caption">{{ media.caption }}</figcaption>
+                </figure>
                 <div v-if="speechStatus && speechStatusTarget === 'exam:' + currentQuestion.id" class="dictionary-speech-controls" role="status" aria-live="polite"><p class="dictionary-status">{{ speechStatus }}</p><button v-if="speechPlaying || speechPaused" type="button" class="text-link" @click="toggleSpeechPause">{{ speechPaused ? '继续播放' : '暂停' }}</button><button v-if="speechPlaying || speechPaused" type="button" class="text-link" @click="stopSpeech">停止</button></div>
                 <div class="question-options">
                   <button v-for="option in currentQuestion.options" :key="option.id" class="question-option" :class="{ selected: selectedOption === option.id, correct: quizSubmitted && option.id === currentQuestion.answer, incorrect: quizSubmitted && selectedOption === option.id && option.id !== currentQuestion.answer }" :disabled="quizSubmitted" @click="selectedOption = option.id">
@@ -3777,7 +3840,7 @@ function speakDictionaryChinese(entry: DictionaryEntry) {
                   <button class="primary-button" @click="finishMockExam(false)">交卷并查看结果</button>
                 </div>
                 <article v-for="(question, index) in mockQuestions" :key="question.id" class="panel question-card mock-question-card">
-                  <div class="question-topline"><span>第 {{ index + 1 }} / {{ mockQuestions.length }} 题 · 科目{{ question.exam_section }} · {{ question.topic }}</span><span class="source-pill">{{ question.exam_origin === 'fe_exemption' ? '修了試験' : question.question_kind === 'official_sample' ? '公式サンプル問題' : question.source_type === 'generated' ? '预测题库 · 原创' : question.source_type === 'official' ? '历年真题' : question.source_type === 'licensed' ? '真题改编' : '其他题目' }}</span></div>
+                  <div class="question-topline"><span>第 {{ index + 1 }} / {{ mockQuestions.length }} 题 · 科目{{ question.exam_section }} · {{ question.topic }}</span><span class="source-pill">{{ practiceSourceLabel(question) }}</span></div>
                   <a v-if="(question.source_type === 'official' || question.source_type === 'licensed') && question.source_reference" class="language-source" :href="question.source_reference" target="_blank" rel="noreferrer">查看 IPA 原题 ↗</a>
                   <p v-if="question.id === 'fe-ipa-official-2026-a-06'" class="dictionary-status">波形图以 0、1 表示；可查看 IPA 原图。</p>
                   <div class="question-prompt-row">

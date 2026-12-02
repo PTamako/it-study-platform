@@ -41,6 +41,9 @@ function setup() {
   insert.run('sg-prediction-2026-001','exam-sg','情報セキュリティ','sg-pred','generated','A')
   sql.exec("ALTER TABLE questions ADD COLUMN question_kind TEXT NOT NULL DEFAULT 'standard' CHECK(question_kind IN ('standard','official_sample')); ALTER TABLE questions ADD COLUMN exam_origin TEXT NOT NULL DEFAULT 'general' CHECK(exam_origin IN ('general','fe_exemption'))")
   sql.exec("CREATE TABLE fe_exemption_occurrences (sitting_date TEXT NOT NULL, original_question INTEGER NOT NULL, fiscal_year INTEGER NOT NULL, canonical_question_id TEXT NOT NULL, official_answer TEXT, question_url TEXT, answer_url TEXT, PRIMARY KEY(sitting_date, original_question)); CREATE INDEX idx_fe_exemption_occurrences_year_question ON fe_exemption_occurrences(fiscal_year, canonical_question_id)")
+  sql.exec("CREATE TABLE fe_official_papers(paper_id TEXT PRIMARY KEY,calendar_year INTEGER,season TEXT,title TEXT,question_url TEXT,answer_url TEXT)")
+  sql.exec("CREATE TABLE fe_official_occurrences(paper_id TEXT,original_question INTEGER,calendar_year INTEGER,canonical_question_id TEXT,official_answer TEXT,question_url TEXT,presentation_json TEXT)")
+  sql.exec("ALTER TABLE fe_exemption_occurrences ADD COLUMN presentation_json TEXT")
   return { sql, env: { DB: { prepare(query) { return { all: async () => ({ results: sql.prepare(query).all() }), bind(...args) { return {
     all: async () => ({ results: sql.prepare(query).all(...args) }),
     first: async () => sql.prepare(query).get(...args),
