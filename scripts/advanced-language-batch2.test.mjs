@@ -72,8 +72,9 @@ test('additive migration is idempotent and preserves prior study records', () =>
   } finally { sql.close() }
 })
 
-test('new cards are bundled without extra D1 lesson reads or modifying licensed static corpus', () => {
-  assert.match(app,/import \{ advancedLanguageCardsBatch2 \} from '\.\/advanced-language-cards-batch2'/)
+test('new cards are bundled as lazy static chunks without extra D1 lesson reads or changing the licensed corpus', () => {
+  assert.doesNotMatch(app,/import \{ advancedLanguageCards(?:Batch2)? \} from/)
+  assert.match(app,/Promise\.all\(\[\s*fetchLanguageCorpus<LanguageCard>\(language, controller\.signal\),\s*import\('\.\/advanced-language-cards'\),\s*import\('\.\/advanced-language-cards-batch2'\),\s*\]\)/)
   assert.match(app,/advancedLanguageCardsBatch2\.filter\(card => card\.language === language\)/)
   assert.match(app,/fetchLanguageCorpus<LanguageCard>/)
   assert.match(worker,/SELECT 10144 AS total/)

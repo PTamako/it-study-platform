@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, reactive, ref, shallowRef, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, reactive, ref, shallowRef, watch } from 'vue'
 import { hydrateMastery, mergeExamHistory, restoreMasteredCard } from './progress-sync'
 import { recordsMissingOnCloud } from './exam-history-sync'
 import { tokyoDate, mergeDailyTaskStates, mergeDailyTaskTemplates } from './daily-tasks'
@@ -11,8 +11,6 @@ import { getLanguageExpansions, getSentenceParts } from './language-annotations'
 import { isDictionaryHeadword, loadJapanesePitchDataset, matchingJapaneseAccents, pitchLabel, partOfSpeechDisplay, getChineseWordGuide, type PitchDataset } from './dictionary-word-metadata'
 import { dictionaryTranslationRows, chinesePinyinToneLabels } from './dictionary-presentation'
 import { fetchLanguageCorpus } from './language-corpus'
-import { advancedLanguageCards } from './advanced-language-cards'
-import { advancedLanguageCardsBatch2 } from './advanced-language-cards-batch2'
 import { findStaticLearnerEntry, localLexiconLanguage } from './static-learner-dictionary'
 import { DictionaryRequestCache } from './dictionary-request-cache'
 import { parseMockSnapshot, type MockSnapshot } from './mock-recovery'
@@ -90,7 +88,11 @@ function legacyWritesAllowed(){
  return authenticated.value&&!legacyRequiresPassword.value&&!homeflowIdentityUser.value
 }
 function onHomeflowIdentityChanged(userId:string|null){
+ // This independently verified SSO event can finish while an earlier probe's
+ // response/body is still pending, including logout or same-actor refresh.
+ homeflowProbeGeneration++
  if(userId){
+  authConnectionUnavailable.value=false
   if(userId===homeflowIdentityUser.value)return
   quarantineLegacyStudy(userId);void hydrateClassicActorData(userId);return
  }
@@ -111,6 +113,7 @@ async function probeHomeflowIdentity(){
    credentials:'same-origin',cache:'no-store'
   })
   if(generation!==homeflowProbeGeneration)return Boolean(homeflowIdentityUser.value)
+  authConnectionUnavailable.value = res.status >= 500
   if(res.ok){
    const data=await res.json() as {identity?:{user_id?:unknown}}
    if(generation!==homeflowProbeGeneration)return Boolean(homeflowIdentityUser.value)
@@ -131,7 +134,9 @@ async function probeHomeflowIdentity(){
   homeflowIdentityUser.value=null
   return false
  }catch{
+  if(generation!==homeflowProbeGeneration)return Boolean(homeflowIdentityUser.value)
   // Network uncertainty must never unlock an old owner's offline cache.
+  authConnectionUnavailable.value=true
   legacyOperationGeneration++
   authenticated.value=false
   legacyRequiresPassword.value=true
@@ -143,6 +148,17 @@ const authConfigured = ref(true)
 const authPassword = ref('')
 const authError = ref('')
 const authLoading = ref(false)
+const networkOnline = ref(typeof navigator === 'undefined' || navigator.onLine)
+const authConnectionUnavailable = ref(false)
+function onAuthNetworkChange() { networkOnline.value = navigator.onLine }
+onMounted(() => {
+  window.addEventListener('online', onAuthNetworkChange)
+  window.addEventListener('offline', onAuthNetworkChange)
+})
+onUnmounted(() => {
+  window.removeEventListener('online', onAuthNetworkChange)
+  window.removeEventListener('offline', onAuthNetworkChange)
+})
 const updateAvailable = ref(false)
 function onAppUpdateAvailable() { updateAvailable.value = true }
 function applyAppUpdate() { window.location.reload() }
@@ -2191,7 +2207,13 @@ async function loadLanguageCards() {
   languageCardsLoading.value = true
   languageCards.value = []
   try {
-    const items = await fetchLanguageCorpus<LanguageCard>(language, controller.signal)
+    // Public lesson modules are loaded with the corpus, not in the login shell.
+    // Dynamic imports share the browser's module cache across language toggles.
+    const [items, { advancedLanguageCards }, { advancedLanguageCardsBatch2 }] = await Promise.all([
+      fetchLanguageCorpus<LanguageCard>(language, controller.signal),
+      import('./advanced-language-cards'),
+      import('./advanced-language-cards-batch2'),
+    ])
     if (generation !== languageCardsLoadGeneration || language !== studyLanguage.value) return
     // The original 5,000 licensed cards stay immutable; original advanced
     // lessons have separately migrated D1 rows for cloud review/progress.
@@ -3118,11 +3140,17 @@ function resetVisiblePersonalStudyState(){
 
 function navigate(id: ModuleId) {
   stopSpeech()
+  const moduleChanged = activeModule.value !== id
   dictionaryLocalHit.value = false
   resetDictionaryAiDisplay()
   activeModule.value = id
   showMobileMenu.value = false
   searchText.value = ''
+  // A different module starts at its heading; selecting the current module
+  // retains the reading position and all in-progress answer/review state.
+  if (moduleChanged) void nextTick(() => {
+    if (activeModule.value === id) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  })
 }
 
 // 浏览器 TTS 的声音质量因设备而异：优先选择匹配语言的自然/增强语音，
@@ -3390,6 +3418,7 @@ function speakDictionaryChinese(entry: DictionaryEntry) {
   </section>
   <section v-else-if="!authenticated && !homeflowIdentityUser" class="auth-screen">
     <div class="auth-choices">
+      <p v-if="!networkOnline || authConnectionUnavailable" class="dictionary-status" role="status" aria-live="polite" data-testid="offline-login-notice">暂时无法连接登录服务。已保存的答题和待提交记录仍保留在本设备；请检查网络，恢复连接后刷新页面并重新登录。</p>
       <StudyHomeFlowAccess @identity-changed="onHomeflowIdentityChanged" />
       <details class="legacy-recovery">
         <summary>旧版离线记录恢复（需要原密码）</summary>

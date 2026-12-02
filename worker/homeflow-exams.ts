@@ -1,6 +1,7 @@
 // Stage E independent authenticated study attempts, review and exam history.
 // No HomeFlow cookie may authorize any legacy single-user exam APIs.
 import {readBoundedText,verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
+import { sgSameSittingAliasExclusionSql } from './exam-question-policy'
 
 type Env={DB:D1Database;APP_ENV?:string;HOMEFLOW_STUDY_SSO_ENABLED?:string;
  HOMEFLOW_STUDY_EXAMS_ENABLED?:string;STUDY_PUBLIC_ORIGIN?:string;
@@ -63,6 +64,7 @@ async function questions(env:Env,actor:Actor,url:URL){
   'FROM questions q LEFT JOIN homeflow_question_review_state s ON '+
   's.homeflow_user_id=? AND s.question_id=q.id '+
   "WHERE q.track_id=? AND q.question_type='single_choice' AND q.id>? "+
+  (t==='exam-sg'?'AND '+sgSameSittingAliasExclusionSql('q.id')+' ':'')+
   'ORDER BY q.id LIMIT ?')
   .bind(actor.user_id,actor.user_id,t,after,limit+1).all<JsonObject>()
  const rows=data.results||[],part=rows.slice(0,limit)
@@ -210,7 +212,7 @@ async function addHistory(req:Request,env:Env,url:URL,actor:Actor){
   'FROM homeflow_exam_history WHERE homeflow_user_id=? AND id=?')
   .bind(actor.user_id,data.id).first<{study_date:string;exam_name:string;
    question_count:number;correct_count:number}>()
- const same=(x:typeof existing)=>x?.study_date===data.date&&x.exam_name===data.exam&&
+ const same=(x:NonNullable<typeof existing>)=>x.study_date===data.date&&x.exam_name===data.exam&&
   x.question_count===data.total&&x.correct_count===data.correct
  if(existing)return same(existing)?json({ok:true,replayed:true,id:data.id,scope:'user'}):
   json({code:'HISTORY_ID_REUSED'},409)
@@ -228,7 +230,7 @@ async function addHistory(req:Request,env:Env,url:URL,actor:Actor){
  }catch{
   const retry=await env.DB.prepare('SELECT study_date,exam_name,question_count,correct_count '+
     'FROM homeflow_exam_history WHERE homeflow_user_id=? AND id=?')
-    .bind(actor.user_id,data.id).first<typeof existing>()
+    .bind(actor.user_id,data.id).first<NonNullable<typeof existing>>()
   if(retry)return same(retry)?json({ok:true,replayed:true,id:data.id,scope:'user'}):
     json({code:'HISTORY_ID_REUSED'},409)
   return json({code:'HISTORY_WRITE_UNAVAILABLE'},503)

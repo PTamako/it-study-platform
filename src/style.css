@@ -101,7 +101,8 @@
 .question-option.correct{border-color:#6cb99a;background:#f0fbf5}
 .question-option.correct>span{background:#d9f3e5;color:#237d5a}
 .question-option.incorrect{border-color:#e59ba6;background:#fff5f6}
-.question-option:disabled{cursor:default}
+/* Submitted answers are still learning content; keep their text fully legible. */
+.question-option:disabled{cursor:default;opacity:1}
 .answer-explanation{padding:15px;margin-top:16px;border-radius:12px;background:#fff1f2;border:1px solid #f7dadd}
 .answer-explanation.right{background:#effaf4;border-color:#d3efdf}
 .answer-explanation strong{font-size:12px;color:#a84d5b}
@@ -178,16 +179,16 @@
 .language-done-button{border:1px solid #e6e9f2;border-radius:8px;background:#fff;padding:6px 8px;color:#888da0;font-size:9px;white-space:nowrap}
 .language-study-card.completed .language-done-button{color:#388b62;border-color:#c7e8d6;background:#effaf3}
 .language-study-card h3{font-size:17px;line-height:1.55;margin:0 0 6px;overflow-wrap:anywhere}
-.language-reading{font-size:10px;color:#9397a9;margin:0 0 7px}
+.language-reading{font-size:10px;color:#626b83;margin:0 0 7px}
 .language-meaning{font-size:12px;font-weight:700;color:#5b65ce;margin:7px 0}
-.language-explanation{font-size:11px;line-height:1.8;color:#7e8398;margin:8px 0 12px}
+.language-explanation{font-size:11px;line-height:1.8;color:#626b83;margin:8px 0 12px}
 .language-example{padding:11px;border-radius:10px;background:#f8f9fd;margin:0 0 12px}
 .language-example strong{font-size:9px;letter-spacing:.7px;color:#7f84a0}
 .language-example p{font-size:12px;font-weight:600;line-height:1.65;margin:6px 0}
 .language-example span{font-size:10px;line-height:1.7;color:#85899c}
 .language-example a{display:inline-block;margin-top:7px;color:#5968df;font-size:10px;text-decoration:underline}
 .language-study-card .play-button{margin-top:4px}
-.language-source{display:block;margin-top:10px;color:#777e94;font-size:9px;line-height:1.8}
+.language-source{display:block;margin-top:10px;color:#626b83;font-size:9px;line-height:1.8}
 .language-source a{color:#5968df;text-decoration:underline}
 .language-pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
 .language-pagination span{width:100%;text-align:center;color:#85899c;font-size:10px}
@@ -450,6 +451,7 @@
 
 /* Unified visual system: shared surfaces, controls, spacing and interaction states. */
 :root{
+  color-scheme:light;
   --surface:#fff;
   --surface-soft:#f8f9fe;
   --line:#e8eaf3;
@@ -1629,4 +1631,193 @@ button[aria-disabled="true"] {
   overflow-wrap:anywhere;
   margin:0 0 8px;
  }
+}
+
+/* Follow the device appearance without writing any preference or learning data.
+   Keep the original layout, brand accents and semantic answer colours. The
+   paper canvas and question illustrations retain their authored white ground. */
+@media (prefers-color-scheme:dark){
+ :root{
+  color-scheme:dark;
+  color:#e6ecf8;background:#101623;
+  --ink:#e6ecf8;--muted:#b5c1d7;
+  --surface:#192233;--surface-soft:#222e43;--surface-alt:#222e43;
+  --line:#35435d;--line-strong:#657895;
+  --primary:#a5b1ff;--primary-dark:#bdc6ff;--primary-soft:#303b63;
+  --text-primary:#e6ecf8;--text-secondary:#b5c1d7;--text-tertiary:#9eafca;
+  --border-color:var(--line);--border:var(--line);--border-subtle:var(--line);
+  --text-muted:var(--text-secondary);--surface-muted:var(--surface-soft);
+  --lavender:#30365b;--peach:#453329;--mint:#1c3b35;--blue:#243d5c;
+  --shadow-card:0 4px 18px #00000024;--shadow-hover:0 10px 28px #00000045;
+  --ui-focus:#abb8ff;--theme-success:#a4e4c6;--theme-success-bg:#1b3b33;
+  --theme-warning:#f2d19b;--theme-warning-bg:#423525;
+  --theme-danger:#ffb7c2;--theme-danger-bg:#452934;
+  --theme-info:#b4d6ff;--theme-info-bg:#243c59;
+  --theme-button:#5264d7;--theme-button-hover:#4355c1;
+ }
+ body{color:var(--text-primary);background:#101623}
+ :root .auth-screen{background:radial-gradient(ellipse at top,#292541,#172236 55%,#101623)}
+ :root .homeflow-study-screen{background:linear-gradient(160deg,#19213b,#171e30 60%,#152a29);color:var(--text-primary)}
+ :root .topbar{background:#192233ec;border-color:var(--line)}
+ :root :is(.sidebar,.mobile-nav,.lang-switch,.panel,.module-card,.category-card,
+ .exam-card,.dictionary-card,.dictionary-search,.language-study-card,.saved-vocabulary-row,
+ .daily-grammar-topic,.daily-grammar-exercise,.daily-listening-card,.daily-voice-practice,
+ .auth-card,.legacy-recovery>.auth-card,.auth-input,.auth-logout,.homeflow-study-legacy-note,
+ .app-update-notice,.question-category-section){
+  color:var(--text-primary);background:var(--surface);border-color:var(--line)
+ }
+ :root :is(.focus-card,.empty-state,.notice-card,.dictionary-view-tabs,.language-example,
+ .language-practice-answer,.language-review-meta span,.scenario-situation,.scenario-task,
+ .daily-grammar-example,.daily-grammar-feedback,.daily-listening-feedback,.daily-listening-turn,
+ .daily-listening-focus,.daily-grammar-form,.language-practice-recall-prompt,.legacy-recovery){
+  background:var(--surface-soft);border-color:var(--line);color:var(--text-primary)
+ }
+ :root :is(.hero-panel,.daily-panel){background:linear-gradient(120deg,#282e51,#252e45 60%,#382c41)}
+ :root .language-banner{background:linear-gradient(110deg,#46342d,#2d2934)}
+ :root .language-banner.english{background:linear-gradient(110deg,#1c3c34,#202e38)}
+ :root .language-study-card.completed{background:linear-gradient(145deg,var(--surface),#1b342f);border-color:#527967}
+ :root :is(.float-note){background:#253149ee;border-color:#3c4965}
+ :root :is(.art-orbit,.book-page){border-color:#666999}
+ :root .art-sun{opacity:.35}
+ :root .banner-decoration{opacity:.2}
+
+ /* Readable text for legacy components which predate shared colour tokens. */
+ :root :is(.breadcrumb strong,.float-note b,.empty-state strong,.question-prompt,
+ .question-option,.language-meaning,.saved-vocabulary-title h3,.saved-vocabulary-definition p,
+ .language-practice-recall-prompt>strong,.auth-card h1,.auth-label,.curve-empty-state strong,.daily-grammar-meaning,
+ .daily-grammar-tip,.daily-grammar-status,.daily-listening-question,.homeflow-study-welcome h1,
+ .lexical-sense-pos){color:var(--text-primary)}
+ :root :is(.brand-copy small,.side-label,.section-kicker,.module-en,.nav-item,.focus-card p,
+ .profile-text small,.muted,.breadcrumb,.lang-switch button,.welcome-subtitle,.hero-content>p,
+ .hero-note,.float-note small,.section-heading p,.section-index,.card-arrow,.category-arrow,
+ .category-number,.module-card>p,.module-card-foot,.module-card-foot svg,.panel-heading p,
+ .word-details strong small,.word-details>span,.round-action,.daily-copy p,.footer,
+ .exam-info small,.exam-progress,.notice-card p,.language-banner p,.category-card p,
+ .phrase-content p,.search-box,.dictionary-search>p,.reading,.dict-main p,.empty-state,
+ .progress-title small,.metric-card small,.metric-card>span:last-child,.daily-progress-panel>p,
+ .task-copy small,.study-task.completed .task-copy strong,.task-minutes,.curve-legend,.curve-value,
+ .curve-column>small,.curve-empty-state,.history-row small,.history-row>span,.question-topline,
+ .practice-start-card p,.answer-explanation p,.explanation-original-label,.question-hint,
+ .dictionary-language-picker,.recent-dictionary-empty,.language-progress p,.language-reading,
+ .language-explanation,.language-example strong,.language-example span,.language-source,
+ .language-pagination span,.scenario-toolbar label,.scenario-situation p,.scenario-task p,
+ .scenario-feedback p,.vocabulary-total,.saved-vocabulary-reading,.saved-vocabulary-missing,
+ .saved-vocabulary-sync-state,.saved-vocabulary-speech-status,.question-mastery-row,
+ .sentence-highlight-hint,.legacy-recovery>summary,.auth-description,.auth-eyebrow,
+ .lexical-reading,.lexical-ipa,.lexical-pitch-source,.daily-grammar-ja,.daily-grammar-status span,
+ .daily-listening-summary,.daily-voice-practice p,.homeflow-study-welcome p){color:var(--text-secondary)}
+ :root .auth-card>p:not(.auth-eyebrow):not(.auth-error){color:var(--text-secondary)}
+ :root .dict-example{color:var(--text-secondary)!important}
+ :root :is(.hero-kicker,.hero-content h2 span,.text-link,.mini-spark,.book-star,.practice-result-score,
+ .question-topic,.dict-en,.clear-search,.phrase-label,.language-progress-number,.history-accuracy,
+ .homeflow-study-wordmark,.language-example a,.language-source a,.language-source-link,
+ .explanation-chinese>strong,.curve-empty-state>svg,.progress-title>b){color:var(--primary)}
+ :root :is(.banner-tag,.module-icon.peach){color:var(--theme-warning)}
+ :root :is(.english .banner-tag,.module-icon.mint,.mini-check){color:var(--theme-success)}
+ :root .module-icon.blue{color:var(--theme-info)}
+ :root .module-icon.lavender{color:var(--primary)}
+ :root body a{color:var(--primary)}
+
+ /* Controls keep a distinct default, selected and focus state. */
+ :root :is(.question-option,.dictionary-language-picker button,.language-choice button,
+ .language-category-filter button,.language-mastery-filter button,.language-done-button,
+ .question-category-button,.daily-grammar-options button,.daily-listening-options button,
+ .language-review-mode button,.round-action,.play-button,.icon-button,.mobile-nav button,
+ .language-practice-actions .language-reveal-button,.vocabulary-speak-button,
+ .saved-vocabulary-row .saved-remove-button,.saved-vocabulary-row .saved-sync-button){
+  color:var(--text-primary);background:var(--surface);border-color:var(--line-strong)
+ }
+ :root :is(.scenario-toolbar select,.fe-filter-controls select,.auth-input){color:var(--text-primary);background:var(--surface);border-color:var(--line-strong)}
+ :root input::placeholder,:root textarea::placeholder{color:var(--text-tertiary);opacity:1}
+ :root :is(.nav-item:hover,.mobile-nav button:hover,.language-filter-options button:hover:not(.chosen),
+ .question-option:hover:not(:disabled),.play-button:hover:not(:disabled),.round-action:hover:not(:disabled)){
+  background:var(--surface-soft);color:var(--text-primary)
+ }
+ :root :is(.nav-item.active,.mobile-nav button.active,.lang-switch button.chosen,.question-option.selected,
+ .question-option.selected>span,.dictionary-language-picker button.chosen,.language-choice button.chosen,
+ .language-category-filter button.chosen,.language-mastery-filter button.chosen,.question-category-button.active,
+ .question-category-button.active span,.daily-grammar-options button.selected,.language-review-mode button.active,
+ .dictionary-view-tabs button.chosen,.language-filter-options button.chosen,.exam-card-selected){
+  background:var(--primary-soft);color:var(--primary-dark);border-color:#94a4f1
+ }
+ :root .exam-card-selected{box-shadow:0 0 0 2px #a5b1ff30}
+ :root :is(.primary-button,.auth-submit,.dictionary-search-button,.scratch-key-grid button.equals){
+  background:var(--theme-button);color:#fff;border-color:var(--theme-button)
+ }
+ :root :is(.primary-button,.auth-submit,.dictionary-search-button,.scratch-key-grid button.equals):hover:not(:disabled){background:var(--theme-button-hover)}
+ :root :is(.search-box:focus-within,.auth-input:focus){border-color:#a5b1ff;box-shadow:0 0 0 3px #a5b1ff24}
+ :root :is(button,input,textarea,select,summary,a):focus-visible{outline-color:#b5c1ff}
+
+ /* Chips, diagrams built from CSS and semantic answer feedback. */
+ :root :is(.focus-symbol,.avatar,.word-letter,.daily-icon,.metric-icon,.exam-code.purple,
+ .category-icon,.practice-badge,.dict-tag,.source-pill,.practice-start-icon,.question-source-icon,
+ .pronunciation-button,.lexical-language,.lexical-sense-number,.auth-mark,.fe-bank-inline-status,
+ .saved-tab-count,.language-practice-count){background:var(--primary-soft);color:var(--primary)}
+ :root :is(.exam-code.blue,.lexical-pitch-chip,.language-review-hard){background:var(--theme-info-bg);color:var(--theme-info);border-color:#597da6}
+ :root :is(.exam-code.green,.category-card:nth-child(3) .category-icon){background:var(--theme-success-bg);color:var(--theme-success)}
+ :root .category-card:nth-child(2) .category-icon{background:var(--theme-warning-bg);color:var(--theme-warning)}
+ :root :is(.dict-source,.lexical-pos,.saved-vocabulary-tag,.saved-vocabulary-lang,.question-option>span,
+ .question-category-button span,.scratch-key-grid button.utility){background:var(--surface-soft);color:var(--text-secondary);border-color:var(--line)}
+ :root :is(.progress-track,.big-progress-track,.question-progress,.language-progress-track){background:#33415c}
+ :root :is(.question-option.correct,.question-option.correct>span,.answer-explanation.right,
+ .scenario-feedback.right,.practice-result-icon,.language-review-remembered,.question-mastery-badge.mastered,
+ .language-study-card.completed .language-done-button,.daily-grammar-options button.correct,
+ .daily-listening-options button.correct,.dictionary-tech-note){
+  background:var(--theme-success-bg);color:var(--theme-success);border-color:#5a987c
+ }
+ :root :is(.answer-explanation.right strong,.scenario-feedback.right>strong,.scenario-feedback.right .scenario-score,
+ .daily-grammar-feedback strong){color:var(--theme-success)}
+ :root .dictionary-translation-ja,:root .dictionary-tech-note{color:var(--theme-success)!important}
+ :root :is(.answer-explanation:not(.right),.scenario-feedback:not(.right),.auth-error,.question-option.incorrect,
+ .daily-grammar-options button.incorrect,.daily-listening-options button.incorrect){
+  background:var(--theme-danger-bg);color:var(--theme-danger);border-color:#a36a79
+ }
+ :root :is(.answer-explanation>strong,.scenario-feedback>strong,.scratch-calculator-error,
+ .practice-start-card .practice-error){color:var(--theme-danger)}
+ :root .dictionary-status{background:var(--primary-soft);color:var(--primary)!important}
+ :root .dictionary-status.dictionary-error{background:var(--theme-danger-bg);color:var(--theme-danger)!important}
+ :root :is(.sentence-highlight-vocabulary,.sentence-legend-vocabulary,.language-expansion,
+ .language-review-again,.question-mastery-badge,.daily-grammar-review-tip,.preview-demo-banner,
+ .daily-word-sync-alert){background:var(--theme-warning-bg);color:var(--theme-warning);border-color:#897349}
+ :root :is(.sentence-highlight-grammar,.sentence-legend-grammar,.language-expansion.grammar){
+  background:var(--theme-info-bg);color:var(--theme-info);border-color:#638cba
+ }
+ :root .sentence-legend-vocabulary{border-color:#897349!important}
+ :root .sentence-legend-grammar{border-color:#638cba!important}
+ :root :is(.daily-listening-feedback strong,.lexical-translation-lang){color:var(--theme-info)}
+ :root :is(.preview-demo-banner code,.vocabulary-inline-notice){background:var(--surface-soft);color:var(--text-primary)}
+ :root :is(.module-card-foot,.word-row,.footer,.phrase-content,.study-task,.history-list,.history-row,
+ .curve-bar-area,.dict-example,.auth-footnote,.daily-listening-transcript,.saved-vocabulary-footer,.recent-dictionary-empty){border-color:var(--line)}
+
+ /* The SSO components have scoped styles. Match their existing specificity
+    so every signed-in path shares the same palette as the classic workspace. */
+ :root body :is(.hf-study-card,.hf-advanced-vocabulary){background:var(--surface);color:var(--text-primary);border-color:var(--line)}
+ :root body .hf-study-card.hf-account-compact{background:var(--surface-soft);border-color:var(--line)}
+ :root body .hf-study-card.hf-account-only{background:transparent}
+ :root .app-shell .homeflow-personal-panel :is(.hf-mock,.hf-grammar,.hf-listening,.hf-words,
+ .hf-exams .hf-card,.hf-mock .hf-question,.hf-language .language-study-card,
+ .hf-grammar .hf-question,.hf-listening .hf-scene,.hf-words .hf-word,.hf-import,.hf-adopt){
+  background:var(--surface);color:var(--text-primary);border-color:var(--line)
+ }
+ :root .app-shell .homeflow-personal-panel :is(.hf-option,.hf-options button,.hf-tabs button,
+ .dictionary-view-switch button,.dictionary-language-switch button){
+  background:var(--surface);color:var(--text-primary);border-color:var(--line-strong)
+ }
+ :root .app-shell .homeflow-personal-panel :is(.hf-option:has(input:checked),.hf-options button.selected,
+ .hf-tabs button[aria-pressed=true],.dictionary-view-switch button.active,.dictionary-language-switch button.active){
+  background:var(--primary-soft);color:var(--primary);border-color:#94a4f1
+ }
+ :root .app-shell .homeflow-personal-panel .hf-language .language-study-card summary .language-sentence{color:var(--text-primary)}
+ :root .app-shell .homeflow-personal-panel :is(.hf-import summary,.hf-adopt summary){color:var(--text-secondary)}
+ :root body :is(.hf-study-card,.hf-study-panels) :is(.hf-linked,.hf-summary,.hf-options .correct){background:var(--theme-success-bg);color:var(--theme-success)}
+ :root .app-shell .homeflow-personal-panel :is(.hf-grammar,.hf-listening) .hf-options button.correct{background:var(--theme-success-bg);color:var(--theme-success);border-color:#5a987c}
+ :root body :is(.hf-study-card,.hf-study-panels) :is(.hf-state,.hf-result,.hf-answered,.hf-answer,.hf-feedback){color:var(--theme-success)}
+ :root body :is(.hf-study-card,.hf-study-panels) :is(.hf-error,.err){color:var(--theme-danger)}
+ :root body .hf-advanced-vocabulary summary{color:var(--primary)}
+ :root .mobile-nav-account :is(.hf-actions .hf-secondary,.mobile-nav-logout){background:var(--surface-soft);color:var(--text-primary);border-color:var(--line)}
+
+ /* A drawing's ink and an official scan are authored content, not UI colours.
+    Never invert/filter media, erase canvas strokes, or recolour its white paper. */
+ :root .scratch-drawing-canvas{color-scheme:light;background-color:#fff}
+ :root :is(.question-card,.hf-question,.hf-exams .hf-card) img{background-color:#fff}
 }

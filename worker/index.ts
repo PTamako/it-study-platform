@@ -14,6 +14,7 @@ import { homeflowMockExam } from './homeflow-mock'
 import { homeflowMockReceipts } from './homeflow-mock-receipts'
 import { homeflowPractical } from './homeflow-practical'
 import { feSeeds, seedUrl } from './fe-question-bank'
+import { reviewedFeSampleIds, sgSameSittingAliasExclusionSql, hasEquivalentSgQuestions, isReviewedFeSample } from './exam-question-policy'
 import { eligibleChineseWord, fetchChineseWordMetadata } from './chinese-word-dictionary'
 
 // Personal state is never readable or writable without an authenticated session.
@@ -652,20 +653,40 @@ async function requestAppsScriptTranslation(
 ): Promise<{ translation: string; status: AppsScriptTranslationStatus }> {
   if (!gasUrl || !gasToken) return { translation: '', status: 'not_configured' }
   if (!isTrustedAppsScriptUrl(gasUrl)) return { translation: '', status: 'invalid_url' }
-  try {
-    const response = await fetch(gasUrl, {
+  type Result = { translation: string; status: AppsScriptTranslationStatus }
+  const networkError = (): Result => ({ translation: '', status: 'network_error' })
+  const controller = new AbortController()
+  let timer: ReturnType<typeof setTimeout> | undefined
+  // One budget covers the POST, the optional trusted GET and the whole body.
+  // Normal fetch also aborts its response stream; the explicit race additionally
+  // bounds a non-cooperative upstream, without starting work after the deadline.
+  const deadline = new Promise<Result>(resolve => {
+    timer = setTimeout(() => { controller.abort(); resolve(networkError()) }, 10000)
+  })
+  const discard = (response: Response) => { void response.body?.cancel().catch(() => {}) }
+  const fetchResponse = async (url: string, init: RequestInit) => {
+    if (controller.signal.aborted) throw new Error('Translation deadline exceeded')
+    const response = await fetch(url, { ...init, signal: controller.signal })
+    if (controller.signal.aborted) {
+      discard(response)
+      throw new Error('Translation deadline exceeded')
+    }
+    return response
+  }
+  const work = (async (): Promise<Result> => {
+    const response = await fetchResponse(gasUrl, {
       method: 'POST', redirect: 'manual',
       headers: { 'content-type': 'application/json; charset=utf-8', accept: 'application/json' },
       body: JSON.stringify({
         token: gasToken, text,
         source: workersAiLanguageCode(source), target: workersAiLanguageCode(target),
       }),
-      signal: AbortSignal.timeout(10000),
     })
     let output = response
     // Google ContentService redirects to script.googleusercontent.com. Follow only
     // that trusted host with GET and without resending the shared token.
     if ([301, 302, 303, 307, 308].includes(response.status)) {
+      discard(response)
       const location = response.headers.get('location')
       if (!location) return { translation: '', status: 'redirect_blocked' }
       const redirect = new URL(location, gasUrl)
@@ -677,21 +698,26 @@ async function requestAppsScriptTranslation(
       }
       // Cloudflare Workers does not support redirect: 'error' (it throws
       // TypeError). Use 'manual', then reject any unexpected second hop.
-      output = await fetch(redirect.toString(), {
+      output = await fetchResponse(redirect.toString(), {
         method: 'GET', redirect: 'manual',
         headers: { accept: 'application/json' },
-        signal: AbortSignal.timeout(10000),
       })
       if (output.status >= 300 && output.status < 400) {
+        discard(output)
         return { translation: '', status: 'redirect_blocked' }
       }
     }
-    if (!output.ok) return { translation: '', status: 'http_error' }
+    if (!output.ok) {
+      discard(output)
+      return { translation: '', status: 'http_error' }
+    }
     let payload: { ok?: boolean; translation?: string; error?: string }
     try {
-      payload = await output.json() as typeof payload
+      // Count actual UTF-8 bytes, not Content-Length or JS string length. This
+      // allows generous translation expansion while limiting accepted bodies to 64 KiB.
+      payload = JSON.parse(await readBoundedText(output, 64 * 1024, controller.signal)) as typeof payload
     } catch {
-      return { translation: '', status: 'unexpected_response' }
+      return controller.signal.aborted ? networkError() : { translation: '', status: 'unexpected_response' }
     }
     if (payload?.ok !== true) {
       const status = payload?.error
@@ -705,9 +731,14 @@ async function requestAppsScriptTranslation(
     return translation
       ? { translation, status: 'ok' }
       : { translation: '', status: 'empty_translation' }
-  } catch {
+  })().catch(() => {
     // No token, URL, request text, Google response body, or stack trace is logged.
-    return { translation: '', status: 'network_error' }
+    return networkError()
+  })
+  try {
+    return await Promise.race([work, deadline])
+  } finally {
+    if (timer !== undefined) clearTimeout(timer)
   }
 }
 
@@ -892,7 +923,7 @@ async function searchEnglishDictionary(keyword: string): Promise<LooseRecord[]> 
 }
 
 function jishoEntries(rows: LooseRecord[], zh: string): DictionaryApiEntry[] {
-  return rows.map((row) => {
+  return rows.map<DictionaryApiEntry>((row) => {
     const jp = (Array.isArray(row.japanese) ? row.japanese[0] : {}) as LooseRecord
     const senses = (Array.isArray(row.senses) ? row.senses : []) as LooseRecord[]
     const definitions = senses.slice(0, 3)
@@ -1002,7 +1033,7 @@ const englishKatakanaReadings: Record<string, string> = {
 }
 
 function englishDictionaryEntries(rows: LooseRecord[], _zh: string, ja: string): DictionaryApiEntry[] {
-  return rows.map((row) => {
+  return rows.map<DictionaryApiEntry>((row) => {
     const meanings = (Array.isArray(row.meanings) ? row.meanings : []) as LooseRecord[]
     const definitions: string[] = []
     let partOfSpeech = ''
@@ -1604,18 +1635,20 @@ export default {
           ? json(JSON.parse(saved.result_json))
           : json({ error: '交卷编号已用于另一份答案，请不要覆盖原成绩。' }, 409)
         const marks = questionIds.map(() => '?').join(',')
-        const result = await env.DB.prepare(`SELECT id, track_id, topic, exam_section, answer_json, explanation FROM questions WHERE id IN (${marks})`).bind(...questionIds).all()
-        const rows = result.results as Array<{ id: string; track_id: string; topic: string; exam_section: string; answer_json: string; explanation: string }>
+        const result = await env.DB.prepare(`SELECT id, track_id, topic, exam_section, exam_section_method, question_kind, source_type, source_reference, answer_json, explanation FROM questions WHERE id IN (${marks})`).bind(...questionIds).all()
+        const rows = result.results as Array<{ id: string; track_id: string; topic: string; exam_section: string; exam_section_method: string; question_kind: string; source_type: string; source_reference: string; answer_json: string; explanation: string }>
         if (rows.length !== required || rows.some(row => row.track_id !== track)) {
           return json({ error: '题库已发生变化，无法安全交卷。' }, 409)
         }
+        if (hasEquivalentSgQuestions(rows)) return json({ code: 'MOCK_DUPLICATE_SOURCE_QUESTION', error: '同一官方来源题目不能在一份模拟试卷中重复。' }, 400)
         const a = rows.filter(row => row.exam_section === 'A').length
         const b = rows.filter(row => row.exam_section === 'B').length
         const validDistribution = track === 'exam-sg' ? a === 48 && b === 12
           : section === 'A' ? a === 60 && b === 0
           : a === 0 && b === 20
-            && rows.filter(row => row.topic === 'FE算法与程序设计').length === 16
-            && rows.filter(row => row.topic === 'FE信息安全').length === 4
+            && rows.every(row => row.exam_section_method === 'explicit')
+            && rows.filter(row => row.topic === 'FE算法与程序设计' || isReviewedFeSample(row, 'FE算法与程序设计')).length === 16
+            && rows.filter(row => row.topic === 'FE信息安全' || isReviewedFeSample(row, 'FE信息安全')).length === 4
         if (!validDistribution) return json({ error: '题型分类不符合模拟考试要求。' }, 409)
         const byId = new Map(rows.map(row => [row.id, row]))
         const grades = answers.map(answer => {
@@ -1841,7 +1874,8 @@ export default {
       } catch (error) { return error instanceof BodyTooLargeError ? json({ error: 'AI 词典请求过长。' }, 413) : json({ error: '请求体必须是 JSON 对象。' }, 400) }
       const term = typeof body.term === 'string' ? body.term.normalize('NFKC').trim().replace(/\s+/g, ' ') : ''
       const chosen = String(body.language || 'auto')
-      if (!term || term.length > 100 || !['auto', 'ja', 'en', 'zh', 'it'].includes(chosen)) {
+      if (!term || term.length > 100 ||
+        (chosen !== 'auto' && chosen !== 'ja' && chosen !== 'en' && chosen !== 'zh' && chosen !== 'it')) {
         return json({ error: '请输入 1～100 字的词句，并选择有效语言。' }, 400)
       }
       const language = chosen === 'auto' || chosen === 'it' ? detectDictionaryLanguage(term) : chosen
@@ -3009,16 +3043,6 @@ export default {
       // Keep fine-grained "topic" labels for study; assign *only these reviewed
       // official sample IDs* to the 16 algorithm / 4 security mock domains.
       // Unknown future samples must be reviewed before joining the mock pool.
-      const sampleSecurityIds = [
-        'fe-ipa-sample-2022-april-b-006',
-        ...[17, 18, 19, 20].map(n => 'fe-ipa-sample-2022-b-' + String(n).padStart(3, '0')),
-      ]
-      const sampleAlgorithmIds = [
-        ...[1, 2, 3, 4, 5].map(n => 'fe-ipa-sample-2022-april-b-' + String(n).padStart(3, '0')),
-        ...Array.from({ length: 16 }, (_, index) => 'fe-ipa-sample-2022-b-' + String(index + 1).padStart(3, '0')),
-      ]
-      const reviewedSamplesForTopic = (topic: string) => topic === 'FE信息安全'
-        ? sampleSecurityIds : topic === 'FE算法与程序设计' ? sampleAlgorithmIds : []
       const sourceClause = `(CASE ? WHEN 'all' THEN 1
         WHEN 'sample' THEN p.question_kind = 'official_sample'
         WHEN 'exemption' THEN p.question_id IN (SELECT canonical_question_id FROM fe_exemption_occurrences)
@@ -3031,11 +3055,12 @@ export default {
       const poolConditions = (pool: MockPool) =>
         `p.track_id = ? AND p.exam_section = ?` +
         (trackId === 'exam-sg' ? " AND p.question_id <> 'sg-official-h29a-2017-q31'" : '') +
+        (trackId === 'exam-sg' ? ' AND ' + sgSameSittingAliasExclusionSql('p.question_id') : '') +
         (pool.explicit ? ` AND p.exam_section_method = 'explicit'` : '') +
-        (pool.topic ? ` AND (p.topic = ? OR (p.question_kind = 'official_sample' AND p.question_id IN (${reviewedSamplesForTopic(pool.topic).map(() => '?').join(',')})))` : '') +
+        (pool.topic ? ` AND (p.topic = ? OR (p.question_kind = 'official_sample' AND p.question_id IN (${reviewedFeSampleIds(pool.topic).map(() => '?').join(',')})))` : '') +
         ` AND ${sourceClause}`
       const poolBindings = (pool: MockPool) =>
-        [trackId, pool.section, ...(pool.topic ? [pool.topic, ...reviewedSamplesForTopic(pool.topic)] : []), source, source]
+        [trackId, pool.section, ...(pool.topic ? [pool.topic, ...reviewedFeSampleIds(pool.topic)] : []), source, source]
       const draw = async (pool: MockPool): Promise<Record<string, unknown>[]> => {
         const pivot = Math.floor(Math.random() * 2147483648)
         const where = poolConditions(pool)
@@ -3148,6 +3173,7 @@ export default {
         const totalRow = await env.DB.prepare(
           `SELECT COUNT(*) AS total FROM questions
            WHERE track_id = ? AND (? = '' OR topic = ?)
+             ${trackId === 'exam-sg' ? 'AND ' + sgSameSittingAliasExclusionSql('id') : ''}
              AND (CASE ? WHEN 'all' THEN 1 WHEN 'sample' THEN question_kind = 'official_sample' WHEN 'exemption' THEN id IN (SELECT canonical_question_id FROM fe_exemption_occurrences) WHEN 'licensed' THEN source_type = 'licensed' AND question_kind = 'standard' AND exam_origin = 'general' ELSE source_type = ? END)
              AND (? = '' OR ((? IN ('all', 'exemption') OR exam_origin = 'fe_exemption') AND id IN (SELECT canonical_question_id FROM fe_exemption_occurrences WHERE fiscal_year = CAST(? AS INTEGER))) OR (? <> 'exemption' AND exam_origin <> 'fe_exemption' AND id LIKE ?))
              AND (? = '' OR id IN (SELECT canonical_question_id FROM fe_exemption_occurrences WHERE sitting_date = ?))
@@ -3160,6 +3186,7 @@ export default {
                   (CASE WHEN ? <> '' THEN (SELECT MIN(e.original_question) FROM fe_exemption_occurrences e WHERE e.sitting_date = ? AND e.canonical_question_id = questions.id) ELSE NULL END) AS original_question
            FROM questions
            WHERE track_id = ? AND (? = '' OR topic = ?)
+             ${trackId === 'exam-sg' ? 'AND ' + sgSameSittingAliasExclusionSql('id') : ''}
              AND (CASE ? WHEN 'all' THEN 1 WHEN 'sample' THEN question_kind = 'official_sample' WHEN 'exemption' THEN id IN (SELECT canonical_question_id FROM fe_exemption_occurrences) WHEN 'licensed' THEN source_type = 'licensed' AND question_kind = 'standard' AND exam_origin = 'general' ELSE source_type = ? END)
              AND (? = '' OR ((? IN ('all', 'exemption') OR exam_origin = 'fe_exemption') AND id IN (SELECT canonical_question_id FROM fe_exemption_occurrences WHERE fiscal_year = CAST(? AS INTEGER))) OR (? <> 'exemption' AND exam_origin <> 'fe_exemption' AND id LIKE ?))
              AND (? = '' OR id IN (SELECT canonical_question_id FROM fe_exemption_occurrences WHERE sitting_date = ?))

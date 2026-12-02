@@ -1,0 +1,51 @@
+{
+  "checked_on": "2026-12-02",
+  "primary_index_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/2018h30.html",
+  "index_contains_correct_question_href": true,
+  "incorrect_question_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30h_sg_am_qs.pdf",
+  "incorrect_http_status": 404,
+  "correct_question_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_sg_am_qs.pdf",
+  "correct_http_status": 200,
+  "correct_question_pdf_sha256": "85f0f53a578a6cb3a93df27694183138786fd9efada58dc133ed7e3e26e3c6fa",
+  "correct_question_pdf_bytes": 3447703,
+  "correct_answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_sg_am_ans.pdf",
+  "correct_answer_pdf_sha256": "29b9749b1e6f0eaddc5b6c737421b64b17d2486490ebd6a95c73a0bdcd8b00a0",
+  "correct_answer_pdf_bytes": 51058,
+  "baseline_snapshot_sha256": "49099784a98d77bd3582f314642e13ef28b9cc1963868f61be5bb63968d9cdb7",
+  "source_only_question_repairs": 45,
+  "fresh_matching_catalog_rows": 0,
+  "official_answer_key_comparison": {
+    "fe": 116,
+    "sg_physical_records": 448,
+    "source_pdfs": 22,
+    "mismatches": 0,
+    "contract": "scripts/data/ipa-official-answer-keys-2026-12-02.json"
+  },
+  "limits": [
+    "Baseline answer-key comparison will be rerun against the new production export after deployment.",
+    "Answer letters matching the primary PDF does not establish full fidelity of every paraphrased prompt, diagram, option or bilingual explanation.",
+    "The 36 same-sitting SG aliases count as physical records, not additional independent questions.",
+    "No human reviewer sign-off is claimed."
+  ],
+  "validation": {
+    "node_test_passed": 3,
+    "node_test_failed": 0,
+    "preserved_fields": "All question fields except the targeted source_reference are compared byte-for-byte; existing study attempts, review states and per-user history are retained.",
+    "idempotent_replay_changes": 0,
+    "drift_guards_tested": [
+      "source_reference",
+      "source_type",
+      "track_id"
+    ],
+    "wrangler_local_migration": {
+      "command": "npx wrangler d1 migrations apply it-study-platform-db --local",
+      "exit_code": 0,
+      "migration": "0234_fix_sg_2018_spring_source_links.sql",
+      "reported_commands": 3,
+      "correct_source_rows_after": 45,
+      "integrity_check": "ok",
+      "foreign_key_errors": 0
+    },
+    "official_answer_contract_sha256": "d5046f66dba2b0c3f2130ce2e3d7e8184e67758f9ae4fafefcdf281d9836e5e1"
+  }
+}

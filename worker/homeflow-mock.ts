@@ -2,6 +2,7 @@
 // Original single-user /api/mock-exam-questions and /api/mock-exam/submit are
 // untouched; this handler never grants that legacy auth.
 import {BodyTooLargeError,readBoundedText,verifiedStudyActor,homeflowStudyReady} from './homeflow-identity'
+import { reviewedFeSampleIds, sgSameSittingAliasExclusionSql, hasEquivalentSgQuestions } from './exam-question-policy'
 
 type Env={DB:D1Database;APP_ENV?:string;HOMEFLOW_STUDY_SSO_ENABLED?:string;
  HOMEFLOW_STUDY_EXAMS_ENABLED?:string;HOMEFLOW_STUDY_MOCK_ENABLED?:string;
@@ -10,7 +11,7 @@ type Env={DB:D1Database;APP_ENV?:string;HOMEFLOW_STUDY_SSO_ENABLED?:string;
 type Actor={user_id:string;household_id:string;role:'owner'|'member'}
 type Pool={section:'A'|'B';count:number;explicit?:boolean;topic?:string}
 type Question={id:string;track_id:string;topic:string;exam_section:string;
- answer_json:string;explanation:string}
+ answer_json:string;explanation:string;pool_index:number|null;source_type:string;source_reference:string}
 type Answer={question_id:string;answer:string}
 const json=(v:unknown,status=200)=>new Response(JSON.stringify(v),{status,headers:{
  'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',
@@ -39,19 +40,8 @@ function pools(t:{track:string;section:string}):Pool[]{
  return [{section:'B',count:16,explicit:true,topic:'FE算法与程序设计'},
   {section:'B',count:4,explicit:true,topic:'FE信息安全'}]
 }
-// Trusted, reviewed IPA FE sample aliases from the old production mock logic.
-function sampleAliases(topic:string){
- return topic==='FE信息安全'?
-  ['fe-ipa-sample-2022-april-b-006',...Array.from({length:4},(_,i)=>
-   'fe-ipa-sample-2022-b-'+String(i+17).padStart(3,'0'))]:
-  topic==='FE算法与程序设计'?
-  [...Array.from({length:5},(_,i)=>
-    'fe-ipa-sample-2022-april-b-'+String(i+1).padStart(3,'0')),
-   ...Array.from({length:16},(_,i)=>
-    'fe-ipa-sample-2022-b-'+String(i+1).padStart(3,'0'))]:[]
-}
 function where(track:string,p:Pool){
- const aliases=p.topic?sampleAliases(p.topic):[]
+ const aliases=p.topic?reviewedFeSampleIds(p.topic):[]
  return {
   sql:'p.track_id=? AND p.exam_section=?'+
    (track==='exam-sg'?" AND p.question_id <> 'sg-official-h29a-2017-q31'":'')+
@@ -66,7 +56,9 @@ async function draw(env:Env,track:string,p:Pool){
  const base='SELECT q.id,q.track_id,q.topic,q.difficulty,q.question_type,'+
   'q.prompt,q.options_json,q.source_type,q.exam_section '+
   'FROM mock_question_pool p JOIN questions q ON q.id=p.question_id '+
-  'WHERE '+condition.sql+' AND p.draw_key '
+  'WHERE '+condition.sql+
+  (track==='exam-sg'?' AND '+sgSameSittingAliasExclusionSql('p.question_id'):'')+
+  ' AND p.draw_key '
  async function fetchWindow(op:'>='|'<',limit:number){
   const result=await env.DB.prepare(base+op+'? ORDER BY p.draw_key,p.question_id LIMIT ?')
    .bind(...condition.args,pivot,limit).all<Record<string,unknown>>()
@@ -150,19 +142,26 @@ async function submit(req:Request,env:Env,url:URL,actor:Actor){
  if(previous)return previous.payload_json===payload?
   json(ownReceiptResult(previous.result_json)):
   json({code:'MOCK_SUBMISSION_ID_REUSED'},409)
+ const groups=pools(format),conditions=groups.map(p=>where(track,p))
+ // Use the same eligibility predicates as drawing, including the reviewed
+ // 2022 sample aliases, explicit sections and official_sample provenance.
+ // Their Japanese subtopics must not make a valid drawn paper un-submittable.
+ const poolIndex='CASE '+conditions.map((c,i)=>'WHEN '+c.sql+' THEN '+i).join(' ')+
+  ' ELSE NULL END AS pool_index'
  const marks=ids.map(()=>'?').join(',')
  const result=await env.DB.prepare(
-  'SELECT id,track_id,topic,exam_section,answer_json,explanation FROM questions '+
-  'WHERE id IN ('+marks+')').bind(...ids).all<Question>()
+  'SELECT q.id,q.track_id,q.topic,q.exam_section,q.answer_json,q.explanation,q.source_type,q.source_reference,'+
+  poolIndex+' FROM questions q LEFT JOIN mock_question_pool p ON p.question_id=q.id '+
+  'WHERE q.id IN ('+marks+')')
+  .bind(...conditions.flatMap(c=>c.args),...ids).all<Question>()
  const rows=result.results||[]
  if(rows.length!==format.count||rows.some(r=>r.track_id!==track))
   return json({code:'MOCK_QUESTION_SET_CHANGED'},409)
- const a=rows.filter(x=>x.exam_section==='A').length
- const b=rows.filter(x=>x.exam_section==='B').length
- const distribution=track==='exam-sg'?a===48&&b===12:
-  section==='A'?a===60&&b===0:
-  a===0&&b===20&&rows.filter(x=>x.topic==='FE算法与程序设计').length===16&&
-   rows.filter(x=>x.topic==='FE信息安全').length===4
+ // Do not reject a nonduplicate paper drawn before the update just because
+ // it contains one short representation. Saved receipts were checked above.
+ if(hasEquivalentSgQuestions(rows))return json({code:'MOCK_DUPLICATE_SOURCE_QUESTION'},400)
+ const distribution=groups.every((p,i)=>
+  rows.filter(x=>x.pool_index===i&&x.exam_section===p.section).length===p.count)
  if(!distribution)return json({code:'MOCK_SECTION_DISTRIBUTION_INVALID'},409)
  const byId=new Map(rows.map(r=>[r.id,r]))
  let graded:Array<{id:string;answer:string;correct:number}>,review:Array<{

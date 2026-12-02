@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-02 04:29:58 UTC",
+  "release": {
+    "pr": 205,
+    "commit_short": "cec9ce7",
+    "version_id": "58196de8-17b5-47f8-b1d8-b581987766ed",
+    "deployment_id": "0bacd473-4eae-45af-b1d5-4a694ede2993",
+    "deployed_at_utc": "2026-12-02T04:21:05Z"
+  },
+  "timeframe": {
+    "from": 1796185265000,
+    "to": 1796185680475
+  },
+  "timeframe_utc": {
+    "from": "2026-12-02T04:21:05.000Z",
+    "to": "2026-12-02T04:28:00.475Z"
+  },
+  "service_filter": {
+    "key": "$metadata.service",
+    "value": "it-study-platform",
+    "type": "string",
+    "verified_with": "telemetry/values"
+  },
+  "data_source": "Cloudflare Workers Observability telemetry API; all queries dry:true; no account mutation",
+  "count_only_aggregation": [
+    {
+      "alias": "estimated_invocations",
+      "aggregates": [
+        {
+          "groups": [
+            {
+              "key": "$workers.outcome",
+              "value": "ok"
+            },
+            {
+              "key": "$workers.event.response.status",
+              "value": 401
+            }
+          ],
+          "groupKey": "ok ⬤ 401",
+          "value": 40,
+          "interval": 10,
+          "sampleInterval": 10,
+          "count": 40
+        }
+      ]
+    }
+  ],
+  "sanitized_invocations": [
+    {
+      "timestamp": 1796185271016,
+      "service": "it-study-platform",
+      "path": "/api/daily-tasks",
+      "outcome": "ok",
+      "http_status": 401,
+      "cpu_ms": 0,
+      "wall_ms": 0,
+      "version_id": "58196de8-17b5-47f8-b1d8-b581987766ed"
+    },
+    {
+      "timestamp": 1796185270925,
+      "service": "it-study-platform",
+      "path": "/api/grammar-progress",
+      "outcome": "ok",
+      "http_status": 401,
+      "cpu_ms": 0,
+      "wall_ms": 0,
+      "version_id": "58196de8-17b5-47f8-b1d8-b581987766ed"
+    },
+    {
+      "timestamp": 1796185270788,
+      "service": "it-study-platform",
+      "path": "/api/scenario-attempts",
+      "outcome": "ok",
+      "http_status": 401,
+      "cpu_ms": 1,
+      "wall_ms": 2,
+      "version_id": "58196de8-17b5-47f8-b1d8-b581987766ed"
+    },
+    {
+      "timestamp": 1796185270401,
+      "service": "it-study-platform",
+      "path": "/api/fe-question-bank/install",
+      "outcome": "ok",
+      "http_status": 401,
+      "cpu_ms": 1,
+      "wall_ms": 1,
+      "version_id": "58196de8-17b5-47f8-b1d8-b581987766ed"
+    }
+  ],
+  "stored_invocation_count": 4,
+  "error_queries": {
+    "timeframe": {
+      "from": 1796185265000,
+      "to": 1796185680475
+    },
+    "metadata_error_exists": 0,
+    "outcome_not_ok": 0,
+    "http_status_gte_500": 0
+  },
+  "cpu_aggregation": [
+    {
+      "alias": "estimated_invocations",
+      "aggregates": [
+        {
+          "value": 20,
+          "interval": 10,
+          "sampleInterval": 10,
+          "count": 20
+        }
+      ]
+    },
+    {
+      "alias": "cpu_avg_ms",
+      "aggregates": [
+        {
+          "value": 1,
+          "interval": 10,
+          "sampleInterval": 10,
+          "count": 20
+        }
+      ]
+    },
+    {
+      "alias": "cpu_min_ms",
+      "aggregates": [
+        {
+          "value": 1,
+          "interval": 10,
+          "sampleInterval": 10,
+          "count": 20
+        }
+      ]
+    },
+    {
+      "alias": "cpu_p95_ms",
+      "aggregates": [
+        {
+          "value": 1,
+          "interval": 10,
+          "sampleInterval": 10,
+          "count": 20
+        }
+      ]
+    },
+    {
+      "alias": "cpu_max_ms",
+      "aggregates": [
+        {
+          "value": 1,
+          "interval": 10,
+          "sampleInterval": 10,
+          "count": 20
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Only four stored invocation samples were returned; all are unauthenticated HTTP 401 checks. This does not exercise authenticated learning or demonstrate a zero population error rate.",
+    "The count-only aggregate estimates 40 invocations at sampleInterval=10. These are weighted estimates, not an exact request count.",
+    "CPU calculations report a weighted population of 20 rather than the count-only population of 40. The raw sanitized event CPU values are 0,0,1,1 ms; the API aggregation population coincides with the two nonzero samples. Do not use the CPU aggregate as the mean of all invocations or a production load benchmark.",
+    "Query statistics.rows_read describes telemetry backend scanning, not the number of requests to this Worker.",
+    "No logs with request bodies, headers, tokens, user identifiers, complete URLs or query strings are included.",
+    "Billing/fee status remains unverified because the account billing API returned insufficient permissions in the separate account audit."
+  ]
+}

@@ -1,0 +1,1027 @@
+{
+  "generated_at_utc": "2026-12-02T04:46:42.080993+00:00",
+  "generated_at_jst": "2026-12-02T13:46:42.080993+09:00",
+  "scope": "生产及关联项目只读集成契约审查；关联 Worker 生产元数据/实际部署模块与固定 GitHub 提交比较；知学候选 Worker 本地回归，以及后续 GAS 响应边界本地补丁。未向生产发送带用户身份的写入或修改关联项目。",
+  "production_snapshot_note": "关联服务的部署读取前后保持相同（最终核对 2026-12-02T04:45:13.020Z）。知学生产版本是本次读取时的 PR205 版本；后续发布以主部署报告为准，不将候选源码测试等同于该生产版本测试。",
+  "workers": [
+    {
+      "name": "homeflow",
+      "compatibility_date": "2026-10-01",
+      "deployment": {
+        "id": "750d9fa1-61ae-4ee4-bf82-543bd288e3a9",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "versions": [
+          {
+            "version_id": "8a355051-dd24-4d6c-83e2-090cf4166fcf",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-12-02T04:32:18.730875Z"
+      },
+      "versions": [
+        {
+          "id": "8a355051-dd24-4d6c-83e2-090cf4166fcf",
+          "percentage": 100,
+          "number": 379,
+          "created_on": "2026-12-02T04:32:18.196978Z",
+          "source": "wrangler",
+          "annotations": {
+            "workers/triggered_by": "version_upload"
+          }
+        }
+      ],
+      "relevant_services": [
+        {
+          "name": "DOCUMENT_EXECUTION_SERVICE",
+          "service": "jp-document-assistant",
+          "environment": "production"
+        },
+        {
+          "name": "DOCUMENT_STUDY_EXECUTION_SERVICE",
+          "service": "jp-document-assistant",
+          "environment": "production"
+        }
+      ],
+      "relevant_configuration": {
+        "APP_ENV": "production",
+        "DOCUMENT_STUDY_EXECUTION_ENABLED": "true",
+        "OAUTH_CLIENT_REDIRECTS": {
+          "it-study-platform": [
+            "https://it-study-platform.yupan6706.workers.dev/api/homeflow-sso/callback"
+          ],
+          "jp-document-assistant": [
+            "https://jp-document-assistant.yupan6706.workers.dev/api/homeflow-sso/callback"
+          ]
+        },
+        "OAUTH_ENABLED": "true"
+      },
+      "relevant_secret_names_only": [
+        "APPROVAL_VERIFICATION_SECRET",
+        "JPDA_BRIDGE_ALLOWED_USERS",
+        "JPDA_BRIDGE_ENABLED",
+        "JPDA_BRIDGE_SECRET"
+      ],
+      "secret_values_read": false,
+      "deployed_worker_source_evidence": {
+        "worker": "homeflow",
+        "comparison_commit": "006d05bae81df919410383675a99e1c851a0701d",
+        "download_sha256": "db930cdd11db605549fe0325af479b212088167cbbea0cf11e7f358da496e6e7",
+        "source_maps": 1,
+        "matches": [
+          {
+            "path": "worker/points-wallet.js",
+            "production_git_blob_sha": "bffa4a846017a869b657450b2f49d8db68cf7245",
+            "github_git_blob_sha": "bffa4a846017a869b657450b2f49d8db68cf7245"
+          },
+          {
+            "path": "worker/security.js",
+            "production_git_blob_sha": "fc8d7a53c6de896de1c7040ba23d3a4cac2489ba",
+            "github_git_blob_sha": "fc8d7a53c6de896de1c7040ba23d3a4cac2489ba"
+          },
+          {
+            "path": "worker/list-pagination.js",
+            "production_git_blob_sha": "51d06f5f80a7a4427fc6244054dc5faa269a6e90",
+            "github_git_blob_sha": "51d06f5f80a7a4427fc6244054dc5faa269a6e90"
+          },
+          {
+            "path": "worker/jp-holidays.js",
+            "production_git_blob_sha": "73eea727b63783ba82383f09f2844e3e25a27ea9",
+            "github_git_blob_sha": "73eea727b63783ba82383f09f2844e3e25a27ea9"
+          },
+          {
+            "path": "worker/recurrence.js",
+            "production_git_blob_sha": "0e4576f3a8719d1960de8b6f78746e7fa47ea9b4",
+            "github_git_blob_sha": "0e4576f3a8719d1960de8b6f78746e7fa47ea9b4"
+          },
+          {
+            "path": "worker/routine-periods.js",
+            "production_git_blob_sha": "decfb746e8b8639f7bb4c59df98da8a7d4b74de6",
+            "github_git_blob_sha": "decfb746e8b8639f7bb4c59df98da8a7d4b74de6"
+          },
+          {
+            "path": "worker/today-actions.js",
+            "production_git_blob_sha": "4292b356d9805aa12fa1c2d539c74c41cb3a9333",
+            "github_git_blob_sha": "4292b356d9805aa12fa1c2d539c74c41cb3a9333"
+          },
+          {
+            "path": "worker/today-source-read.js",
+            "production_git_blob_sha": "c84664b222bba86a072e7824aa50abc418c4100c",
+            "github_git_blob_sha": "c84664b222bba86a072e7824aa50abc418c4100c"
+          },
+          {
+            "path": "worker/tasks.js",
+            "production_git_blob_sha": "ed0b773dc21c307da5526b2340201b0ce3754fed",
+            "github_git_blob_sha": "ed0b773dc21c307da5526b2340201b0ce3754fed"
+          },
+          {
+            "path": "worker/sync.js",
+            "production_git_blob_sha": "7926690a199d02197ba57070adb52e796bbbdece",
+            "github_git_blob_sha": "7926690a199d02197ba57070adb52e796bbbdece"
+          },
+          {
+            "path": "worker/document-assistant-bridge.js",
+            "production_git_blob_sha": "f269f9eaeee648e49a8a5176e495f2a0a931c0da",
+            "github_git_blob_sha": "f269f9eaeee648e49a8a5176e495f2a0a931c0da"
+          },
+          {
+            "path": "worker/auth.js",
+            "production_git_blob_sha": "22b3202f723f72e1990a3000d365353d8f0f1797",
+            "github_git_blob_sha": "22b3202f723f72e1990a3000d365353d8f0f1797"
+          },
+          {
+            "path": "worker/identity.js",
+            "production_git_blob_sha": "2b4353eebfa4a35646fe892f2398a2f594654299",
+            "github_git_blob_sha": "2b4353eebfa4a35646fe892f2398a2f594654299"
+          },
+          {
+            "path": "worker/approval-scope.js",
+            "production_git_blob_sha": "48eaa84957950239d437fd79f3f387b0b5740b75",
+            "github_git_blob_sha": "48eaa84957950239d437fd79f3f387b0b5740b75"
+          },
+          {
+            "path": "worker/approval-detail.js",
+            "production_git_blob_sha": "1900703adcea0f176efea4388892b9351d363a7a",
+            "github_git_blob_sha": "1900703adcea0f176efea4388892b9351d363a7a"
+          },
+          {
+            "path": "worker/approval-batch-review.js",
+            "production_git_blob_sha": "b87ce01f9cdc23b1e41bdc3705375c57c0fa85a6",
+            "github_git_blob_sha": "b87ce01f9cdc23b1e41bdc3705375c57c0fa85a6"
+          },
+          {
+            "path": "worker/approvals.js",
+            "production_git_blob_sha": "e7aeab26d102f908052e7c54f93899550a18afc3",
+            "github_git_blob_sha": "e7aeab26d102f908052e7c54f93899550a18afc3"
+          },
+          {
+            "path": "worker/household-approval-list.js",
+            "production_git_blob_sha": "70713752ba0e4166040710a5969803f4eb6b9e41",
+            "github_git_blob_sha": "70713752ba0e4166040710a5969803f4eb6b9e41"
+          },
+          {
+            "path": "worker/member-confirmation-list.js",
+            "production_git_blob_sha": "caf172df78fccb59de2777fb38b76c2bc1166ae1",
+            "github_git_blob_sha": "caf172df78fccb59de2777fb38b76c2bc1166ae1"
+          },
+          {
+            "path": "worker/cross-member-transfer-consents.js",
+            "production_git_blob_sha": "591b43cf9b1a560b9dab4e7d83069a34c84db0a6",
+            "github_git_blob_sha": "591b43cf9b1a560b9dab4e7d83069a34c84db0a6"
+          },
+          {
+            "path": "worker/cross-member-consent-proof.js",
+            "production_git_blob_sha": "7686773ca51ce84f8f5962d864d5000b39950232",
+            "github_git_blob_sha": "7686773ca51ce84f8f5962d864d5000b39950232"
+          },
+          {
+            "path": "worker/cross-member-consent-submission.js",
+            "production_git_blob_sha": "eed4c507bb296cf2958e7940d58f8a8be61364e1",
+            "github_git_blob_sha": "eed4c507bb296cf2958e7940d58f8a8be61364e1"
+          },
+          {
+            "path": "worker/recurring-finance-policies.js",
+            "production_git_blob_sha": "5a8ffd7ca8cf7f40b7fb374a920e229f8238c899",
+            "github_git_blob_sha": "5a8ffd7ca8cf7f40b7fb374a920e229f8238c899"
+          },
+          {
+            "path": "worker/recurring-finance-reservations.js",
+            "production_git_blob_sha": "256a61083fd2091c76bafe2456c126346d8be46e",
+            "github_git_blob_sha": "256a61083fd2091c76bafe2456c126346d8be46e"
+          },
+          {
+            "path": "worker/recurring-finance-execution.js",
+            "production_git_blob_sha": "6d8d28fbd053c5930c00ea8475610433867baecc",
+            "github_git_blob_sha": "6d8d28fbd053c5930c00ea8475610433867baecc"
+          },
+          {
+            "path": "worker/recurring-finance-policy-submission.js",
+            "production_git_blob_sha": "d554f75c11b610c24b65ec63694afa3bce015f06",
+            "github_git_blob_sha": "d554f75c11b610c24b65ec63694afa3bce015f06"
+          },
+          {
+            "path": "worker/approval-verification.js",
+            "production_git_blob_sha": "76222bb73ef85a8c6ad0c33dcdbc8b7b0ffdc415",
+            "github_git_blob_sha": "76222bb73ef85a8c6ad0c33dcdbc8b7b0ffdc415"
+          },
+          {
+            "path": "worker/approval-submission.js",
+            "production_git_blob_sha": "44777f22393f962ebd185e1334cae2d1b7ef2186",
+            "github_git_blob_sha": "44777f22393f962ebd185e1334cae2d1b7ef2186"
+          },
+          {
+            "path": "worker/card-approval-submission.js",
+            "production_git_blob_sha": "502f7ca47ca9ecc73d6abac14a1a686274bf781c",
+            "github_git_blob_sha": "502f7ca47ca9ecc73d6abac14a1a686274bf781c"
+          },
+          {
+            "path": "worker/birthdays.js",
+            "production_git_blob_sha": "4426fff48b6aa86076bf5e7cf528698335e874e1",
+            "github_git_blob_sha": "4426fff48b6aa86076bf5e7cf528698335e874e1"
+          },
+          {
+            "path": "worker/goal-period.js",
+            "production_git_blob_sha": "d8aa020a9b2669dc4dacbc0100f00b63e0f98a79",
+            "github_git_blob_sha": "d8aa020a9b2669dc4dacbc0100f00b63e0f98a79"
+          },
+          {
+            "path": "worker/reward-goal-credits.js",
+            "production_git_blob_sha": "0605e2ddf5781087b882f62e72d04b8a4a48f37a",
+            "github_git_blob_sha": "0605e2ddf5781087b882f62e72d04b8a4a48f37a"
+          },
+          {
+            "path": "worker/finance.js",
+            "production_git_blob_sha": "1da1d8468dc55cc59910a127df441f75b726e3e5",
+            "github_git_blob_sha": "1da1d8468dc55cc59910a127df441f75b726e3e5"
+          },
+          {
+            "path": "worker/goal-settlements.js",
+            "production_git_blob_sha": "845e93f98dd278806bde417d06a96b46dc1eff00",
+            "github_git_blob_sha": "845e93f98dd278806bde417d06a96b46dc1eff00"
+          },
+          {
+            "path": "worker/today-periods.js",
+            "production_git_blob_sha": "5776970c6914bcb8c6119349808b5c66a9007f1e",
+            "github_git_blob_sha": "5776970c6914bcb8c6119349808b5c66a9007f1e"
+          },
+          {
+            "path": "worker/savings-reminders.js",
+            "production_git_blob_sha": "2167720c65466cdb05075a51934fa10b8fd378d8",
+            "github_git_blob_sha": "2167720c65466cdb05075a51934fa10b8fd378d8"
+          },
+          {
+            "path": "worker/wish-reminders.js",
+            "production_git_blob_sha": "a32f8205f251e373457e120c2564b67868e41c6e",
+            "github_git_blob_sha": "a32f8205f251e373457e120c2564b67868e41c6e"
+          },
+          {
+            "path": "worker/reminders.js",
+            "production_git_blob_sha": "25a16099ab2064907691763b1565874c5c7fbbc9",
+            "github_git_blob_sha": "25a16099ab2064907691763b1565874c5c7fbbc9"
+          },
+          {
+            "path": "worker/notifications.js",
+            "production_git_blob_sha": "b178f6e81d3499e2870bf739670d8bbcce09e2a3",
+            "github_git_blob_sha": "b178f6e81d3499e2870bf739670d8bbcce09e2a3"
+          },
+          {
+            "path": "worker/kakeibo-bill-reminders.js",
+            "production_git_blob_sha": "27fbdd62bc50cbf917ccb8b0757aa24d58a0c07d",
+            "github_git_blob_sha": "27fbdd62bc50cbf917ccb8b0757aa24d58a0c07d"
+          },
+          {
+            "path": "worker/prepaid-alerts.js",
+            "production_git_blob_sha": "643df5c7634108acae474023692a40f9f51b8b98",
+            "github_git_blob_sha": "643df5c7634108acae474023692a40f9f51b8b98"
+          },
+          {
+            "path": "worker/credit-card-spending-alerts.js",
+            "production_git_blob_sha": "7d4bdea420ab9aa714c4d273a912b870bbf98ed7",
+            "github_git_blob_sha": "7d4bdea420ab9aa714c4d273a912b870bbf98ed7"
+          },
+          {
+            "path": "worker/webpush.js",
+            "production_git_blob_sha": "f00b31ce15f3d7ed64df603f46054d0416915dad",
+            "github_git_blob_sha": "f00b31ce15f3d7ed64df603f46054d0416915dad"
+          },
+          {
+            "path": "worker/shared-entry-approval-submission.js",
+            "production_git_blob_sha": "3fea95336f3c98736dd6f35d65ff4ee08ea9bc44",
+            "github_git_blob_sha": "3fea95336f3c98736dd6f35d65ff4ee08ea9bc44"
+          },
+          {
+            "path": "worker/shared-entry-approval-status.js",
+            "production_git_blob_sha": "18754dbcd62cd93c0fbb9fff41bfc4113b24f1cc",
+            "github_git_blob_sha": "18754dbcd62cd93c0fbb9fff41bfc4113b24f1cc"
+          },
+          {
+            "path": "worker/prepaid-approval-submission.js",
+            "production_git_blob_sha": "cab5c8a5e4a2de8e43fc968c96df69c47ad486d8",
+            "github_git_blob_sha": "cab5c8a5e4a2de8e43fc968c96df69c47ad486d8"
+          },
+          {
+            "path": "worker/document-approval-submission.js",
+            "production_git_blob_sha": "e81e0c0b0ea27d00f6ee1d90c8c3c4ecb8ce0420",
+            "github_git_blob_sha": "e81e0c0b0ea27d00f6ee1d90c8c3c4ecb8ce0420"
+          },
+          {
+            "path": "worker/document-approval-status.js",
+            "production_git_blob_sha": "17bc0e57abc0c46faa81c5b396437433ff082b9c",
+            "github_git_blob_sha": "17bc0e57abc0c46faa81c5b396437433ff082b9c"
+          },
+          {
+            "path": "worker/document-task-apply.js",
+            "production_git_blob_sha": "baf3e7c23e0f4cabf1d5c92b6123939d765a2c7f",
+            "github_git_blob_sha": "baf3e7c23e0f4cabf1d5c92b6123939d765a2c7f"
+          },
+          {
+            "path": "worker/document-task-orchestrator.js",
+            "production_git_blob_sha": "e4c2332598f60e56a8a9c87f74a79a5f5413b980",
+            "github_git_blob_sha": "e4c2332598f60e56a8a9c87f74a79a5f5413b980"
+          },
+          {
+            "path": "worker/approval-execution.js",
+            "production_git_blob_sha": "31366c7d1f502cbef884590a68578e31ad2e50fc",
+            "github_git_blob_sha": "31366c7d1f502cbef884590a68578e31ad2e50fc"
+          },
+          {
+            "path": "worker/approval-auto-reconcile.js",
+            "production_git_blob_sha": "a855d11dc046e22a0cae6a31a8907c8fcd997a0a",
+            "github_git_blob_sha": "a855d11dc046e22a0cae6a31a8907c8fcd997a0a"
+          },
+          {
+            "path": "worker/oauth-session-check.js",
+            "production_git_blob_sha": "e2b3825250852c4b3be39bd3683405c038809793",
+            "github_git_blob_sha": "e2b3825250852c4b3be39bd3683405c038809793"
+          },
+          {
+            "path": "worker/oauth.js",
+            "production_git_blob_sha": "3103b9f7449a02fed79b47e648a598a155d4dabc",
+            "github_git_blob_sha": "3103b9f7449a02fed79b47e648a598a155d4dabc"
+          },
+          {
+            "path": "worker/family.js",
+            "production_git_blob_sha": "050f1f03fc9981ab1d6fe954cca871618610ec35",
+            "github_git_blob_sha": "050f1f03fc9981ab1d6fe954cca871618610ec35"
+          },
+          {
+            "path": "src/plan-task-sort.mjs",
+            "production_git_blob_sha": "d16c2195d10420136c61cb7ba303dfcbe86925b7",
+            "github_git_blob_sha": "d16c2195d10420136c61cb7ba303dfcbe86925b7"
+          },
+          {
+            "path": "worker/routine-history.js",
+            "production_git_blob_sha": "8faa49188c4afc5d09ecca658b5f9b43575bc72c",
+            "github_git_blob_sha": "8faa49188c4afc5d09ecca658b5f9b43575bc72c"
+          },
+          {
+            "path": "worker/routine-assignments.js",
+            "production_git_blob_sha": "56c078f711696f1f25da9230bf8bf4a41f78d920",
+            "github_git_blob_sha": "56c078f711696f1f25da9230bf8bf4a41f78d920"
+          },
+          {
+            "path": "worker/life.js",
+            "production_git_blob_sha": "147b6dbf4a671e1782943669abddccdc6579fd68",
+            "github_git_blob_sha": "147b6dbf4a671e1782943669abddccdc6579fd68"
+          },
+          {
+            "path": "worker/plan-today.js",
+            "production_git_blob_sha": "f39e9bb55efd0e392ed2c702ec9ec5030ba5fb97",
+            "github_git_blob_sha": "f39e9bb55efd0e392ed2c702ec9ec5030ba5fb97"
+          },
+          {
+            "path": "worker/today-page.js",
+            "production_git_blob_sha": "40e764c42e9654152115bba223902a1d94f689ac",
+            "github_git_blob_sha": "40e764c42e9654152115bba223902a1d94f689ac"
+          },
+          {
+            "path": "worker/plan-summary.js",
+            "production_git_blob_sha": "639cabe693a2b719a2f444b64ec3de90f109d494",
+            "github_git_blob_sha": "639cabe693a2b719a2f444b64ec3de90f109d494"
+          },
+          {
+            "path": "worker/search.js",
+            "production_git_blob_sha": "3eb2b97a2b5b3ba3890d730daf0945f38927b783",
+            "github_git_blob_sha": "3eb2b97a2b5b3ba3890d730daf0945f38927b783"
+          },
+          {
+            "path": "worker/trips.js",
+            "production_git_blob_sha": "8500a444c0a73c9322196e3204d2ccdd33fb8478",
+            "github_git_blob_sha": "8500a444c0a73c9322196e3204d2ccdd33fb8478"
+          },
+          {
+            "path": "worker/media.js",
+            "production_git_blob_sha": "f563703c8edc03274036bf25f4d5b2a0fde34ea6",
+            "github_git_blob_sha": "f563703c8edc03274036bf25f4d5b2a0fde34ea6"
+          },
+          {
+            "path": "worker/backup.js",
+            "production_git_blob_sha": "af04e5c0191b7b98ae3663f0949baaa737b75e92",
+            "github_git_blob_sha": "af04e5c0191b7b98ae3663f0949baaa737b75e92"
+          },
+          {
+            "path": "worker/pets.js",
+            "production_git_blob_sha": "bbf4e3645eb2e9655d753f9259542deacceeac9d",
+            "github_git_blob_sha": "bbf4e3645eb2e9655d753f9259542deacceeac9d"
+          },
+          {
+            "path": "worker/goal-period-archive.js",
+            "production_git_blob_sha": "721d4c6e12831957174cb489f83b932985d0538d",
+            "github_git_blob_sha": "721d4c6e12831957174cb489f83b932985d0538d"
+          },
+          {
+            "path": "worker/portable.js",
+            "production_git_blob_sha": "f87fe64da0862851ae0f2f6928db08e32ef1cd51",
+            "github_git_blob_sha": "f87fe64da0862851ae0f2f6928db08e32ef1cd51"
+          },
+          {
+            "path": "worker/recycle.js",
+            "production_git_blob_sha": "4baf05e2117aca2882f4af8614b18dfc2c81f4fa",
+            "github_git_blob_sha": "4baf05e2117aca2882f4af8614b18dfc2c81f4fa"
+          },
+          {
+            "path": "worker/contribution.js",
+            "production_git_blob_sha": "a391bded0de2133a5e5131703da37c3f85e9a870",
+            "github_git_blob_sha": "a391bded0de2133a5e5131703da37c3f85e9a870"
+          },
+          {
+            "path": "worker/points.js",
+            "production_git_blob_sha": "f96688ecc91a9b37771b322537835f0f3268f378",
+            "github_git_blob_sha": "f96688ecc91a9b37771b322537835f0f3268f378"
+          },
+          {
+            "path": "worker/points-history.js",
+            "production_git_blob_sha": "45b0504b8f726fafab372840740c1bfc5f31de24",
+            "github_git_blob_sha": "45b0504b8f726fafab372840740c1bfc5f31de24"
+          },
+          {
+            "path": "worker/rewards.js",
+            "production_git_blob_sha": "7d75550d4459c9ad7bc3376b0b24c17bd95c9e45",
+            "github_git_blob_sha": "7d75550d4459c9ad7bc3376b0b24c17bd95c9e45"
+          },
+          {
+            "path": "worker/lottery.js",
+            "production_git_blob_sha": "13a5ce6ef1fe61c89a6583ce73c90776a0e2cbba",
+            "github_git_blob_sha": "13a5ce6ef1fe61c89a6583ce73c90776a0e2cbba"
+          },
+          {
+            "path": "worker/schedule-policy.js",
+            "production_git_blob_sha": "dff02f62115697693e7c1da9ebf863becbd3d3cb",
+            "github_git_blob_sha": "dff02f62115697693e7c1da9ebf863becbd3d3cb"
+          },
+          {
+            "path": "worker/four-app-release-env.js",
+            "production_git_blob_sha": "6d1adca2947d67518cc872c59c58c55e9692cc9c",
+            "github_git_blob_sha": "6d1adca2947d67518cc872c59c58c55e9692cc9c"
+          },
+          {
+            "path": "worker/index.js",
+            "production_git_blob_sha": "75d855e24221d5cb3546ba920be82cc94219645b",
+            "github_git_blob_sha": "75d855e24221d5cb3546ba920be82cc94219645b"
+          }
+        ],
+        "mismatches": [],
+        "unknown": [],
+        "method": "GET actual Worker script multipart without truncation; parse its source map sourcesContent, compute Git blob SHA-1 (blob <byte length>\\0<UTF-8 source>), compare each repository source against the fixed GitHub commit tree. Deployed version checked again after download.",
+        "post_download_deployment_unchanged": true,
+        "post_download_checked_at": "2026-12-02T04:45:13.020Z",
+        "scope": "All original Worker source files embedded in the production bundle source map matched. This is source consistency evidence, not a signed build attestation; static frontend assets and original compiler environment are not established by this comparison."
+      }
+    },
+    {
+      "name": "jp-document-assistant",
+      "compatibility_date": "2026-11-11",
+      "deployment": {
+        "id": "63a4332f-e709-49b5-8a65-55bffa19b407",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "versions": [
+          {
+            "version_id": "173450af-444b-4e6b-b9d6-28e00d1d7bdf",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-12-02T04:03:11.527627Z"
+      },
+      "versions": [
+        {
+          "id": "173450af-444b-4e6b-b9d6-28e00d1d7bdf",
+          "percentage": 100,
+          "number": 160,
+          "created_on": "2026-12-02T04:03:10.926175Z",
+          "source": "wrangler",
+          "annotations": {
+            "workers/triggered_by": "version_upload"
+          }
+        }
+      ],
+      "relevant_services": [
+        {
+          "name": "HOMEFLOW_BRIDGE_SERVICE",
+          "service": "homeflow",
+          "environment": "production"
+        },
+        {
+          "name": "STUDY_DOCUMENT_EXECUTION_SERVICE",
+          "service": "it-study-platform",
+          "environment": "production"
+        },
+        {
+          "name": "ZHIXUE_BRIDGE_SERVICE",
+          "service": "it-study-platform",
+          "environment": "production"
+        }
+      ],
+      "relevant_configuration": {
+        "APP_ENV": "production",
+        "DA_PUBLIC_ORIGIN": "https://jp-document-assistant.yupan6706.workers.dev",
+        "DOCUMENT_STUDY_EXECUTION_ENABLED": "true",
+        "HOMEFLOW_OAUTH_ORIGIN": "https://homeflow.yupan6706.workers.dev",
+        "HOMEFLOW_SSO_ENABLED": "true"
+      },
+      "relevant_secret_names_only": [
+        "DOCUMENT_APPROVAL_VERIFICATION_SECRET",
+        "DOCUMENT_STUDY_TARGET_SECRET",
+        "HOMEFLOW_BRIDGE_SECRET",
+        "HOMEFLOW_SSO_ENCRYPTION_KEY",
+        "HOMEFLOW_STUDY_EXECUTION_SECRET",
+        "STUDY_DOCUMENT_SOURCE_SECRET",
+        "ZHIXUE_BRIDGE_SECRET"
+      ],
+      "secret_values_read": false,
+      "deployed_worker_source_evidence": {
+        "worker": "jp-document-assistant",
+        "comparison_commit": "4576c6aebcb254a92d11fc150ad58eda8824c34e",
+        "download_sha256": "fb529e54932b13972fdb118dc6ce24a4fc225eab032eda38cc9459eccc626b4b",
+        "source_maps": 1,
+        "matches": [
+          {
+            "path": "worker/security.js",
+            "production_git_blob_sha": "5817da451588555ea64c4391e41302e164bc0e54",
+            "github_git_blob_sha": "5817da451588555ea64c4391e41302e164bc0e54"
+          },
+          {
+            "path": "worker/delivery-task.js",
+            "production_git_blob_sha": "45d99d01bc3673e326a911bb1f968f3d1e5a3d1b",
+            "github_git_blob_sha": "45d99d01bc3673e326a911bb1f968f3d1e5a3d1b"
+          },
+          {
+            "path": "worker/notice-context.js",
+            "production_git_blob_sha": "f80470a353ea42e10249c66c241ffed8f79b717f",
+            "github_git_blob_sha": "f80470a353ea42e10249c66c241ffed8f79b717f"
+          },
+          {
+            "path": "web/src/chinese-explanation.js",
+            "production_git_blob_sha": "99e1aac542334b8080a9a720fe119180d2b5fd2e",
+            "github_git_blob_sha": "99e1aac542334b8080a9a720fe119180d2b5fd2e"
+          },
+          {
+            "path": "worker/payment-notices.js",
+            "production_git_blob_sha": "2176ca635a04557f8b8f4f4aca10d9b4b1e16d4b",
+            "github_git_blob_sha": "2176ca635a04557f8b8f4f4aca10d9b4b1e16d4b"
+          },
+          {
+            "path": "worker/analysis.js",
+            "production_git_blob_sha": "cbb4147f2f65f304333dbe86246356aacf9bb620",
+            "github_git_blob_sha": "cbb4147f2f65f304333dbe86246356aacf9bb620"
+          },
+          {
+            "path": "shared/sbi-investment.js",
+            "production_git_blob_sha": "fe5416cb6185b16e5f09f1878347b895c0da0b61",
+            "github_git_blob_sha": "fe5416cb6185b16e5f09f1878347b895c0da0b61"
+          },
+          {
+            "path": "worker/http.js",
+            "production_git_blob_sha": "5086d5254ef2c7208834dab199983ba012da2190",
+            "github_git_blob_sha": "5086d5254ef2c7208834dab199983ba012da2190"
+          },
+          {
+            "path": "worker/upload.js",
+            "production_git_blob_sha": "4444b20106b9f77609315b29debe171e22ec132d",
+            "github_git_blob_sha": "4444b20106b9f77609315b29debe171e22ec132d"
+          },
+          {
+            "path": "worker/lifecycle.js",
+            "production_git_blob_sha": "07bfc627a15c1ecc0098b881f61eebd176ae44e0",
+            "github_git_blob_sha": "07bfc627a15c1ecc0098b881f61eebd176ae44e0"
+          },
+          {
+            "path": "worker/backup.js",
+            "production_git_blob_sha": "9ec73db0834edb95193a6433f4c0c95b6774170c",
+            "github_git_blob_sha": "9ec73db0834edb95193a6433f4c0c95b6774170c"
+          },
+          {
+            "path": "web/src/document-text.js",
+            "production_git_blob_sha": "0396cd7ed01964f7881be5c1ab517fcdeef7730f",
+            "github_git_blob_sha": "0396cd7ed01964f7881be5c1ab517fcdeef7730f"
+          },
+          {
+            "path": "worker/restore.js",
+            "production_git_blob_sha": "c30a2c482dc657ee0a995e2868eff52407b34d8c",
+            "github_git_blob_sha": "c30a2c482dc657ee0a995e2868eff52407b34d8c"
+          },
+          {
+            "path": "shared/balance-movement.js",
+            "production_git_blob_sha": "af526b83e36f6254081b43ec5890270225dc703a",
+            "github_git_blob_sha": "af526b83e36f6254081b43ec5890270225dc703a"
+          },
+          {
+            "path": "shared/japanese-readings.js",
+            "production_git_blob_sha": "530164d400a227cf8a4317739ab6381435fbe379",
+            "github_git_blob_sha": "530164d400a227cf8a4317739ab6381435fbe379"
+          },
+          {
+            "path": "worker/document-personal-sbi.js",
+            "production_git_blob_sha": "265d0914dc300c9e1320dd1dea260087205ca14e",
+            "github_git_blob_sha": "265d0914dc300c9e1320dd1dea260087205ca14e"
+          },
+          {
+            "path": "worker/bridge.js",
+            "production_git_blob_sha": "932be3423eadfc30ce78f3a6750662ed03710378",
+            "github_git_blob_sha": "932be3423eadfc30ce78f3a6750662ed03710378"
+          },
+          {
+            "path": "worker/document-intent-crypto.js",
+            "production_git_blob_sha": "3d5dcb94a61d411c2cb623dfe1bd923641f02192",
+            "github_git_blob_sha": "3d5dcb94a61d411c2cb623dfe1bd923641f02192"
+          },
+          {
+            "path": "worker/document-finance-account.js",
+            "production_git_blob_sha": "75692d865d4b1859eec21816552a051d8b0534b1",
+            "github_git_blob_sha": "75692d865d4b1859eec21816552a051d8b0534b1"
+          },
+          {
+            "path": "worker/document-member-approval.js",
+            "production_git_blob_sha": "c150dc935381f44070aaaaf1ac0463cc3ae1df05",
+            "github_git_blob_sha": "c150dc935381f44070aaaaf1ac0463cc3ae1df05"
+          },
+          {
+            "path": "worker/document-execution.js",
+            "production_git_blob_sha": "40bdbe69f0fe9a5688de4282e2590672094d7000",
+            "github_git_blob_sha": "40bdbe69f0fe9a5688de4282e2590672094d7000"
+          },
+          {
+            "path": "worker/document-task-source.js",
+            "production_git_blob_sha": "7eff3ff0d155b9ca3fdd19889dd430ef77170098",
+            "github_git_blob_sha": "7eff3ff0d155b9ca3fdd19889dd430ef77170098"
+          },
+          {
+            "path": "worker/document-study-source.js",
+            "production_git_blob_sha": "a291a1665a48fb7b394a1746848ea099643a09f1",
+            "github_git_blob_sha": "a291a1665a48fb7b394a1746848ea099643a09f1"
+          },
+          {
+            "path": "worker/ocr.js",
+            "production_git_blob_sha": "9f9bf672248f86aa3a81bd1ad21949ae593440cf",
+            "github_git_blob_sha": "9f9bf672248f86aa3a81bd1ad21949ae593440cf"
+          },
+          {
+            "path": "worker/ocr-space.js",
+            "production_git_blob_sha": "f7432aff2c3fb8134407d80c1739f3f484b6a7c1",
+            "github_git_blob_sha": "f7432aff2c3fb8134407d80c1739f3f484b6a7c1"
+          },
+          {
+            "path": "worker/google-browser-oauth.js",
+            "production_git_blob_sha": "6aa14f512e67c3a72634a817f2819278704f7b47",
+            "github_git_blob_sha": "6aa14f512e67c3a72634a817f2819278704f7b47"
+          },
+          {
+            "path": "worker/google-oauth.js",
+            "production_git_blob_sha": "8f83ba0ac3797aab6ebc4ec0eb40bf1a64370a6b",
+            "github_git_blob_sha": "8f83ba0ac3797aab6ebc4ec0eb40bf1a64370a6b"
+          },
+          {
+            "path": "worker/homeflow-sso.js",
+            "production_git_blob_sha": "8299dad8944bda754f39926ed8cd79d244f056d6",
+            "github_git_blob_sha": "8299dad8944bda754f39926ed8cd79d244f056d6"
+          },
+          {
+            "path": "worker/ocr-space-preview.js",
+            "production_git_blob_sha": "e918ffc3b1be7b012bd559c5be79d310a27071e8",
+            "github_git_blob_sha": "e918ffc3b1be7b012bd559c5be79d310a27071e8"
+          },
+          {
+            "path": "worker/ocr-import-preview.js",
+            "production_git_blob_sha": "a637509450b86ed5617084266b32afd855f18239",
+            "github_git_blob_sha": "a637509450b86ed5617084266b32afd855f18239"
+          },
+          {
+            "path": "worker/gemini-budget.js",
+            "production_git_blob_sha": "b838c89ad3b51840b237357fe507c107c22c1168",
+            "github_git_blob_sha": "b838c89ad3b51840b237357fe507c107c22c1168"
+          },
+          {
+            "path": "worker/intelligence.js",
+            "production_git_blob_sha": "edcffdebc35dbf98831b1db45adc9ca44169f719",
+            "github_git_blob_sha": "edcffdebc35dbf98831b1db45adc9ca44169f719"
+          },
+          {
+            "path": "worker/ai-jobs.js",
+            "production_git_blob_sha": "e4996a03ed7a62fe75e753ccb78a047568df0989",
+            "github_git_blob_sha": "e4996a03ed7a62fe75e753ccb78a047568df0989"
+          },
+          {
+            "path": "worker/calendar.js",
+            "production_git_blob_sha": "00e52da755002b4c9925ef21929727f8352d8322",
+            "github_git_blob_sha": "00e52da755002b4c9925ef21929727f8352d8322"
+          },
+          {
+            "path": "worker/document-translation.js",
+            "production_git_blob_sha": "c48cce1262a9f592cdf0b1f4bcf432e66f823303",
+            "github_git_blob_sha": "c48cce1262a9f592cdf0b1f4bcf432e66f823303"
+          },
+          {
+            "path": "worker/index.js",
+            "production_git_blob_sha": "42b9867e48f00bd4a3d8d0f14cc6f4862a2501f6",
+            "github_git_blob_sha": "42b9867e48f00bd4a3d8d0f14cc6f4862a2501f6"
+          }
+        ],
+        "mismatches": [],
+        "unknown": [],
+        "method": "GET actual Worker script multipart without truncation; parse its source map sourcesContent, compute Git blob SHA-1 (blob <byte length>\\0<UTF-8 source>), compare each repository source against the fixed GitHub commit tree. Deployed version checked again after download.",
+        "post_download_deployment_unchanged": true,
+        "post_download_checked_at": "2026-12-02T04:45:13.020Z",
+        "scope": "All original Worker source files embedded in the production bundle source map matched. This is source consistency evidence, not a signed build attestation; static frontend assets and original compiler environment are not established by this comparison."
+      }
+    },
+    {
+      "name": "it-study-platform",
+      "compatibility_date": "2026-10-22",
+      "deployment": {
+        "id": "0bacd473-4eae-45af-b1d5-4a694ede2993",
+        "source": "wrangler",
+        "strategy": "percentage",
+        "versions": [
+          {
+            "version_id": "58196de8-17b5-47f8-b1d8-b581987766ed",
+            "percentage": 100
+          }
+        ],
+        "created_on": "2026-12-02T04:21:05.70743Z"
+      },
+      "versions": [
+        {
+          "id": "58196de8-17b5-47f8-b1d8-b581987766ed",
+          "percentage": 100,
+          "number": 408,
+          "created_on": "2026-12-02T04:21:05.143979Z",
+          "source": "wrangler",
+          "annotations": {
+            "workers/triggered_by": "version_upload"
+          }
+        }
+      ],
+      "relevant_services": [
+        {
+          "name": "DOCUMENT_STUDY_HOMEFLOW_SERVICE",
+          "service": "homeflow",
+          "environment": "production"
+        },
+        {
+          "name": "DOCUMENT_STUDY_SOURCE_SERVICE",
+          "service": "jp-document-assistant",
+          "environment": "production"
+        },
+        {
+          "name": "HOMEFLOW_STUDY_SERVICE",
+          "service": "homeflow",
+          "environment": "production"
+        }
+      ],
+      "relevant_configuration": {
+        "APP_ENV": "production",
+        "DOCUMENT_STUDY_EXECUTION_ENABLED": "false",
+        "HOMEFLOW_OAUTH_ORIGIN": "https://homeflow.yupan6706.workers.dev",
+        "HOMEFLOW_STUDY_DAILY_PROGRESS_ENABLED": "true",
+        "HOMEFLOW_STUDY_DAILY_WORDS_ENABLED": "true",
+        "HOMEFLOW_STUDY_EXAMS_ENABLED": "true",
+        "HOMEFLOW_STUDY_GRAMMAR_ENABLED": "true",
+        "HOMEFLOW_STUDY_LANGUAGE_ENABLED": "true",
+        "HOMEFLOW_STUDY_LISTENING_ENABLED": "true",
+        "HOMEFLOW_STUDY_MOCK_ENABLED": "true",
+        "HOMEFLOW_STUDY_SENTENCES_ENABLED": "true",
+        "HOMEFLOW_STUDY_SSO_ENABLED": "true",
+        "HOMEFLOW_STUDY_VOCAB_ENABLED": "true",
+        "STUDY_PUBLIC_ORIGIN": "https://it-study-platform.yupan6706.workers.dev"
+      },
+      "relevant_secret_names_only": [
+        "DOCUMENT_STUDY_EXECUTION_SECRET",
+        "DOCUMENT_STUDY_PROOF_SECRET",
+        "DOCUMENT_STUDY_SOURCE_SECRET",
+        "GAS_TRANSLATOR_TOKEN",
+        "GAS_TRANSLATOR_URL",
+        "JPDA_BRIDGE_ENABLED",
+        "JPDA_BRIDGE_SECRET",
+        "JPDA_BRIDGE_STUDY_ACTOR_ID",
+        "STUDY_SSO_ENCRYPTION_KEY"
+      ],
+      "secret_values_read": false
+    }
+  ],
+  "study_candidate": {
+    "base_commit": "7835dda0aaa8a5e8c46ba01beb77dc86f6f64e80",
+    "source_sha256": {
+      "worker/homeflow-identity.ts": "c15eab0c4a307f5c3b19eb2e3b07192803968203d720a7c31e698c9adc6acf13",
+      "worker/request-safety.ts": "e054b318706e2db5088c3fae861df0644857128684d175e9de7cb096a8fa94df",
+      "worker/index.ts": "e3d973ed181cdbc783c36a86bc004ad1d86eba2d393584b7f4b1e0190673689f",
+      "worker/document-study-execution.ts": "826b93692629e2c1ccb226ba275d28e1af9eb225a894248f4a89678a6f46e90d",
+      "worker/document-study-apply.ts": "93cda9c544af3cfaf5249ff606bf4370f33b6f6e7ed4992c7513ad92f6e3260f"
+    },
+    "note": "包含本次 GAS 响应边界修复的工作树候选；实际函数及专项先红后绿证据见 gas_response_remediation。整体发布 SHA 与最终完整 CI 由主发布报告记录。"
+  },
+  "contract_review": [
+    {
+      "id": "homeflow-sso",
+      "status": "compatible_source_contract_and_local_regression_passed",
+      "study_sources": [
+        "worker/homeflow-identity.ts: start, parked, homeflowUser, finish, me, logout, verifiedStudyActor",
+        "worker/request-safety.ts: readBoundedText, serviceJson"
+      ],
+      "related_sources": [
+        "PTamako/homeflow@006d05bae81df919410383675a99e1c851a0701d/worker/oauth.js",
+        "PTamako/homeflow@006d05bae81df919410383675a99e1c851a0701d/worker/oauth-session-check.js"
+      ],
+      "controls": [
+        "HomeFlow 生产 OAuth redirect allowlist 包含知学精确 callback URL；客户端 it-study-platform 与 token/userinfo/session-introspection audience 相同。",
+        "随机 state/resume、PKCE S256、短时 pending、AES-GCM 加密临时验证器/授权码、Same-Origin POST、原 owner 的已签名旧会话证明及原子一次性 claim。",
+        "HomeFlow 授权码与短期 access token 为 180 秒；session assertion 最长 30 天但每次 introspection 仍校验原 HomeFlow 会话、有效用户及家庭成员关系。",
+        "知学令牌以 hash 存储；__Host-study_hf Cookie 为 Secure、HttpOnly、Path=/、SameSite=Strict；每次受保护访问调用 HomeFlow live introspection 校验 user/household/role/audience。",
+        "知学 SSO start 使用五分钟原子速率桶；请求/响应实际流量有字节上限；服务 fetch 和完整响应正文共用五秒 deadline；拒绝重定向、畸形响应、超大/慢速响应。",
+        "本地退出撤销知学会话并删除 Cookie；HomeFlow 原会话撤销会使后续知学访问失效。知学退出不声称是所有关联 App 的全局退出。"
+      ],
+      "remaining": [
+        "未使用真实用户完成生产交互式登录、退出、账号切换或关联解除。",
+        "未找到完整的用户自助 unlink 流程，不能将删除 Cookie 当作解除 HomeFlow 账户关联。"
+      ]
+    },
+    {
+      "id": "personal-document-to-study",
+      "status": "compatible_source_contract_and_local_regression_passed",
+      "study_sources": [
+        "worker/index.ts: documentAssistantBridge, signed document actor resolution"
+      ],
+      "related_sources": [
+        "PTamako/jp-document-assistant@4576c6aebcb254a92d11fc150ad58eda8824c34e/worker/bridge.js: authorizedMapping, config, validatedPayload, commitCandidate",
+        "PTamako/jp-document-assistant@4576c6aebcb254a92d11fc150ad58eda8824c34e/worker/homeflow-sso.js",
+        "PTamako/jp-document-assistant@4576c6aebcb254a92d11fc150ad58eda8824c34e/worker/index.js"
+      ],
+      "controls": [
+        "文档助手从已经服务端验证的 HomeFlow 用户/家庭身份构造 actor；文档及 candidate 必须归当前用户所有且 lifecycle=active；前端不能自行指定可信 actor。",
+        "调用使用配置好的 Service Binding 与固定路径，手动拒绝重定向，HMAC-SHA256 签名覆盖毫秒时间戳与完整原始 JSON；知学校验五分钟时间窗、恒定长度签名比较、source/operation 和规范幂等键。",
+        "用户需明确确认学习同步和隐私；只发送选定短词/句及必要的来源 ID、经验证的用户身份，不发送完整文档。",
+        "签名身份还必须匹配知学本地 active owner/member identity link；旧 alias 兼容路径只允许唯一 owner。该接口信任具备共享密钥的文档助手服务，不信任浏览器传入的用户 ID。",
+        "文档助手在来源内容/版本仍相同条件下原子 claim，同一 candidate 的不明结果以同一个幂等键重试。知学针对用户/幂等键拒绝不同内容的重放，句子 ID 稳定，写入与审计为 D1 batch；生词已有记录及删除 tombstone 不被覆盖。"
+      ],
+      "replay_semantics": "签名时间窗限制旧请求；同步副作用由幂等键去重，不声称每个合法签名只能传输一次。",
+      "remaining": [
+        "JP commitCandidate 的实际 Service Binding fetch 缺少明确覆盖 fetch+body 的总 deadline；两分钟 stale lease 与同键重试避免重复副作用，但不能给挂起调用提供确定的返回时限。",
+        "共享密钥只核查存在性元数据，未读取或导出值，未核对两端值相等；未以真实生产用户执行同步写入。",
+        "知学不在该签名入口再独立向 HomeFlow introspect，信任文档助手先验证身份以及自身 active identity link；应将此作为明确的服务信任边界。"
+      ]
+    },
+    {
+      "id": "private-document-translation",
+      "status": "compatible_contract_with_study_response_bounds_fixed_and_sender_followups_remaining",
+      "study_sources": [
+        "worker/index.ts: documentAssistantTranslateBridge, requestAppsScriptTranslation"
+      ],
+      "related_sources": [
+        "PTamako/jp-document-assistant@4576c6aebcb254a92d11fc150ad58eda8824c34e/worker/document-translation.js: fromZhixue, handleDocumentTranslation",
+        "PTamako/jp-document-assistant@4576c6aebcb254a92d11fc150ad58eda8824c34e/worker/index.js: ownedDocument translation POST route"
+      ],
+      "controls": [
+        "文档翻译 POST 验证当前用户拥有文档，并要求 confirm_google_translation=true；内容长度/分块数量有界，应用每天 80 块预算及原子任务 claim。",
+        "跨项目 payload 仅包含 source、operation、源/目标语言和文字块；不包含用户资料、文档 ID 或全量账户信息。",
+        "Service Binding 及 HMAC 采用同一时间戳/原文契约，目标语言固定 ja 到 zh-CN；知学验证实际请求字节上限。",
+        "该私有文档路径只使用已配置 GAS 翻译服务，失败不会降级到 MyMemory 或 Workers AI；未启用额外收费 API。",
+        "GAS URL 受信任域名检查且重定向不会携带原始 token；相关拒绝、未配置与失败分支有回归。",
+        "知学 GAS 响应已改为复用 readBoundedText：实际 UTF-8 字节最多 65,536；初 POST、至多一次可信 GET 重定向及完整响应读取共用一个 10,000 毫秒 deadline/AbortSignal，短于 JP 调用方16秒。显式 Promise.race 对不遵守 abort 的 fetch/响应流也保证调用返回；超时后的迟到响应取消且不会启动后续重定向。",
+        "超大/畸形响应保持 unexpected_response，超时保持 network_error，其余既有状态保持；不向日志输出 Token、文本或上游原始正文。对正常 fetch，AbortSignal 本来就可以取消响应流，补丁增加的是可验证的硬字节上限、跨 hop 总预算和非协作边界防护。"
+      ],
+      "remaining": [
+        "JP 发送端已配置16秒 AbortSignal；正常 fetch 通常会同时中止响应流。本轮未改动 JP 或独立验证其在非协作 fetch/body 情况下的总 deadline；知学接收后的 GAS 调用已完成10秒总 deadline 与64 KiB响应限制。",
+        "接收端没有为翻译请求保存一次性 nonce/幂等翻译缓存；合法签名在五分钟内重复提交可能重复消耗 GAS 调用，发送端常规预算/claim 不等于接收端重放拒绝。本补丁未改变重试语义。",
+        "未向外部服务提交真实私有文档，翻译准确度与生产 GAS 服务可用性不在本次只读契约测试中得出结论。"
+      ]
+    },
+    {
+      "id": "legacy-household-approval-execution",
+      "status": "disabled_at_study_production_keep_disabled",
+      "study_sources": [
+        "worker/document-study-execution.ts",
+        "worker/document-study-apply.ts"
+      ],
+      "related_sources": [
+        "PTamako/homeflow@006d05bae81df919410383675a99e1c851a0701d/worker approval verification implementation",
+        "PTamako/jp-document-assistant@4576c6aebcb254a92d11fc150ad58eda8824c34e/worker/document-study-source.js"
+      ],
+      "controls": [
+        "知学 DOCUMENT_STUDY_EXECUTION_ENABLED=false 已在实际生产配置读出；该标志与现有个人 HMAC 同步入口不同，不代表个人同步关闭。",
+        "已存在的执行代码对 server-only header、精确 envelope、域隔离 HMAC、时间戳、execution nonce、HomeFlow 正在执行的审批证明及 JP 当前文档拥有者/版本/预留状态做交叉校验。",
+        "首次写入验证完整 snapshot hash、家庭成员关系及不同 owner 审批者，原子保存 receipt/audit；重复读取原始 receipt 不产生第二次写入。"
+      ],
+      "remaining": [
+        "该停用路径仍先 req.text()/response.text() 再检查长度，缺少流式读取的硬字节上限和完整服务 deadline。重新启用前需要独立整改、测试与发布；本批未启用。"
+      ]
+    }
+  ],
+  "executed_tests": {
+    "command": "node --test scripts/homeflow-sso-isolated.test.mjs scripts/document-bridge-owner-scope.test.mjs scripts/document-assistant-translation-bridge.test.mjs scripts/document-study-execution.test.mjs scripts/document-study-apply.test.mjs scripts/request-safety.test.mjs",
+    "passed": 65,
+    "failed": 0,
+    "skipped": 0,
+    "duration_ms": 2305.595751,
+    "test_source_sha256": {
+      "scripts/homeflow-sso-isolated.test.mjs": "22846d20503fbd90466e1b94c05e68c1dc70d21959480a0624c85a1d5b370817",
+      "scripts/document-bridge-owner-scope.test.mjs": "bdaf8cac54118cbfac2c916481861825f97fb49d18ca7649186c6ae8362150e3",
+      "scripts/document-assistant-translation-bridge.test.mjs": "148ab29be3073a1175e856593076002907a88bdda00ca6b2c0abdd3f09dbf0f6",
+      "scripts/document-study-execution.test.mjs": "92ef02c18cd3890249bc854aa05c031f7cc97ace8751fe2652cd2ce061aab792",
+      "scripts/document-study-apply.test.mjs": "ce958424a105621a0b454c7992d106914481e4f1f1b2d4f76187862e53f5fdb1",
+      "scripts/request-safety.test.mjs": "9fcaaf5484e4fce20f57140c0a3071086cfea57a1a75d7d12c3289490dfb89ee"
+    },
+    "log_sha256": "b695bcc53f61fd69a092798ca17f249c95242c35911029f9a1e1cffde3bf50d1",
+    "test_level": "Node runtime + local SQLite / mocked service boundaries, executing actual implementation. Does not replace authenticated production end-to-end tests.",
+    "source_snapshot": "prior_study_candidate：该65项结果为 GAS 响应补丁前的集成检查。随后受影响的 GAS/私有文档/词典/请求安全共57项全过，记录在 gas_response_remediation；这两组有重叠，不能简单相加。"
+  },
+  "open_items": [
+    {
+      "id": "INT-01",
+      "priority": "P1 availability",
+      "scope": "jp-document-assistant/worker/bridge.js",
+      "issue": "个人同步没有覆盖 fetch 与响应流的总 deadline。",
+      "next_step": "在关联项目独立增加请求+body deadline，保留稳定幂等键、未知结果重试语义；独立回归并发布后再验真。"
+    },
+    {
+      "id": "INT-02",
+      "priority": "P2 resource hardening",
+      "scope": "private document translation replay budget; JP sender exceptional timeout behaviour",
+      "issue": "有效签名窗口内的翻译重放仍可重复消耗上游调用。知学 GAS 已修复10秒总deadline及64 KiB响应上限；JP发送端仅本次保持不变。",
+      "next_step": "单独设计不破坏正常重试的请求摘要幂等/原子预算，不保存原始私有文本或凭据；关联项目独立测试非协作fetch/body边界。不要将既有AbortSignal笼统描述为无效。"
+    },
+    {
+      "id": "INT-03",
+      "priority": "required before enabling dormant feature",
+      "scope": "legacy household approval execution",
+      "issue": "停用路径缺少流式 body 限制和确定总 timeout。",
+      "next_step": "保持 disabled；重启需求下独立改造并检验两关联服务精确协议及 nonce 语义。"
+    },
+    {
+      "id": "INT-04",
+      "priority": "acceptance not performed",
+      "scope": "production identity and private data",
+      "issue": "本次未进行真实账号 HomeFlow 登录、全局退出、unlink、跨设备、文档写入及恢复操作。",
+      "next_step": "在合成隔离账户或用户参与的真实账号流程进行验收；保留个人数据并核对每一端实际身份。"
+    }
+  ],
+  "limitations": [
+    "Cloudflare 版本 annotations 未包含 Git SHA，因此采用实际部署模块/source-map 与固定 Git tree 的逐文件比对，而没有将仓库 main 直接当作线上版本。",
+    "公共 HTTP /version.json 探测在当前网络受到 403/503 或 SPA HTML 回退影响，不能用于关联 Worker 版本判断或断言站点故障。",
+    "共享密钥存在性不证明其值相等；未读取 Secret 值、用户文档、学习记录或凭据。",
+    "未修改、重新部署关联项目；未创建 Worker/D1/preview、付费服务或 DNS。",
+    "未对整个 HomeFlow/JP 仓库所有业务功能给出安全认证；结论仅覆盖列出的集成边界。"
+  ],
+  "updated_at_utc": "2026-12-02T04:52:27.371997+00:00",
+  "updated_at_jst": "2026-12-02T13:52:27.372017+09:00",
+  "prior_study_candidate": {
+    "base_commit": "7835dda0aaa8a5e8c46ba01beb77dc86f6f64e80",
+    "source_sha256": {
+      "worker/homeflow-identity.ts": "c15eab0c4a307f5c3b19eb2e3b07192803968203d720a7c31e698c9adc6acf13",
+      "worker/request-safety.ts": "e054b318706e2db5088c3fae861df0644857128684d175e9de7cb096a8fa94df",
+      "worker/index.ts": "c8a2ab1c96bb4e5f7fa18622f29005664012e445ff8a919170263856cad8f233",
+      "worker/document-study-execution.ts": "826b93692629e2c1ccb226ba275d28e1af9eb225a894248f4a89678a6f46e90d",
+      "worker/document-study-apply.ts": "93cda9c544af3cfaf5249ff606bf4370f33b6f6e7ed4992c7513ad92f6e3260f"
+    },
+    "note": "基于工作树最终候选；这些哈希识别实际被审查和测试的源文件。最终合并 SHA 由主发布报告记录。"
+  },
+  "gas_response_remediation": {
+    "modified_function": "worker/index.ts: requestAppsScriptTranslation",
+    "response_byte_limit": 65536,
+    "total_deadline_ms": 10000,
+    "deadline_scope": [
+      "initial POST",
+      "at most one trusted GET redirect",
+      "complete response body"
+    ],
+    "prior_function_sha256": "127c439e4cb36aca2592d2e8926e32662eea73c4ab4f1620849398a5b4d0dfa4",
+    "current_function_sha256": "b205b78f61d08743e65190592b1be2efd8c5b01ecc7e121eadbc83eb6f53d93c",
+    "test_source_sha256": "325f358975a431ea26b5846042c63d13813b7f186b53f8263ea43f24ca7a97ff",
+    "baseline": {
+      "passed": 2,
+      "failed": 6,
+      "log_sha256": "47e0a1e9ef7ff9d47f9bbb9ab69bc26a08c09e5ecf8985582f743006bbe5e6df"
+    },
+    "after": {
+      "passed": 8,
+      "failed": 0,
+      "log_sha256": "ae4a3a22decdd2ff5bda06e6336363dd079fb5bbdb85568fe3e30dc7ffbf86d2"
+    },
+    "related_suite": {
+      "passed": 57,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "55652ce84dc4d527ca83ffc591d262e61f6416aecafbb298742473ccf0fae828",
+      "command": "node --test scripts/apps-script-response-bounds.test.mjs scripts/request-safety.test.mjs scripts/document-assistant-translation-bridge.test.mjs scripts/dictionary-translation-provider.test.mjs scripts/dictionary-acceptance.test.mjs"
+    },
+    "worker_strict": {
+      "command": "npm run typecheck:worker",
+      "exit_code": 0,
+      "log_sha256": "64bf3da5aa6acd352b0ca25c323ea6e101fc901cd7eeaf2653d3cfb0b821d591"
+    },
+    "test_method": "Actual production function extracted via TypeScript AST and executed with real Response/ReadableStream/readBoundedText; synthetic network and deterministic virtual clock. Legacy AbortSignal.timeout also runs on the clock, so failures do not simply omit signal abortion. No real Google request or private document is used.",
+    "changes": [
+      "只修改知学 requestAppsScriptTranslation，未修改相关项目、签名格式或旧审批开关。",
+      "新增独立runtime回归并先在旧函数运行，2过6失败；补丁后8/8，相关57/57，strict通过。",
+      "首个POST保留Token、仅允许既有可信域GET重定向且不重发Token、禁止第二跳；私有文档仍不使用外部fallback。"
+    ],
+    "acceptance_cases": [
+      "64 KiB恰好上限与跨字节UTF-8分块成功",
+      "超过实际字节上限且Content-Length伪报为1时提前取消",
+      "一次可信重定向共享signal与总预算且首响应被丢弃",
+      "无配置/非可信URL在任何请求前拒绝",
+      "现有HTTP、Google登录、二次跳转、malformed JSON/UTF-8及provider状态不泄漏正文",
+      "fetch忽略abort时仍按deadline返回，迟到重定向不得发起第二请求",
+      "响应流停滞甚至cancel确认不返回时，调用仍结束",
+      "首请求6秒、第二请求3秒后body仅剩1秒预算"
+    ]
+  }
+}
