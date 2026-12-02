@@ -82,8 +82,9 @@ test('idempotent additive migration preserves existing 44 card IDs and personal 
   }
 })
 
-test('advanced content is prebundled, not loaded by per-card D1 queries', () => {
-  assert.match(app, /import \{ advancedLanguageCardsBatch2 \} from '\.\/advanced-language-cards-batch2'/)
+test('advanced content uses parallel static chunks with the corpus, without per-card D1 queries', () => {
+  assert.doesNotMatch(app, /import \{ advancedLanguageCards(?:Batch2)? \} from/)
+  assert.match(app, /Promise\.all\(\[\s*fetchLanguageCorpus<LanguageCard>\(language, controller\.signal\),\s*import\('\.\/advanced-language-cards'\),\s*import\('\.\/advanced-language-cards-batch2'\),\s*\]\)/)
   assert.match(app, /advancedLanguageCardsBatch2\.filter\(card => card\.language === language\)/)
   assert.match(app, /fetchLanguageCorpus<LanguageCard>\(language, controller\.signal\)/)
   assert.match(app, /const lessons: LanguageCard\[\] = \[/)

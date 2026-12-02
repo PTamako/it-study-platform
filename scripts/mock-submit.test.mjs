@@ -18,7 +18,10 @@ const uuid = '00000000-0000-4000-8000-000000000001'
 function setup(sectionB = 12) {
   const sql = new DatabaseSync(':memory:')
   sql.exec(`
-    CREATE TABLE questions(id TEXT PRIMARY KEY, track_id TEXT, topic TEXT, exam_section TEXT, answer_json TEXT, explanation TEXT DEFAULT 'review');
+    CREATE TABLE questions(id TEXT PRIMARY KEY, track_id TEXT, topic TEXT, exam_section TEXT,
+      exam_section_method TEXT DEFAULT 'explicit', question_kind TEXT DEFAULT 'standard',
+      source_type TEXT DEFAULT 'generated', source_reference TEXT DEFAULT '',
+      answer_json TEXT, explanation TEXT DEFAULT 'review');
     CREATE TABLE mock_exam_submissions(id TEXT PRIMARY KEY, track_id TEXT, exam_section TEXT, payload_json TEXT, result_json TEXT);
     CREATE TABLE study_attempts(id TEXT PRIMARY KEY, question_id TEXT, user_answer_json TEXT, is_correct INTEGER, duration_seconds INTEGER);
     CREATE TABLE question_review_state(question_id TEXT PRIMARY KEY,track_id TEXT,review_count INTEGER,correct_streak INTEGER,last_result TEXT,next_review_at TEXT,mastered INTEGER,updated_at TEXT);

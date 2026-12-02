@@ -142,7 +142,7 @@ async function adopt(req:Request,env:StudyEnv,url:URL,user:Actor){
   'SELECT language,term,json_valid(entry_json) AS entry_valid FROM saved_vocabulary_entries_v2 '+
   'WHERE language>? OR (language=? AND term>?) '+
   'ORDER BY language,term LIMIT 21')
-  .bind(page.language,page.language,page.term).all<{language:string;term:string}>()).results||[]
+  .bind(page.language,page.language,page.term).all<{language:string;term:string;entry_valid:number}>()).results||[]
  const chosen=rows.slice(0,20)
  if(!chosen.length)return json({ok:true,adopted:0,
   has_more:false,next_cursor:null,scope:'owner_only'})

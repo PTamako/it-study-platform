@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs'
 // relative imports resolve without network access or special TS loaders.
 const moduleSource = readFileSync(new URL('../worker/chinese-word-dictionary.ts', import.meta.url), 'utf8')
 const requestSafetySource = readFileSync(new URL('../worker/request-safety.ts', import.meta.url), 'utf8')
+const examQuestionPolicySource = readFileSync(new URL('../worker/exam-question-policy.ts', import.meta.url), 'utf8')
+const examQuestionPolicyImport = "import { reviewedFeSampleIds, sgSameSittingAliasExclusionSql, hasEquivalentSgQuestions, isReviewedFeSample } from './exam-question-policy'"
 const requestSafetyImport = "import { BodyTooLargeError, readBoundedText, readJsonObject } from './request-safety'"
 const providerImport = "import { eligibleChineseWord, fetchChineseWordMetadata } from './chinese-word-dictionary'"
 const studyIdentityImport = "import { homeflowStudyIdentity, verifiedStudyActor } from './homeflow-identity'"
@@ -26,6 +28,7 @@ export function inlineChineseDictionary(workerSource) {
   // identity-only SSO module import cannot resolve there; those tests exercise
   // only legacy routes and must NEVER treat an SSO token as legacy auth.
   const withProvider = workerSource.replace(providerImport, moduleSource).replace(requestSafetyImport, requestSafetySource)
+    .replace(examQuestionPolicyImport, examQuestionPolicySource)
   return withProvider
     .replace(studyIdentityImport,
       "const homeflowStudyIdentity = async () => new Response('SSO disabled', {status:503});const verifiedStudyActor = async()=>null")

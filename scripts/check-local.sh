@@ -74,6 +74,7 @@ node scripts/generate_fe_exemption_20200614_q07_q10.mjs
 node scripts/generate_fe_2019_spring_am_71_80.mjs
 printf '\n[4/7] Typecheck\n'
 npm run typecheck
+npm run typecheck:worker
 printf '\n[5/7] Unit/integration regression tests\n'
 npm test
 printf '\n[6/7] Production frontend build\n'

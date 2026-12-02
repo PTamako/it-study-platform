@@ -1,0 +1,467 @@
+{
+  "scope": "independent local read-only metadata verification; not human answer review",
+  "pairs": [
+    {
+      "year": 2023,
+      "question": 1,
+      "ids": [
+        "sg-official-2023-01",
+        "sg-official-r05-2023-q01"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2023,
+      "question": 2,
+      "ids": [
+        "sg-official-2023-02",
+        "sg-official-r05-2023-q02"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2023,
+      "question": 3,
+      "ids": [
+        "sg-official-2023-03",
+        "sg-official-r05-2023-q03"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2023,
+      "question": 4,
+      "ids": [
+        "sg-official-2023-04",
+        "sg-official-r05-2023-q04"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2023,
+      "question": 5,
+      "ids": [
+        "sg-official-2023-05",
+        "sg-official-r05-2023-q05"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2023,
+      "question": 6,
+      "ids": [
+        "sg-official-2023-06",
+        "sg-official-r05-2023-q06"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2023,
+      "question": 7,
+      "ids": [
+        "sg-official-2023-07",
+        "sg-official-r05-2023-q07"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2023,
+      "question": 8,
+      "ids": [
+        "sg-official-2023-08",
+        "sg-official-r05-2023-q08"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2023,
+      "question": 9,
+      "ids": [
+        "sg-official-2023-09",
+        "sg-official-r05-2023-q09"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2023,
+      "question": 10,
+      "ids": [
+        "sg-official-2023-10",
+        "sg-official-r05-2023-q10"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2023,
+      "question": 11,
+      "ids": [
+        "sg-official-2023-11",
+        "sg-official-r05-2023-q11"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2023,
+      "question": 12,
+      "ids": [
+        "sg-official-2023-12",
+        "sg-official-r05-2023-q12"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2024,
+      "question": 1,
+      "ids": [
+        "sg-official-2024-01",
+        "sg-official-r06-2024-q01"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2024,
+      "question": 2,
+      "ids": [
+        "sg-official-2024-02",
+        "sg-official-r06-2024-q02"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2024,
+      "question": 3,
+      "ids": [
+        "sg-official-2024-03",
+        "sg-official-r06-2024-q03"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2024,
+      "question": 4,
+      "ids": [
+        "sg-official-2024-04",
+        "sg-official-r06-2024-q04"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2024,
+      "question": 5,
+      "ids": [
+        "sg-official-2024-05",
+        "sg-official-r06-2024-q05"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2024,
+      "question": 6,
+      "ids": [
+        "sg-official-2024-06",
+        "sg-official-r06-2024-q06"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2024,
+      "question": 7,
+      "ids": [
+        "sg-official-2024-07",
+        "sg-official-r06-2024-q07"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2024,
+      "question": 8,
+      "ids": [
+        "sg-official-2024-08",
+        "sg-official-r06-2024-q08"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2024,
+      "question": 9,
+      "ids": [
+        "sg-official-2024-09",
+        "sg-official-r06-2024-q09"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2024,
+      "question": 10,
+      "ids": [
+        "sg-official-2024-10",
+        "sg-official-r06-2024-q10"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2024,
+      "question": 11,
+      "ids": [
+        "sg-official-2024-11",
+        "sg-official-r06-2024-q11"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2024,
+      "question": 12,
+      "ids": [
+        "sg-official-2024-12",
+        "sg-official-r06-2024-q12"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2025,
+      "question": 1,
+      "ids": [
+        "sg-official-2025-01",
+        "sg-official-r07-2025-q01"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2025,
+      "question": 2,
+      "ids": [
+        "sg-official-2025-02",
+        "sg-official-r07-2025-q02"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2025,
+      "question": 3,
+      "ids": [
+        "sg-official-2025-03",
+        "sg-official-r07-2025-q03"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2025,
+      "question": 4,
+      "ids": [
+        "sg-official-2025-04",
+        "sg-official-r07-2025-q04"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2025,
+      "question": 5,
+      "ids": [
+        "sg-official-2025-05",
+        "sg-official-r07-2025-q05"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2025,
+      "question": 6,
+      "ids": [
+        "sg-official-2025-06",
+        "sg-official-r07-2025-q06"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2025,
+      "question": 7,
+      "ids": [
+        "sg-official-2025-07",
+        "sg-official-r07-2025-q07"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2025,
+      "question": 8,
+      "ids": [
+        "sg-official-2025-08",
+        "sg-official-r07-2025-q08"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2025,
+      "question": 9,
+      "ids": [
+        "sg-official-2025-09",
+        "sg-official-r07-2025-q09"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2025,
+      "question": 10,
+      "ids": [
+        "sg-official-2025-10",
+        "sg-official-r07-2025-q10"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2025,
+      "question": 11,
+      "ids": [
+        "sg-official-2025-11",
+        "sg-official-r07-2025-q11"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    },
+    {
+      "year": 2025,
+      "question": 12,
+      "ids": [
+        "sg-official-2025-12",
+        "sg-official-r07-2025-q12"
+      ],
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_sg_qs.pdf",
+      "section": "A",
+      "source_type": "official",
+      "answer_equal": true
+    }
+  ],
+  "pair_count": 36,
+  "all_present": true,
+  "all_same_source_answer_section": true,
+  "canonical_sha256": "61a641ee753b5c5d06b91711152fa8e0a6a3480b69445182ddc20985c20f6598",
+  "reviewed_on": "2026-12-02",
+  "review_type": "independent AI code and local-data review; not human content review",
+  "policy_file": "worker/exam-question-policy.ts",
+  "policy_file_sha256": "cc34edfba6828939d8cdf9c3137dbbd971991bdcf39c64d4a3e462df90ff732f",
+  "local_question_counts": {
+    "raw_sg_rows": 1404,
+    "same_sitting_alias_rows": 36,
+    "ordinary_practice_unique_source_rows": 1368,
+    "generated_A": 668,
+    "generated_B": 288,
+    "official_A": 436,
+    "official_B": 12
+  },
+  "accepted_properties": [
+    "Only the 36 explicit same-sitting source pairs are removed from new ordinary practice and mock draws; no question or history row is deleted.",
+    "Source URL, official classification, A section, matching answer and existing counterpart are required for draw exclusion.",
+    "Changed provenance or answer, missing counterparts, unrelated IDs and different years retain their own identities.",
+    "Submission receipt lookup precedes the new equivalence check; already-saved receipts replay unchanged.",
+    "A pre-update paper containing only one short representation still grades and saves.",
+    "Normal practice page counts and item filtering use the same policy; original-ID wrong-question/history access remains available.",
+    "No new D1 bound parameters; all tested submissions remain within the 100-parameter limit.",
+    "The reviewed 36 keys are the outer SQL loop; both source rows use primary-key seeks.",
+    "Legacy and personal FE B grading share the same 26 reviewed sample-ID classification as drawing."
+  ],
+  "test_scope": "scripts/sg-official-aliases.test.mjs: 7 runtime cases using all actual migrations; full final regression is recorded in the main takeover report.",
+  "production_limit": "The counts above are local read-only verification. Confirm production API counts and actual deployment identifiers separately."
+}

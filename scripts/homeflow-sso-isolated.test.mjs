@@ -15,6 +15,7 @@ const source=readFileSync(new URL('../worker/homeflow-identity.ts',import.meta.u
 writeFileSync(join(dir,'homeflow-identity.mts'),source)
 writeFileSync(join(dir,'auth.mts'),readFileSync(new URL('../worker/auth.ts',import.meta.url),'utf8'))
 writeFileSync(join(dir,'request-safety.mts'),readFileSync(new URL('../worker/request-safety.ts',import.meta.url),'utf8'))
+writeFileSync(join(dir,'exam-question-policy.mts'),readFileSync(new URL('../worker/exam-question-policy.ts',import.meta.url),'utf8'))
 writeFileSync(join(dir,'homeflow-vocabulary.mts'),
  readFileSync(new URL('../worker/homeflow-vocabulary.ts',import.meta.url),'utf8')
   .replace("from './homeflow-identity'","from './homeflow-identity.mts'"))
@@ -29,10 +30,12 @@ writeFileSync(join(dir,'homeflow-language.mts'),
   .replace("from './homeflow-identity'","from './homeflow-identity.mts'"))
 writeFileSync(join(dir,'homeflow-exams.mts'),
  readFileSync(new URL('../worker/homeflow-exams.ts',import.meta.url),'utf8')
-  .replace("from './homeflow-identity'","from './homeflow-identity.mts'"))
+  .replace("from './homeflow-identity'","from './homeflow-identity.mts'")
+  .replace("from './exam-question-policy'","from './exam-question-policy.mts'"))
 writeFileSync(join(dir,'homeflow-mock.mts'),
  readFileSync(new URL('../worker/homeflow-mock.ts',import.meta.url),'utf8')
-  .replace("from './homeflow-identity'","from './homeflow-identity.mts'"))
+  .replace("from './homeflow-identity'","from './homeflow-identity.mts'")
+  .replace("from './exam-question-policy'","from './exam-question-policy.mts'"))
 writeFileSync(join(dir,'homeflow-mock-receipts.mts'),
  readFileSync(new URL('../worker/homeflow-mock-receipts.ts',import.meta.url),'utf8')
   .replace("from './homeflow-identity'","from './homeflow-identity.mts'"))
@@ -118,7 +121,7 @@ function sqliteEnv(){
  question_type TEXT NOT NULL DEFAULT 'single_choice',prompt TEXT NOT NULL DEFAULT '',
  options_json TEXT NOT NULL DEFAULT '[]',answer_json TEXT NOT NULL,
  explanation TEXT NOT NULL DEFAULT '',exam_section TEXT NOT NULL DEFAULT '',
- source_type TEXT NOT NULL DEFAULT 'generated');
+ source_type TEXT NOT NULL DEFAULT 'generated',source_reference TEXT NOT NULL DEFAULT '');
  CREATE TABLE study_attempts(id TEXT PRIMARY KEY,question_id TEXT REFERENCES questions(id),
  user_answer_json TEXT NOT NULL,is_correct INTEGER NOT NULL,duration_seconds INTEGER NOT NULL DEFAULT 0,
  answered_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);

@@ -1,0 +1,2348 @@
+{
+  "generatedAt": "2026-12-02T04:34:56.787Z",
+  "environment": "local production bundle, synthetic API; service workers blocked (separate PWA suite); browser simulation, not physical iPhone/iPad/Pencil",
+  "cases": [
+    {
+      "engine": "chromium",
+      "browserVersion": "158.0.8127.0",
+      "name": "desktop-dark",
+      "width": 1440,
+      "height": 1000,
+      "colorScheme": "dark",
+      "canvasPreserved": true,
+      "login": "pass",
+      "home": "pass",
+      "examStates": "pass",
+      "Japanese": "pass",
+      "English": "pass",
+      "dictionary": "pass",
+      "lazyChunks": 2,
+      "horizontalOverflow": false,
+      "moduleNavigation": "pass (top on change, retained answers)",
+      "pageErrors": [],
+      "contrast": [
+        {
+          "label": "HomeFlow login description",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            34,
+            46,
+            67
+          ],
+          "contrast": 11.51
+        },
+        {
+          "label": "HomeFlow login button",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            36,
+            108,
+            87
+          ],
+          "contrast": 6.25
+        },
+        {
+          "label": "legacy recovery label",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "legacy password input",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "home secondary text",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            16,
+            22,
+            35
+          ],
+          "contrast": 9.97
+        },
+        {
+          "label": "home module title",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "home module subtitle",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        },
+        {
+          "label": "empty chart label",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "daily progress percentage",
+          "color": [
+            165,
+            177,
+            255
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 7.84
+        },
+        {
+          "label": "primary call to action",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            82,
+            100,
+            215
+          ],
+          "contrast": 5.04
+        },
+        {
+          "label": "pseudocode text",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "answer text",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "selected answer text",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            32,
+            43,
+            63
+          ],
+          "contrast": 11.98
+        },
+        {
+          "label": "submitted answer text",
+          "color": [
+            164,
+            228,
+            198
+          ],
+          "background": [
+            28,
+            58,
+            52
+          ],
+          "contrast": 8.5
+        },
+        {
+          "label": "correct answer label",
+          "color": [
+            164,
+            228,
+            198
+          ],
+          "background": [
+            27,
+            59,
+            51
+          ],
+          "contrast": 8.43
+        },
+        {
+          "label": "correct answer explanation",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            27,
+            59,
+            51
+          ],
+          "contrast": 6.73
+        },
+        {
+          "label": "incorrect answer label",
+          "color": [
+            255,
+            183,
+            194
+          ],
+          "background": [
+            69,
+            41,
+            52
+          ],
+          "contrast": 7.9
+        },
+        {
+          "label": "Japanese translation",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "Japanese explanation",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        },
+        {
+          "label": "Japanese reading",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        },
+        {
+          "label": "lesson source/progress label",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        },
+        {
+          "label": "selected language",
+          "color": [
+            189,
+            198,
+            255
+          ],
+          "background": [
+            48,
+            59,
+            99
+          ],
+          "contrast": 6.57
+        },
+        {
+          "label": "English translation",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "dictionary input",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "dictionary headword",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "dictionary definition",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "browserVersion": "158.0.8127.0",
+      "name": "desktop-light",
+      "width": 1440,
+      "height": 1000,
+      "colorScheme": "light",
+      "canvasPreserved": true,
+      "login": "pass",
+      "home": "pass",
+      "examStates": "pass",
+      "Japanese": "pass",
+      "English": "pass",
+      "dictionary": "pass",
+      "lazyChunks": 2,
+      "horizontalOverflow": false,
+      "moduleNavigation": "pass (top on change, retained answers)",
+      "pageErrors": [],
+      "contrast": [
+        {
+          "label": "HomeFlow login description",
+          "color": [
+            40,
+            44,
+            64
+          ],
+          "background": [
+            247,
+            248,
+            255
+          ],
+          "contrast": 13
+        },
+        {
+          "label": "HomeFlow login button",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            36,
+            108,
+            87
+          ],
+          "contrast": 6.25
+        },
+        {
+          "label": "legacy recovery label",
+          "color": [
+            52,
+            57,
+            77
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 11.42
+        },
+        {
+          "label": "legacy password input",
+          "color": [
+            37,
+            42,
+            62
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 14.19
+        },
+        {
+          "label": "home secondary text",
+          "color": [
+            98,
+            107,
+            131
+          ],
+          "background": [
+            247,
+            248,
+            252
+          ],
+          "contrast": 5.01
+        },
+        {
+          "label": "home module title",
+          "color": [
+            40,
+            44,
+            64
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 13.77
+        },
+        {
+          "label": "home module subtitle",
+          "color": [
+            98,
+            107,
+            131
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 5.32
+        },
+        {
+          "label": "empty chart label",
+          "color": [
+            98,
+            103,
+            125
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 5.59
+        },
+        {
+          "label": "daily progress percentage",
+          "color": [
+            98,
+            107,
+            215
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 4.56
+        },
+        {
+          "label": "primary call to action",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            89,
+            104,
+            223
+          ],
+          "contrast": 4.7
+        },
+        {
+          "label": "pseudocode text",
+          "color": [
+            48,
+            52,
+            74
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 12.24
+        },
+        {
+          "label": "answer text",
+          "color": [
+            48,
+            52,
+            74
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 12.24
+        },
+        {
+          "label": "selected answer text",
+          "color": [
+            48,
+            52,
+            74
+          ],
+          "background": [
+            249,
+            248,
+            255
+          ],
+          "contrast": 11.6
+        },
+        {
+          "label": "submitted answer text",
+          "color": [
+            48,
+            52,
+            74
+          ],
+          "background": [
+            240,
+            251,
+            245
+          ],
+          "contrast": 11.55
+        },
+        {
+          "label": "correct answer label",
+          "color": [
+            40,
+            125,
+            93
+          ],
+          "background": [
+            239,
+            250,
+            244
+          ],
+          "contrast": 4.7
+        },
+        {
+          "label": "correct answer explanation",
+          "color": [
+            95,
+            100,
+            120
+          ],
+          "background": [
+            239,
+            250,
+            244
+          ],
+          "contrast": 5.49
+        },
+        {
+          "label": "incorrect answer label",
+          "color": [
+            168,
+            77,
+            91
+          ],
+          "background": [
+            255,
+            241,
+            242
+          ],
+          "contrast": 4.93
+        },
+        {
+          "label": "Japanese translation",
+          "color": [
+            91,
+            101,
+            206
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 5
+        },
+        {
+          "label": "Japanese explanation",
+          "color": [
+            98,
+            107,
+            131
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 5.32
+        },
+        {
+          "label": "Japanese reading",
+          "color": [
+            98,
+            107,
+            131
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 5.32
+        },
+        {
+          "label": "lesson source/progress label",
+          "color": [
+            98,
+            107,
+            131
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 5.32
+        },
+        {
+          "label": "selected language",
+          "color": [
+            84,
+            95,
+            207
+          ],
+          "background": [
+            240,
+            241,
+            255
+          ],
+          "contrast": 4.78
+        },
+        {
+          "label": "English translation",
+          "color": [
+            91,
+            101,
+            206
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 5
+        },
+        {
+          "label": "dictionary input",
+          "color": [
+            40,
+            44,
+            64
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 13.77
+        },
+        {
+          "label": "dictionary headword",
+          "color": [
+            40,
+            44,
+            64
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 13.77
+        },
+        {
+          "label": "dictionary definition",
+          "color": [
+            40,
+            44,
+            64
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 13.77
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "browserVersion": "158.0.8127.0",
+      "name": "iphone-dark",
+      "width": 393,
+      "height": 852,
+      "colorScheme": "dark",
+      "canvasPreserved": null,
+      "login": "pass",
+      "home": "pass",
+      "examStates": "pass",
+      "Japanese": "pass",
+      "English": "pass",
+      "dictionary": "pass",
+      "lazyChunks": 2,
+      "horizontalOverflow": false,
+      "moduleNavigation": "pass (top on change, retained answers)",
+      "pageErrors": [],
+      "contrast": [
+        {
+          "label": "HomeFlow login description",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            34,
+            46,
+            67
+          ],
+          "contrast": 11.51
+        },
+        {
+          "label": "HomeFlow login button",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            36,
+            108,
+            87
+          ],
+          "contrast": 6.25
+        },
+        {
+          "label": "legacy recovery label",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "legacy password input",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "home secondary text",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            16,
+            22,
+            35
+          ],
+          "contrast": 9.97
+        },
+        {
+          "label": "home module title",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "home module subtitle",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        },
+        {
+          "label": "empty chart label",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "daily progress percentage",
+          "color": [
+            165,
+            177,
+            255
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 7.84
+        },
+        {
+          "label": "primary call to action",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            82,
+            100,
+            215
+          ],
+          "contrast": 5.04
+        },
+        {
+          "label": "pseudocode text",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "answer text",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "selected answer text",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            32,
+            43,
+            63
+          ],
+          "contrast": 11.98
+        },
+        {
+          "label": "submitted answer text",
+          "color": [
+            164,
+            228,
+            198
+          ],
+          "background": [
+            30,
+            53,
+            58
+          ],
+          "contrast": 8.91
+        },
+        {
+          "label": "correct answer label",
+          "color": [
+            164,
+            228,
+            198
+          ],
+          "background": [
+            27,
+            59,
+            51
+          ],
+          "contrast": 8.43
+        },
+        {
+          "label": "correct answer explanation",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            27,
+            59,
+            51
+          ],
+          "contrast": 6.73
+        },
+        {
+          "label": "incorrect answer label",
+          "color": [
+            255,
+            183,
+            194
+          ],
+          "background": [
+            69,
+            41,
+            52
+          ],
+          "contrast": 7.9
+        },
+        {
+          "label": "Japanese translation",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "Japanese explanation",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        },
+        {
+          "label": "Japanese reading",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        },
+        {
+          "label": "lesson source/progress label",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        },
+        {
+          "label": "selected language",
+          "color": [
+            189,
+            198,
+            255
+          ],
+          "background": [
+            48,
+            59,
+            99
+          ],
+          "contrast": 6.57
+        },
+        {
+          "label": "English translation",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "dictionary input",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "dictionary headword",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "dictionary definition",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "browserVersion": "158.0.8127.0",
+      "name": "iphone-light",
+      "width": 375,
+      "height": 667,
+      "colorScheme": "light",
+      "canvasPreserved": null,
+      "login": "pass",
+      "home": "pass",
+      "examStates": "pass",
+      "Japanese": "pass",
+      "English": "pass",
+      "dictionary": "pass",
+      "lazyChunks": 2,
+      "horizontalOverflow": false,
+      "moduleNavigation": "pass (top on change, retained answers)",
+      "pageErrors": [],
+      "contrast": [
+        {
+          "label": "HomeFlow login description",
+          "color": [
+            40,
+            44,
+            64
+          ],
+          "background": [
+            247,
+            248,
+            255
+          ],
+          "contrast": 13
+        },
+        {
+          "label": "HomeFlow login button",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            36,
+            108,
+            87
+          ],
+          "contrast": 6.25
+        },
+        {
+          "label": "legacy recovery label",
+          "color": [
+            52,
+            57,
+            77
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 11.42
+        },
+        {
+          "label": "legacy password input",
+          "color": [
+            37,
+            42,
+            62
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 14.19
+        },
+        {
+          "label": "home secondary text",
+          "color": [
+            98,
+            107,
+            131
+          ],
+          "background": [
+            247,
+            248,
+            252
+          ],
+          "contrast": 5.01
+        },
+        {
+          "label": "home module title",
+          "color": [
+            40,
+            44,
+            64
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 13.77
+        },
+        {
+          "label": "home module subtitle",
+          "color": [
+            98,
+            107,
+            131
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 5.32
+        },
+        {
+          "label": "empty chart label",
+          "color": [
+            98,
+            103,
+            125
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 5.59
+        },
+        {
+          "label": "daily progress percentage",
+          "color": [
+            98,
+            107,
+            215
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 4.56
+        },
+        {
+          "label": "primary call to action",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            89,
+            104,
+            223
+          ],
+          "contrast": 4.7
+        },
+        {
+          "label": "pseudocode text",
+          "color": [
+            48,
+            52,
+            74
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 12.24
+        },
+        {
+          "label": "answer text",
+          "color": [
+            48,
+            52,
+            74
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 12.24
+        },
+        {
+          "label": "selected answer text",
+          "color": [
+            48,
+            52,
+            74
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 12.24
+        },
+        {
+          "label": "submitted answer text",
+          "color": [
+            48,
+            52,
+            74
+          ],
+          "background": [
+            243,
+            251,
+            248
+          ],
+          "contrast": 11.64
+        },
+        {
+          "label": "correct answer label",
+          "color": [
+            40,
+            125,
+            93
+          ],
+          "background": [
+            239,
+            250,
+            244
+          ],
+          "contrast": 4.7
+        },
+        {
+          "label": "correct answer explanation",
+          "color": [
+            95,
+            100,
+            120
+          ],
+          "background": [
+            239,
+            250,
+            244
+          ],
+          "contrast": 5.49
+        },
+        {
+          "label": "incorrect answer label",
+          "color": [
+            168,
+            77,
+            91
+          ],
+          "background": [
+            255,
+            241,
+            242
+          ],
+          "contrast": 4.93
+        },
+        {
+          "label": "Japanese translation",
+          "color": [
+            91,
+            101,
+            206
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 5
+        },
+        {
+          "label": "Japanese explanation",
+          "color": [
+            98,
+            107,
+            131
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 5.32
+        },
+        {
+          "label": "Japanese reading",
+          "color": [
+            98,
+            107,
+            131
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 5.32
+        },
+        {
+          "label": "lesson source/progress label",
+          "color": [
+            98,
+            107,
+            131
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 5.32
+        },
+        {
+          "label": "selected language",
+          "color": [
+            84,
+            95,
+            207
+          ],
+          "background": [
+            240,
+            241,
+            255
+          ],
+          "contrast": 4.78
+        },
+        {
+          "label": "English translation",
+          "color": [
+            91,
+            101,
+            206
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 5
+        },
+        {
+          "label": "dictionary input",
+          "color": [
+            40,
+            44,
+            64
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 13.77
+        },
+        {
+          "label": "dictionary headword",
+          "color": [
+            40,
+            44,
+            64
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 13.77
+        },
+        {
+          "label": "dictionary definition",
+          "color": [
+            40,
+            44,
+            64
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 13.77
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "browserVersion": "158.0.8127.0",
+      "name": "ipad-landscape-dark",
+      "width": 1024,
+      "height": 768,
+      "colorScheme": "dark",
+      "canvasPreserved": null,
+      "login": "pass",
+      "home": "pass",
+      "examStates": "pass",
+      "Japanese": "pass",
+      "English": "pass",
+      "dictionary": "pass",
+      "lazyChunks": 2,
+      "horizontalOverflow": false,
+      "moduleNavigation": "pass (top on change, retained answers)",
+      "pageErrors": [],
+      "contrast": [
+        {
+          "label": "HomeFlow login description",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            34,
+            46,
+            67
+          ],
+          "contrast": 11.51
+        },
+        {
+          "label": "HomeFlow login button",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            36,
+            108,
+            87
+          ],
+          "contrast": 6.25
+        },
+        {
+          "label": "legacy recovery label",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "legacy password input",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "home secondary text",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            16,
+            22,
+            35
+          ],
+          "contrast": 9.97
+        },
+        {
+          "label": "home module title",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "home module subtitle",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        },
+        {
+          "label": "empty chart label",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "daily progress percentage",
+          "color": [
+            165,
+            177,
+            255
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 7.84
+        },
+        {
+          "label": "primary call to action",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            82,
+            100,
+            215
+          ],
+          "contrast": 5.04
+        },
+        {
+          "label": "pseudocode text",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "answer text",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "selected answer text",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            26,
+            35,
+            53
+          ],
+          "contrast": 13.26
+        },
+        {
+          "label": "submitted answer text",
+          "color": [
+            164,
+            228,
+            198
+          ],
+          "background": [
+            30,
+            48,
+            59
+          ],
+          "contrast": 9.4
+        },
+        {
+          "label": "correct answer label",
+          "color": [
+            164,
+            228,
+            198
+          ],
+          "background": [
+            27,
+            59,
+            51
+          ],
+          "contrast": 8.43
+        },
+        {
+          "label": "correct answer explanation",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            27,
+            59,
+            51
+          ],
+          "contrast": 6.73
+        },
+        {
+          "label": "incorrect answer label",
+          "color": [
+            255,
+            183,
+            194
+          ],
+          "background": [
+            69,
+            41,
+            52
+          ],
+          "contrast": 7.9
+        },
+        {
+          "label": "Japanese translation",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "Japanese explanation",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        },
+        {
+          "label": "Japanese reading",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        },
+        {
+          "label": "lesson source/progress label",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        },
+        {
+          "label": "selected language",
+          "color": [
+            189,
+            198,
+            255
+          ],
+          "background": [
+            48,
+            59,
+            99
+          ],
+          "contrast": 6.57
+        },
+        {
+          "label": "English translation",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "dictionary input",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "dictionary headword",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "dictionary definition",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "browserVersion": "158.0.8127.0",
+      "name": "ipad-split-dark",
+      "width": 507,
+      "height": 768,
+      "colorScheme": "dark",
+      "canvasPreserved": null,
+      "login": "pass",
+      "home": "pass",
+      "examStates": "pass",
+      "Japanese": "pass",
+      "English": "pass",
+      "dictionary": "pass",
+      "lazyChunks": 2,
+      "horizontalOverflow": false,
+      "moduleNavigation": "pass (top on change, retained answers)",
+      "pageErrors": [],
+      "contrast": [
+        {
+          "label": "HomeFlow login description",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            34,
+            46,
+            67
+          ],
+          "contrast": 11.51
+        },
+        {
+          "label": "HomeFlow login button",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            36,
+            108,
+            87
+          ],
+          "contrast": 6.25
+        },
+        {
+          "label": "legacy recovery label",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "legacy password input",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "home secondary text",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            16,
+            22,
+            35
+          ],
+          "contrast": 9.97
+        },
+        {
+          "label": "home module title",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "home module subtitle",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        },
+        {
+          "label": "empty chart label",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "daily progress percentage",
+          "color": [
+            165,
+            177,
+            255
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 7.84
+        },
+        {
+          "label": "primary call to action",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "background": [
+            82,
+            100,
+            215
+          ],
+          "contrast": 5.04
+        },
+        {
+          "label": "pseudocode text",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "answer text",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "selected answer text",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            26,
+            35,
+            53
+          ],
+          "contrast": 13.26
+        },
+        {
+          "label": "submitted answer text",
+          "color": [
+            164,
+            228,
+            198
+          ],
+          "background": [
+            29,
+            47,
+            57
+          ],
+          "contrast": 9.55
+        },
+        {
+          "label": "correct answer label",
+          "color": [
+            164,
+            228,
+            198
+          ],
+          "background": [
+            27,
+            59,
+            51
+          ],
+          "contrast": 8.43
+        },
+        {
+          "label": "correct answer explanation",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            27,
+            59,
+            51
+          ],
+          "contrast": 6.73
+        },
+        {
+          "label": "incorrect answer label",
+          "color": [
+            255,
+            183,
+            194
+          ],
+          "background": [
+            69,
+            41,
+            52
+          ],
+          "contrast": 7.9
+        },
+        {
+          "label": "Japanese translation",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "Japanese explanation",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        },
+        {
+          "label": "Japanese reading",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        },
+        {
+          "label": "lesson source/progress label",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        },
+        {
+          "label": "selected language",
+          "color": [
+            189,
+            198,
+            255
+          ],
+          "background": [
+            48,
+            59,
+            99
+          ],
+          "contrast": 6.57
+        },
+        {
+          "label": "English translation",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "dictionary input",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "dictionary headword",
+          "color": [
+            230,
+            236,
+            248
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 13.44
+        },
+        {
+          "label": "dictionary definition",
+          "color": [
+            181,
+            193,
+            215
+          ],
+          "background": [
+            25,
+            34,
+            51
+          ],
+          "contrast": 8.78
+        }
+      ]
+    }
+  ],
+  "build_artifacts": {
+    "entry": {
+      "file": "index-Bze0RkNC.js",
+      "bytes": 442465,
+      "gzip_bytes": 141068
+    },
+    "advanced_original": {
+      "file": "advanced-language-cards-Bg39cYg_.js",
+      "bytes": 48823,
+      "gzip_bytes": 9573
+    },
+    "advanced_batch2": {
+      "file": "advanced-language-cards-batch2-CvD2SjbJ.js",
+      "bytes": 115483,
+      "gzip_bytes": 21584
+    }
+  },
+  "source_base_commit": "50248e4c076719c8297b4b036f77eb60f19878e4",
+  "source_hashes": {
+    "src/App.vue": "ecc1e76209a3270c30108295881377f0593a951d6c874daeb664ee5a979c4e18",
+    "src/style.css": "c0c81d75ac54ad3b55522713f21e2d5c4e6a5db12e7e239dddd136caa15acbad",
+    "index.html": "e985eb1ac8a4d9098bd3e98277d9e37b72e86f39b6e68642616a02b3e304ae8c",
+    "scripts/browser-theme-smoke.mjs": "db2b0113a5e4e39755c0fa536918af630a63369a849509b67a776a815e2a9449",
+    "scripts/language-lazy-loading.test.mjs": "ea0f0dae4e9c2aecb4ceeb49fa6fb8901bbf07ecec887922882230fb00c20062"
+  },
+  "local_boundaries": [
+    "Chromium browser emulation only; no physical Apple/Android hardware or real Apple Pencil",
+    "Synthetic identity and API fixtures; not a live HomeFlow authentication acceptance test",
+    "Service workers deliberately blocked here; separate browser-pwa-smoke suite tests lifecycle",
+    "Contrast assertions sample rendered text and opaque surfaces; not a complete WCAG conformance audit",
+    "Question artwork CSS retains white paper without inversion; official PDF/image completeness is outside this test"
+  ]
+}

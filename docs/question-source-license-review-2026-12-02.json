@@ -1,0 +1,19 @@
+{
+  "checked_on": "2026-12-02",
+  "scope": "Pre-PR-206 production question export; public learning content only",
+  "snapshot_sha256": "49099784a98d77bd3582f314642e13ef28b9cc1963868f61be5bb63968d9cdb7",
+  "question_rows": 4031,
+  "licensed_category_rows": 825,
+  "licensed_source_domains": {
+    "www.ipa.go.jp": 825
+  },
+  "primary_reuse_policy_url": "https://www.ipa.go.jp/shiken/faq.html",
+  "policy_review": "IPA permits educational use of its published past questions without an individual permission request or fee, subject to its stated conditions, including a precise source and disclosure of modifications. Copyright is retained by IPA. This does not authorize unpublished questions or copying a third-party commercial explanation.",
+  "database_label_meaning": "The existing licensed category is used for adapted IPA questions. It is not evidence that a separate third-party commercial license was purchased.",
+  "new_content": "The 400 items in PR 206 are explicitly AI-assisted original practice questions, not official IPA past questions; independent execution checks and cross-AI editorial review do not claim human sign-off.",
+  "limits": [
+    "825 references all point to IPA, but a source URL alone does not prove the complete fidelity of every adapted text, image or explanation.",
+    "Historical same-question occurrences are retained rather than deleting records from different official sittings.",
+    "No third-party commercial question content was added in this remediation."
+  ]
+}

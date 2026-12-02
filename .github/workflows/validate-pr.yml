@@ -15,7 +15,7 @@ concurrency:
 jobs:
   fast-identity-checks:
     name: Fast identity and type checks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -31,16 +31,16 @@ jobs:
           node --test scripts/document-study-apply.test.mjs
           npx tsc --noEmit --target es2022 --module esnext --moduleResolution bundler --skipLibCheck --types @cloudflare/workers-types worker/document-study-apply.ts
       - name: Check identity, cache isolation and delayed requests
-        run: node --test scripts/daily-task-runtime.test.mjs scripts/homeflow-pwa-ui.test.mjs scripts/homeflow-legacy-cache-runtime.test.mjs scripts/homeflow-legacy-queue-epoch.test.mjs scripts/homeflow-legacy-exam-history-epoch.test.mjs scripts/homeflow-legacy-daily-epoch.test.mjs scripts/homeflow-unified-repair.test.mjs scripts/document-bridge-owner-scope.test.mjs scripts/auth-security.test.mjs scripts/daily-word-cloud-sync.test.mjs scripts/production-cost-regression-20261113.test.mjs
+        run: node --test scripts/daily-task-runtime.test.mjs scripts/homeflow-pwa-ui.test.mjs scripts/homeflow-legacy-cache-runtime.test.mjs scripts/homeflow-legacy-queue-epoch.test.mjs scripts/homeflow-legacy-exam-history-epoch.test.mjs scripts/homeflow-legacy-daily-epoch.test.mjs scripts/homeflow-unified-repair.test.mjs scripts/document-bridge-owner-scope.test.mjs scripts/auth-security.test.mjs scripts/daily-word-cloud-sync.test.mjs scripts/production-cost-regression-20261113.test.mjs scripts/homeflow-probe-epoch.test.mjs
       - name: Reproduce iPhone stale HTML and verify course and lexicon recovery
-        run: node --test scripts/ios-static-recovery.test.mjs scripts/pwa-offline.test.mjs scripts/pwa-release-update.test.mjs
+        run: node --test scripts/ios-static-recovery.test.mjs scripts/pwa-offline.test.mjs scripts/pwa-release-update.test.mjs scripts/pwa-entry-precache.test.mjs
       - name: Type-check frontend
         run: npm run typecheck
 
   # Keep the complete existing validation job as the acceptance gate.
   validate:
     needs: fast-identity-checks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - name: Check out repository
@@ -189,12 +189,20 @@ jobs:
       - name: Generate immutable release version marker
         run: printf '{"version":"%s"}\n' "$GITHUB_SHA" > public/version.json
 
+      - name: Strictly type-check every production Worker module
+        run: npm run typecheck:worker
+
       - name: Type-check and build frontend
         env:
           VITE_APP_VERSION: ${{ github.sha }}
         run: npm run build
 
+      - name: Use the official Ubuntu primary archive for the observed slow mirror
+        timeout-minutes: 1
+        run: sudo python3 scripts/use-ci-ubuntu-primary-archive.py
+
       - name: Install Chromium and WebKit with system dependencies
+        timeout-minutes: 15
         run: npx playwright install --with-deps chromium webkit
 
       - name: Verify mobile layouts and exam recovery in Chromium and WebKit
@@ -208,6 +216,25 @@ jobs:
         with:
           name: browser-simulation-report
           path: quality-reports/browser/
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Verify actual production Service Worker installation, offline recovery and updates
+        run: npm run test:browser:pwa
+
+      - name: Verify system themes and lazy language loading in Chromium and WebKit
+        env:
+          BROWSER_ENGINES: chromium,webkit
+        run: npm run test:browser:theme
+
+      - name: Archive production PWA and theme browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-pwa-theme-report
+          path: |
+            quality-reports/pwa-browser/
+            quality-reports/theme/
           retention-days: 14
           if-no-files-found: warn
 

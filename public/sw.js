@@ -3,10 +3,14 @@ const APP_SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.web
 const API_PREFIX = '/api/'
 
 self.addEventListener('install', (event) => {
-  // Keep the app shell available even if an optional icon or manifest temporarily fails.
   event.waitUntil((async () => {
+    // The first page's scripts loaded before this worker could control it.
+    // Save the built entry files as part of installation; caching only HTML
+    // would make the first offline reload a blank page.
+    await cacheAppDocument(await fetch('/', { cache: 'reload' }))
     const cache = await caches.open(CACHE_NAME)
-    await Promise.all(APP_SHELL.map(async (url) => {
+    // An optional icon failure must not discard a complete offline shell.
+    await Promise.all(APP_SHELL.filter(url => url !== '/').map(async (url) => {
       try {
         const response = await fetch(url, { cache: 'reload' })
         if (response.ok && response.type === 'basic') await cache.put(url, response)
@@ -14,8 +18,8 @@ self.addEventListener('install', (event) => {
         // A failed optional shell resource must not prevent the worker from installing.
       }
     }))
+    await self.skipWaiting()
   })())
-  self.skipWaiting()
 })
 
 self.addEventListener('activate', (event) => {
@@ -52,6 +56,40 @@ function hasExpectedStaticType(path, response) {
   return true
 }
 
+async function cacheAppDocument(response) {
+  if (!response.ok || response.type !== 'basic' ||
+      !/\btext\/html\b/i.test(response.headers.get('content-type') || '')) {
+    throw Error('Invalid app shell')
+  }
+  const html = await response.clone().text()
+  const urls = new Set()
+  // Vite emits same-origin, fingerprinted script/stylesheet/modulepreload
+  // references in index.html. Do not prefetch arbitrary links or third parties.
+  for (const match of html.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)\s*=\s*["']([^"']+)["'][^>]*>/gi)) {
+    const url = new URL(match[1], self.location.origin)
+    if (url.origin === self.location.origin && url.pathname.startsWith('/assets/') &&
+        /\.(?:m?js|css)$/.test(url.pathname)) {
+      url.hash = ''
+      urls.add(url.href)
+    }
+  }
+  if (![...urls].some(url => /\.m?js$/.test(new URL(url).pathname))) throw Error('Missing app entry')
+  const cache = await caches.open(CACHE_NAME)
+  await Promise.all([...urls].map(async url => {
+    const request = new Request(url)
+    const saved = await cache.match(request)
+    if (saved?.ok && hasExpectedStaticType(new URL(url).pathname, saved)) return
+    const asset = await fetch(request, { cache: 'reload' })
+    if (!asset.ok || asset.type !== 'basic' ||
+        asset.headers.get('cache-control')?.toLowerCase().includes('no-store') ||
+        !hasExpectedStaticType(new URL(url).pathname, asset)) throw Error('Invalid app entry')
+    await cache.put(request, asset)
+  }))
+  // Publish the shell only after every entry is durable. A failed install or
+  // interrupted release cannot replace the previous working offline document.
+  await cache.put('/', response)
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request
   const url = new URL(request.url)
@@ -68,8 +106,7 @@ self.addEventListener('fetch', (event) => {
       try {
         const response = await fetch(request)
         if (response.ok) {
-          const cache = await caches.open(CACHE_NAME)
-          await cache.put('/', response.clone())
+          event.waitUntil(cacheAppDocument(response.clone()).catch(() => {}))
         }
         return response
       } catch {

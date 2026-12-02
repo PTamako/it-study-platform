@@ -22,7 +22,7 @@ concurrency:
 jobs:
   deploy:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.release_confirmation == 'FOUR_APP_RELEASE_APPROVED' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - name: Check out repository
@@ -146,12 +146,20 @@ jobs:
       - name: Generate immutable release version marker
         run: printf '{"version":"%s"}\n' "$GITHUB_SHA" > public/version.json
 
+      - name: Strictly type-check every production Worker module
+        run: npm run typecheck:worker
+
       - name: Type-check and build frontend
         env:
           VITE_APP_VERSION: ${{ github.sha }}
         run: npm run build
 
+      - name: Use the official Ubuntu primary archive for the observed slow mirror
+        timeout-minutes: 1
+        run: sudo python3 scripts/use-ci-ubuntu-primary-archive.py
+
       - name: Install Chromium and WebKit with system dependencies
+        timeout-minutes: 15
         run: npx playwright install --with-deps chromium webkit
 
       - name: Verify release layouts and exam recovery in Chromium and WebKit
@@ -165,6 +173,25 @@ jobs:
         with:
           name: browser-simulation-report
           path: quality-reports/browser/
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Verify actual production Service Worker installation, offline recovery and updates
+        run: npm run test:browser:pwa
+
+      - name: Verify system themes and lazy language loading in Chromium and WebKit
+        env:
+          BROWSER_ENGINES: chromium,webkit
+        run: npm run test:browser:theme
+
+      - name: Archive production PWA and theme browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-pwa-theme-report
+          path: |
+            quality-reports/pwa-browser/
+            quality-reports/theme/
           retention-days: 14
           if-no-files-found: warn
 
