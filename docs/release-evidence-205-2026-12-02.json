@@ -1,0 +1,107 @@
+{
+  "checked_at": "2026-12-02T04:21:57.055Z",
+  "deployment": {
+    "id": "0bacd473-4eae-45af-b1d5-4a694ede2993",
+    "versions": [
+      {
+        "version_id": "58196de8-17b5-47f8-b1d8-b581987766ed",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-12-02T04:21:05.70743Z"
+  },
+  "database": [
+    {
+      "success": true,
+      "results": [
+        {
+          "name": "0225_question_program_and_provenance_repairs.sql",
+          "applied_at": "2026-12-02 04:20:47"
+        },
+        {
+          "name": "0226_fe_2025_b04_loop_label.sql",
+          "applied_at": "2026-12-02 04:20:47"
+        },
+        {
+          "name": "0227_fe_exemption_20210725_q31_occurrence.sql",
+          "applied_at": "2026-12-02 04:20:47"
+        },
+        {
+          "name": "0228_vocabulary_optimistic_revisions.sql",
+          "applied_at": "2026-12-02 04:20:48"
+        }
+      ],
+      "rows_written": 0
+    },
+    {
+      "success": true,
+      "results": [],
+      "rows_written": 0
+    },
+    {
+      "success": true,
+      "results": [
+        {
+          "quick_check": "ok"
+        }
+      ],
+      "rows_written": 0
+    },
+    {
+      "success": true,
+      "results": [
+        {
+          "bad_revision": 0
+        }
+      ],
+      "rows_written": 0
+    },
+    {
+      "success": true,
+      "results": [
+        {
+          "bad_revision": 0
+        }
+      ],
+      "rows_written": 0
+    },
+    {
+      "success": true,
+      "results": [
+        {
+          "track_id": "exam-fe",
+          "exam_section": "A",
+          "n": 1492
+        },
+        {
+          "track_id": "exam-fe",
+          "exam_section": "B",
+          "n": 1140
+        },
+        {
+          "track_id": "exam-sg",
+          "exam_section": "A",
+          "n": 1099
+        },
+        {
+          "track_id": "exam-sg",
+          "exam_section": "B",
+          "n": 300
+        }
+      ],
+      "rows_written": 0
+    }
+  ],
+  "github": {
+    "pr": 205,
+    "merge_sha": "cec9ce7900605a6b5be33a832e59150c2c39bdba",
+    "ci_run": 46807904136,
+    "deploy_run": 46808714227,
+    "ci_conclusion": "success",
+    "deploy_conclusion": "success",
+    "live_version_attested": true
+  },
+  "recovery": {
+    "bookmark": "0000024d-00000000-00005135-8230bff7d5d9ed87b5ded24744d1d0a6"
+  }
+}

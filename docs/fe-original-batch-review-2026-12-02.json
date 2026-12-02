@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "new_count": 400,
+  "existing_fe_count": 2632,
+  "bank_sources": [
+    {
+      "file": "fe-original-20261202-tech.json",
+      "sha256": "f19917fdfaa7679326a1ff75da61cd030280bf86df8c7b05b0163526b986ec7c"
+    },
+    {
+      "file": "fe-original-20261202-management.json",
+      "sha256": "bf8834d2e24c3636255c6488430d90cfbfadb0b33676f3844a94b1b753224b48"
+    },
+    {
+      "file": "fe-original-20261202-foundations.json",
+      "sha256": "ce532b72c8df0683f3ba5d8609c4644c62d31ae480226f39a5da976811f19ba3"
+    },
+    {
+      "file": "fe-original-20261202-projects.json",
+      "sha256": "e205d54109b1e0b9eadc08bc79d7af4ba1b8c8816d74993962af591522fbc2a8"
+    }
+  ],
+  "baseline_fe_prompt_sha256": "a49071f272a0b3b4c2eb6a047028bbbb5df420bce01f115f2644d7de47a197b1",
+  "structural_errors": [],
+  "existing_id_collisions": [],
+  "duplicate_candidates": [],
+  "syllabus_coverage": {
+    "データベース": 30,
+    "ソフトウェア": 16,
+    "コンピュータ構成要素": 8,
+    "システム構成要素": 7,
+    "ハードウェア": 10,
+    "ヒューマンインタフェース": 15,
+    "マルチメディア": 9,
+    "システム開発技術": 31,
+    "ソフトウェア開発管理技術": 4,
+    "経営戦略マネジメント": 14,
+    "技術戦略マネジメント": 4,
+    "システム戦略": 5,
+    "システム企画": 5,
+    "ビジネスインダストリ": 13,
+    "企業活動": 23,
+    "法務": 6,
+    "基礎理論": 30,
+    "アルゴリズムとプログラミング": 35,
+    "ネットワーク": 35,
+    "セキュリティ": 40,
+    "プロジェクトマネジメント": 20,
+    "サービスマネジメント": 25,
+    "システム監査": 15
+  },
+  "review_scope": "Structural and lexical duplicate checks only; AI reasoning is recorded in source, no human review claimed.",
+  "near_duplicate_method": "NFKC and label-stripped character trigram Jaccard >= 0.82; exact numeric skeletons also rejected",
+  "passed": true
+}

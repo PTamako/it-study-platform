@@ -1,0 +1,689 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-02",
+  "source_file": "scripts/data/fe-original-20261202-projects.json",
+  "source_sha256": "e205d54109b1e0b9eadc08bc79d7af4ba1b8c8816d74993962af591522fbc2a8",
+  "review_method": "Independent AI cross-review of every question prompt, four options, answer and Japanese explanation. Not human expert approval.",
+  "question_count": 60,
+  "mathematical_recalculation": {
+    "5": 9,
+    "6": {
+      "SPI": 0.8,
+      "CPI": 0.8888888888888888
+    },
+    "8": 7.0,
+    "9": 12,
+    "11": 5,
+    "29": 98.0,
+    "30": 200,
+    "38": {
+      "recovery_minutes": 70,
+      "RTO_minutes": 90,
+      "recoverable_age_minutes": 10,
+      "RPO_minutes": 10
+    }
+  },
+  "findings": [],
+  "items": [
+    {
+      "id": "fe-ai-20261202-projects-001",
+      "answer": "a",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-002",
+      "answer": "c",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-003",
+      "answer": "c",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-004",
+      "answer": "a",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-005",
+      "answer": "a",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-006",
+      "answer": "d",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-007",
+      "answer": "d",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-008",
+      "answer": "c",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-009",
+      "answer": "b",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-010",
+      "answer": "d",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-011",
+      "answer": "d",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-012",
+      "answer": "c",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-013",
+      "answer": "d",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-014",
+      "answer": "a",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-015",
+      "answer": "a",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-016",
+      "answer": "a",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-017",
+      "answer": "d",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-018",
+      "answer": "b",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-019",
+      "answer": "c",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-020",
+      "answer": "c",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-021",
+      "answer": "a",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-022",
+      "answer": "d",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-023",
+      "answer": "d",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-024",
+      "answer": "b",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-025",
+      "answer": "b",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-026",
+      "answer": "c",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-027",
+      "answer": "c",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-028",
+      "answer": "b",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-029",
+      "answer": "a",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-030",
+      "answer": "c",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-031",
+      "answer": "b",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-032",
+      "answer": "d",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-033",
+      "answer": "a",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-034",
+      "answer": "d",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-035",
+      "answer": "b",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-036",
+      "answer": "c",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-037",
+      "answer": "b",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-038",
+      "answer": "b",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-039",
+      "answer": "a",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-040",
+      "answer": "b",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-041",
+      "answer": "d",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-042",
+      "answer": "a",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-043",
+      "answer": "c",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-044",
+      "answer": "b",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-045",
+      "answer": "d",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-046",
+      "answer": "c",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-047",
+      "answer": "d",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-048",
+      "answer": "c",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-049",
+      "answer": "d",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-050",
+      "answer": "a",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-051",
+      "answer": "c",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-052",
+      "answer": "b",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-053",
+      "answer": "a",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-054",
+      "answer": "c",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-055",
+      "answer": "b",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-056",
+      "answer": "b",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-057",
+      "answer": "a",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-058",
+      "answer": "d",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-059",
+      "answer": "b",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    },
+    {
+      "id": "fe-ai-20261202-projects-060",
+      "answer": "a",
+      "checks": [
+        "scenario premise",
+        "one best answer",
+        "distractor exclusion",
+        "Japanese explanation"
+      ],
+      "result": "AI-reviewed; human review pending"
+    }
+  ]
+}

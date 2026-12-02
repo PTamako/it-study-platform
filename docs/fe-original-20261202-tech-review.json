@@ -1,0 +1,1609 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-02",
+  "reviewer": "independent-ai-agent-cloudflare-audit",
+  "scope": "All 130 items: stem, all four options, answer, Japanese and Chinese explanations, assumptions and references.",
+  "original_sha256": "b6e40c0c2fdf9ba4187e2f1cfa29ca7cfa9a35ef5efb2caab500ffb99ea83ab6",
+  "reviewed_sha256": "f19917fdfaa7679326a1ff75da61cd030280bf86df8c7b05b0163526b986ec7c",
+  "question_count": 130,
+  "semantic_answer_corrections": 0,
+  "items_refined": 81,
+  "limitations": [
+    "Independent AI cross-review, not human expert review.",
+    "Only evidence listed in executable_checks is automatically simulated; remaining conceptual conclusions are AI reasoning, not executable proof.",
+    "IPA syllabus links establish domain scope, not an assertion that the original questions or answers were published by IPA."
+  ],
+  "answer_positions": "Deterministically shuffled; 33 a, 33 b, 32 c, 32 d.",
+  "items": [
+    {
+      "id": "fe-ai-20261202-tech-001",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "COUNT全行3／非NULL2；零值必须计入，SQL实际执行复算。",
+      "answer": "a",
+      "answer_text": "3、2",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-002",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "LEFT JOIN的右表月份条件须留ON才能保留无当月订单客户；补同领域干扰项。",
+      "answer": "c",
+      "answer_text": "顧客ID一致と共にON句へ置く",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-003",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "2 NOT IN (1,NULL)为UNKNOWN；WHERE不选UNKNOWN，执行复算。",
+      "answer": "d",
+      "answer_text": "条件がUNKNOWNとなり行は選択されない",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-004",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "退货是明细级过滤，门店合计是分组级过滤；WHERE/GROUP BY/HAVING顺序明确。",
+      "answer": "b",
+      "answer_text": "返品除外をWHERE、SUM金額の条件をHAVINGに置く",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-005",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "独立销售事件的重复商品码不能消去，UNION ALL保留多重集。",
+      "answer": "d",
+      "answer_text": "UNION ALL",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-006",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "explicit_premise_or_wording"
+      ],
+      "judgment": "CASE逐行映射1或0后求和；补非空表以排除空表SUM=NULL边界。",
+      "answer": "b",
+      "answer_text": "SUM(CASE WHEN status='出席' THEN 1 ELSE 0 END)",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-007",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "score同值时须唯一键打破平局；消除ORDER BY 1可能被理解成序号的歧义。",
+      "answer": "b",
+      "answer_text": "score DESC, id ASC",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-008",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "相关EXISTS只筛选外层客户，普通连接会因一对多复制客户行。",
+      "answer": "c",
+      "answer_text": "顧客表に対して注文の存在をEXISTSで調べる",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-009",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "MAX等值返回两个90分；LIMIT 1仅一人，MIN与严格大于最大值均不符。",
+      "answer": "a",
+      "answer_text": "score = (SELECT MAX(score) FROM result)",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-010",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "房间与开始时间组合唯一且非NULL；明确不保证任意时间段无重叠。",
+      "answer": "b",
+      "answer_text": "UNIQUE(room_id, start_at)",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-011",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "员工号到部门到部门名的推移依赖导致更新异常；拆分保持关联，索引与排序无效。",
+      "answer": "c",
+      "answer_text": "社員(社員番号,部署番号)と部署(部署番号,部署名)に分ける"
+    },
+    {
+      "id": "fe-ai-20261202-tech-012",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "多对多使用关联表及二元主键；与单列键的一对多限制不同。",
+      "answer": "d",
+      "answer_text": "履修(学生ID,講座ID)を作り、この組を主キーにする",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-013",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors",
+        "direct_primary_reference"
+      ],
+      "judgment": "视图投影配合底表权限限定可见列；前端隐藏不是数据访问控制。",
+      "answer": "b",
+      "answer_text": "必要な二列を選択したビューを公開する"
+    },
+    {
+      "id": "fe-ai-20261202-tech-014",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "explicit_premise_or_wording"
+      ],
+      "judgment": "原子条件减法在两次购买下更新行数1、0；补id主键，防止多行匹配歧义。",
+      "answer": "b",
+      "answer_text": "UPDATE stock SET qty=qty-1 WHERE id=? AND qty>=1 を実行し更新1行なら成立とする",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-015",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "explicit_premise_or_wording"
+      ],
+      "judgment": "COALESCE空SUM为零；补amount NOT NULL以排除非空全NULL集合的额外情形。",
+      "answer": "d",
+      "answer_text": "COALESCE(SUM(amount),0)",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-016",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "首列等值后第二列的时间范围呈连续区间；不宣称优化器必然选择索引。",
+      "answer": "b",
+      "answer_text": "部署番号を等値、入社日を範囲で絞る"
+    },
+    {
+      "id": "fe-ai-20261202-tech-017",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "新增行需维护索引项，读写收益存在取舍；不是所有旧行必更新。",
+      "answer": "c",
+      "answer_text": "行追加時に各索引のエントリも維持する費用が増えた"
+    },
+    {
+      "id": "fe-ai-20261202-tech-018",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "他人未提交且后来撤销的数据被读到是脏读；与重复读取差异、幻读、死锁区分。",
+      "answer": "d",
+      "answer_text": "ダーティリード"
+    },
+    {
+      "id": "fe-ai-20261202-tech-019",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "两事务改不同行仍可共同破坏至少一人值班的跨行约束；不是同一行丢失更新。",
+      "answer": "c",
+      "answer_text": "異なる行の更新でも、当番が最低1人という複数行の条件が破れる"
+    },
+    {
+      "id": "fe-ai-20261202-tech-020",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors",
+        "direct_primary_reference",
+        "portable_recovery_wording"
+      ],
+      "judgment": "WAL要求复原依据先于数据页持久化；以通用恢复措辞避免把UNDO强加所有DB。",
+      "answer": "c",
+      "answer_text": "障害後の復旧に必要な変更記録が先に残るようにする"
+    },
+    {
+      "id": "fe-ai-20261202-tech-021",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "异步复制允许短时落后；主库提交不等于副本同时可读，读取不撤销提交。",
+      "answer": "a",
+      "answer_text": "複製の反映が読取りに追い付いていない"
+    },
+    {
+      "id": "fe-ai-20261202-tech-022",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "explicit_premise_or_wording"
+      ],
+      "judgment": "键集分页相对边界不受顶部插入位置移位影响；补键唯一、非NULL和不变前提。",
+      "answer": "d",
+      "answer_text": "先頭への追加で位置番号がずれても、同じ末尾を基準に続きを取得できる"
+    },
+    {
+      "id": "fe-ai-20261202-tech-023",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors",
+        "direct_primary_reference"
+      ],
+      "judgment": "ROLLBACK TO保留保存点前A并撤B；RELEASE不等于撤销，实际SQLite验证。",
+      "answer": "b",
+      "answer_text": "ROLLBACK TO s",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-024",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "稳定通知ID唯一与余额更新同一事务用于去重；到达时间或新随机ID不能替代。",
+      "answer": "a",
+      "answer_text": "処理済み表の通知IDを一意にする",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-025",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "外键与必填分开；NOT NULL所需，UNIQUE、DEFAULT及NULL比较不能替代。",
+      "answer": "b",
+      "answer_text": "customer_idのNOT NULL",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-026",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "CHECK仅拒FALSE时NULL比较UNKNOWN可通过；NOT NULL另行约束。",
+      "answer": "c",
+      "answer_text": "ならない。NULLを拒むにはNOT NULLも必要である",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-027",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "订单成交单价是历史事实，不能用可变现价重算；不是机械违反正则化。",
+      "answer": "c",
+      "answer_text": "注文時に確定した単価を明細へ記録する"
+    },
+    {
+      "id": "fe-ai-20261202-tech-028",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "3色×2尺码的直积6行；实际SQL复算。",
+      "answer": "b",
+      "answer_text": "6",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-029",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "夜间汇总与当日即时数据的差异来自刷新时间；命名、格式、排序不改变鲜度。",
+      "answer": "a",
+      "answer_text": "集計表の更新時点と利用者が求めるデータ鮮度"
+    },
+    {
+      "id": "fe-ai-20261202-tech-030",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors",
+        "direct_primary_reference"
+      ],
+      "judgment": "执行计划加实测才能定位目标查询访问方法和代价；补直接EXPLAIN文档。",
+      "answer": "d",
+      "answer_text": "実行計画と実測した行数・時間"
+    },
+    {
+      "id": "fe-ai-20261202-tech-031",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "同一虚址由不同地址空间映射到不同物理页；不按源码变量名隔离。",
+      "answer": "c",
+      "answer_text": "プロセスごとの対応表で別の物理ページへ変換できる"
+    },
+    {
+      "id": "fe-ai-20261202-tech-032",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "写时复制延迟复制并保持写入隔离；读不触发无条件全复制。",
+      "answer": "d",
+      "answer_text": "書込みがない間は不要な複製を避けられる"
+    },
+    {
+      "id": "fe-ai-20261202-tech-033",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "4096字节需要12位页内偏移；按字节寻址已明确，数值复算。",
+      "answer": "a",
+      "answer_text": "12ビット",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-034",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "TLB缺映射不等于页面不驻留；常驻前提下磁盘读页非必要。",
+      "answer": "b",
+      "answer_text": "外部記憶から対象ページの内容を読み込む"
+    },
+    {
+      "id": "fe-ai-20261202-tech-035",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "A B C A D的LRU末次位置使B最老；用独立LRU轨迹模拟。",
+      "answer": "c",
+      "answer_text": "B",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-036",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "固定块8减申请5为3KiB内部碎片；不同于块间空洞。",
+      "answer": "a",
+      "answer_text": "3KiB",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-037",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "同进程线程通常各有栈而共享代码、堆、全局区；改干扰项为实际相关资源。",
+      "answer": "a",
+      "answer_text": "実行中の呼出し履歴を保持するスタック"
+    },
+    {
+      "id": "fe-ai-20261202-tech-038",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "两线程先读0再分别写1导致最终1；指定交错不依赖C语言未定义数据竞争细节。",
+      "answer": "c",
+      "answer_text": "1",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-039",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "已观测异常路径漏解锁，需正常异常共同清理；日志或加快轮询不能解锁。",
+      "answer": "d",
+      "answer_text": "正常・異常の両経路でロックを解放する構造にする"
+    },
+    {
+      "id": "fe-ai-20261202-tech-040",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "所有获取路径遵守X后Y可破坏这两个资源的循环等待；独立乱序仍可能相反。",
+      "answer": "d",
+      "answer_text": "どちらもXの後にYを取得する統一順序にする"
+    },
+    {
+      "id": "fe-ai-20261202-tech-041",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "explicit_premise_or_wording",
+        "more_relevant_distractors",
+        "direct_primary_reference"
+      ],
+      "judgment": "优先级继承提升被高优先任务阻塞等待的锁持有者；明确继承接受者L。",
+      "answer": "a",
+      "answer_text": "ロックを保持するLに、解放するまでHの優先度を一時的に継承させる"
+    },
+    {
+      "id": "fe-ai-20261202-tech-042",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "老化使久候任务获调度机会，作用于优先级而非任务所需CPU量。",
+      "answer": "b",
+      "answer_text": "特定の仕事が永久に後回しになる飢餓を抑える"
+    },
+    {
+      "id": "fe-ai-20261202-tech-043",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "定时中断可强制切换是抢占；合作让出与运行到结束不满足该定义。",
+      "answer": "c",
+      "answer_text": "プリエンプティブなスケジューリング"
+    },
+    {
+      "id": "fe-ai-20261202-tech-044",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "全事件10ms期限不能以平均2ms抵销50ms异常；吞吐量也不等于期限保证。",
+      "answer": "a",
+      "answer_text": "平均が小さくても指定された最悪側の時間要件は満たさない"
+    },
+    {
+      "id": "fe-ai-20261202-tech-045",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "explicit_premise_or_wording"
+      ],
+      "judgment": "独立、整合的副本隔离发送端后续变化；补拷贝一致性，不宣称复制时竞争自动消失。",
+      "answer": "a",
+      "answer_text": "送信後の元バッファ変更が受信側の複製を直接変えなくなる"
+    },
+    {
+      "id": "fe-ai-20261202-tech-046",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "低频I/O完成通知减少空轮询；不保证设备变快或通知成本为零。",
+      "answer": "b",
+      "answer_text": "完了していない間の反復確認を減らせる"
+    },
+    {
+      "id": "fe-ai-20261202-tech-047",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "DMA分担数据搬运，CPU仍设定并处理完成异常；不是完全不参与。",
+      "answer": "a",
+      "answer_text": "転送条件を設定し、完了や異常を処理する"
+    },
+    {
+      "id": "fe-ai-20261202-tech-048",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "阻塞I/O任务无事可跑时，可调度其他就绪任务；不伪报I/O完成。",
+      "answer": "d",
+      "answer_text": "待っている間に別の仕事へCPUを割り当てる"
+    },
+    {
+      "id": "fe-ai-20261202-tech-049",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "顺序部分0.5永久保留，理想无限并行速度上界2；独立代数复算。",
+      "answer": "c",
+      "answer_text": "2倍",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-050",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "explicit_premise_or_wording"
+      ],
+      "judgment": "一件一段的流水线瓶颈5秒、首件10秒；明确搬送忽略并模拟多件。",
+      "answer": "b",
+      "answer_text": "5秒に1件",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-051",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "平均可能掩盖慢端，查看95/99分位和完整分布更对应长尾诉求。",
+      "answer": "a",
+      "answer_text": "95・99パーセンタイルなど応答時間分布の上側"
+    },
+    {
+      "id": "fe-ai-20261202-tech-052",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "每秒120入100出积压净增20，有限缓冲不能永久解决持续超载。",
+      "answer": "b",
+      "answer_text": "差分が蓄積するため、容量増強や流量制御などを検討する"
+    },
+    {
+      "id": "fe-ai-20261202-tech-053",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "背压匹配生产和消费速率以防资源无限增长；不直接增加下游物理能力。",
+      "answer": "d",
+      "answer_text": "無制限の蓄積による資源枯渇を抑える"
+    },
+    {
+      "id": "fe-ai-20261202-tech-054",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "未close导致句柄累积，所有退出路径释放是直接对策；改名与结果缓存不释放旧句柄。",
+      "answer": "b",
+      "answer_text": "成功・失敗を問わず不要になったハンドルを確実に閉じる"
+    },
+    {
+      "id": "fe-ai-20261202-tech-055",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "双机依赖一台电源仍有共享单点，独立故障概率模型不能忽略共同依赖。",
+      "answer": "a",
+      "answer_text": "共有電源の故障で二台とも停止する単一障害点が残る"
+    },
+    {
+      "id": "fe-ai-20261202-tech-056",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "explicit_premise_or_wording"
+      ],
+      "judgment": "小端把0x78放低地址，依次78 56 34 12；补16进选项声明并字节转换验证。",
+      "answer": "a",
+      "answer_text": "78、56、34、12",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-057",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "行连续格式按行读取提高缓存行再利用；不保证冷启动无miss。",
+      "answer": "c",
+      "answer_text": "同じキャッシュラインに入る近隣要素を続けて使える"
+    },
+    {
+      "id": "fe-ai-20261202-tech-058",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "explicit_premise_or_wording"
+      ],
+      "judgment": "脏行持唯一最新内容且未写回时丢弃会丢修改；补无其他最新副本的前提。",
+      "answer": "d",
+      "answer_text": "そのラインだけにある最新の変更を失う"
+    },
+    {
+      "id": "fe-ai-20261202-tech-059",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "先写r1后读r1是RAW；不是WAR、结构冲突或分支控制依赖。",
+      "answer": "b",
+      "answer_text": "先行命令の結果を後続命令が読むデータ依存"
+    },
+    {
+      "id": "fe-ai-20261202-tech-060",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "错误预测的未提交架构结果需丢弃；不声称清除全部微架构侧作用。",
+      "answer": "c",
+      "answer_text": "誤った経路の未確定結果を捨て、正しい経路へ進む"
+    },
+    {
+      "id": "fe-ai-20261202-tech-061",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "同演算作用于独立画素适合SIMD；强逐步依赖与差异流程不具同等适配性。",
+      "answer": "b",
+      "answer_text": "同一演算を複数のデータにまとめて適用できる"
+    },
+    {
+      "id": "fe-ai-20261202-tech-062",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "FPGA重配逻辑/互连区别于CPU改指令、固定ASIC、EEPROM改数据。",
+      "answer": "a",
+      "answer_text": "FPGA"
+    },
+    {
+      "id": "fe-ai-20261202-tech-063",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "DRAM电荷泄漏需刷新；不是地址变更或外存副本能维持内部电荷。",
+      "answer": "b",
+      "answer_text": "蓄えた電荷が時間とともに失われるため補う必要がある"
+    },
+    {
+      "id": "fe-ai-20261202-tech-064",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "消除块大于逻辑写入时可能迁移同块有效内容；并非每次必擦整盘。",
+      "answer": "c",
+      "answer_text": "同じ消去ブロック内の有効データを保ちながら更新する必要がある"
+    },
+    {
+      "id": "fe-ai-20261202-tech-065",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "明确给定SEC/DED能力，双错检测不等于订正；不扩张到所有ECC产品。",
+      "answer": "b",
+      "answer_text": "検出済みでも元の値へ自動訂正できたとは限らない"
+    },
+    {
+      "id": "fe-ai-20261202-tech-066",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "explicit_premise_or_wording"
+      ],
+      "judgment": "完整镜像受较小4TB限制；补管理开销忽略、剩余不用前提。",
+      "answer": "a",
+      "answer_text": "4TB",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-067",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "SSD无磁头寻道/旋转等待解释小随机读收益；无全负载或零耗时保证。",
+      "answer": "d",
+      "answer_text": "SSDでは磁気ヘッドの移動や円盤の回転待ちがない"
+    },
+    {
+      "id": "fe-ai-20261202-tech-068",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "4V/16区间为0.25V，区间和端点定义清楚；数值复算。",
+      "answer": "d",
+      "answer_text": "0.25V",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-069",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "机械去抖检查稳定状态；仅提高采样并照单全收仍会重复计数。",
+      "answer": "b",
+      "answer_text": "一定時間安定した入力を確認して一回の操作として扱う"
+    },
+    {
+      "id": "fe-ai-20261202-tech-070",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "测温偏差返回控制输入构成反馈；不保证自动稳定或精确预测未来。",
+      "answer": "b",
+      "answer_text": "実際の結果を測って制御入力へ戻している"
+    },
+    {
+      "id": "fe-ai-20261202-tech-071",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "持续标签加控件关联保留输入上下文；placeholder不能独自承担名称。",
+      "answer": "a",
+      "answer_text": "入力後も見える氏名ラベルを置き入力欄と関連付ける"
+    },
+    {
+      "id": "fe-ai-20261202-tech-072",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "对错信息需色以外的文字/形状；仅换色或颜色图例仍需辨色。",
+      "answer": "d",
+      "answer_text": "色に加えて正解・不正解の文字や識別可能な印を付ける"
+    },
+    {
+      "id": "fe-ai-20261202-tech-073",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "direct_primary_reference"
+      ],
+      "judgment": "无信息且非交互装饰图alt空值正确，与缺alt或文件名朗读有别。",
+      "answer": "d",
+      "answer_text": "装飾画像として空のaltを設定する"
+    },
+    {
+      "id": "fe-ai-20261202-tech-074",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "图目的包含月值和趋势，文字总结及表提供对应信息；名称/色名不够。",
+      "answer": "b",
+      "answer_text": "傾向の説明と月別数値の表を利用できるようにする"
+    },
+    {
+      "id": "fe-ai-20261202-tech-075",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "键盘需实际完成顺序修改，仅聚焦或读位置不等价。",
+      "answer": "d",
+      "answer_text": "選んだ課題を上へ・下へ移す操作をキーボードからも提供する"
+    },
+    {
+      "id": "fe-ai-20261202-tech-076",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "explicit_premise_or_wording",
+        "direct_primary_reference",
+        "more_relevant_distractors"
+      ],
+      "judgment": "明确模态后，内部管理焦点并回归触发位置符合APG；保留退出而非永久困住。",
+      "answer": "d",
+      "answer_text": "開いているダイアログ内へフォーカスを管理し、閉じたら元の操作位置へ戻す"
+    },
+    {
+      "id": "fe-ai-20261202-tech-077",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "扩大命中区与间隔减少手指误触；没有未验证的设备像素或真机结论。",
+      "answer": "a",
+      "answer_text": "操作対象を大きくし、隣の対象との間隔を確保する"
+    },
+    {
+      "id": "fe-ai-20261202-tech-078",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "保留二维表的单独横滚与正文回流相容；不以全站缩小或删数据适配。",
+      "answer": "c",
+      "answer_text": "表の領域だけ横スクロールでき、本文は画面幅に収まるようにする"
+    },
+    {
+      "id": "fe-ai-20261202-tech-079",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "单字段错误保留其他值并给定位及修正说明；无秘密回显要求。",
+      "answer": "d",
+      "answer_text": "他の入力を保持し、郵便番号欄に問題と修正方法を示す"
+    },
+    {
+      "id": "fe-ai-20261202-tech-080",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "普通保存完成可用状态区域通知且不抢输入焦点；非紧急中断。",
+      "answer": "c",
+      "answer_text": "適切な状態通知領域で保存完了を伝える"
+    },
+    {
+      "id": "fe-ai-20261202-tech-081",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "减少非必要缩放而保留结果信息；为UI适配原则而非医疗诊断。",
+      "answer": "d",
+      "answer_text": "動きを低減する設定に応じ、必要のない遷移アニメーションを省く"
+    },
+    {
+      "id": "fe-ai-20261202-tech-082",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "撤销必须有实际恢复状态和期限支撑；不是只有失效的按钮。",
+      "answer": "a",
+      "answer_text": "削除対象を明示し、一定の復元可能期間に取消し操作を提供する"
+    },
+    {
+      "id": "fe-ai-20261202-tech-083",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "目标用户执行具体任务的行为观察直接暴露卡点；仅性能/件数不能替代。",
+      "answer": "c",
+      "answer_text": "対象利用者に具体的な検索課題を行ってもらい操作を観察する"
+    },
+    {
+      "id": "fe-ai-20261202-tech-084",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "关键隐式手势提供可见入口提升发现性；加速隐藏手势并不增加线索。",
+      "answer": "d",
+      "answer_text": "条件を開く明示的なボタンや案内を用意する"
+    },
+    {
+      "id": "fe-ai-20261202-tech-085",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "混合内容语言属性有助读屏；字体外观与语音语言不是同一信息。",
+      "answer": "b",
+      "answer_text": "本文と該当部分の言語を適切な言語属性で示す"
+    },
+    {
+      "id": "fe-ai-20261202-tech-086",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "RGBA四分量各8位合4字节，40×30×4=4800；无文件头/填充，算术验证。",
+      "answer": "d",
+      "answer_text": "4800バイト",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-087",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "给定线性合成200×.25+100×.75=125；题干已排除gamma和透明度歧义。",
+      "answer": "a",
+      "answer_text": "125",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-088",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "矢量几何可按输出分辨率重绘；不恢复照片丢失细节也不保证任何内容最小体积。",
+      "answer": "a",
+      "answer_text": "出力解像度に応じて図形の輪郭を再描画できる"
+    },
+    {
+      "id": "fe-ai-20261202-tech-089",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "逐像素恢复要求可逆；压缩率不等于可逆性，图像加工不能保持所有原值。",
+      "answer": "a",
+      "answer_text": "可逆圧縮"
+    },
+    {
+      "id": "fe-ai-20261202-tech-090",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "像素不变PPI减半使宽高各倍增，非像素增加；4×2英寸变8×4英寸。",
+      "answer": "a",
+      "answer_text": "それぞれ2倍になる",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-091",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "10Mbit缓冲/2Mbit每秒可持续5秒；都为bit无需另除8。",
+      "answer": "c",
+      "answer_text": "5秒",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-092",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "保留亮度也不保留全部色差边缘；细彩字可能渗色，适用前提明确。",
+      "answer": "d",
+      "answer_text": "色の境界がにじむことがある"
+    },
+    {
+      "id": "fe-ai-20261202-tech-093",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "无损重存只保当前解码数据，不能逆转先前有损步骤；不保证破损修复。",
+      "answer": "d",
+      "answer_text": "保存し直す時点のデータを以後可逆に保てるが、以前捨てた情報は戻らない"
+    },
+    {
+      "id": "fe-ai-20261202-tech-094",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "正则等价的预组与组合字符可NFC归一；不等于去所有音调或大小写统一。",
+      "answer": "a",
+      "answer_text": "NFCなどの正規化規則を決めて比較用の表現をそろえる",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-095",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "对内容必要的警报音与话语均需字幕信息；无需无意义列每个环境细声。",
+      "answer": "d",
+      "answer_text": "発話内容と、理解に必要な警報音などの音情報"
+    },
+    {
+      "id": "fe-ai-20261202-tech-096",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "explicit_premise_or_wording"
+      ],
+      "judgment": "语句覆盖不保证false分支；补discount初始化避免无关未初始化歧义。",
+      "answer": "d",
+      "answer_text": "member=falseの経路を試したことにはならない"
+    },
+    {
+      "id": "fe-ai-20261202-tech-097",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "短路A=false不求B，已有true/true仅测B真，缺true/false；模拟求值路径。",
+      "answer": "b",
+      "answer_text": "A=trueのときB=falseとなる状況",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-098",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "截止<=的前/等/后覆盖等号边界；服务器统一时间基准，非用户时区问题。",
+      "answer": "a",
+      "answer_text": "締切の直前、ちょうど締切、直後"
+    },
+    {
+      "id": "fe-ai-20261202-tech-099",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "正整数、非正整数、非整数区分有效及两类无效；单一合法桁数分类不够。",
+      "answer": "a",
+      "answer_text": "正の整数、0以下の整数、整数でない入力"
+    },
+    {
+      "id": "fe-ai-20261202-tech-100",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "两个可独立布尔条件完整表4列；要求未压缩全组合，算术/枚举验证。",
+      "answer": "a",
+      "answer_text": "4列",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-101",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "合法路径与禁逆转拒绝都验证，并检查错误操作后状态未改。",
+      "answer": "d",
+      "answer_text": "許可された遷移と禁止された逆戻りの両方"
+    },
+    {
+      "id": "fe-ai-20261202-tech-102",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "修复确认针对原错，回归针对周边退化；均不构成全输入数学证明。",
+      "answer": "a",
+      "answer_text": "変更が周辺の既存機能を壊していないか調べる"
+    },
+    {
+      "id": "fe-ai-20261202-tech-103",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "两端独测可对接口类型持不同假设，契约测试检查实际形式和语义。",
+      "answer": "c",
+      "answer_text": "利用側と提供側の共有する形式・意味の契約を検証する"
+    },
+    {
+      "id": "fe-ai-20261202-tech-104",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors",
+        "explicit_all_element_preservation_requirement"
+      ],
+      "judgment": "排序还需多重集不变；长度或最小最大不足，反例执行验证。",
+      "answer": "c",
+      "answer_text": "入力と出力の要素と出現回数が一致する",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-105",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "四次90度像素置换应回原图；明确是必要补助性质，恒等函数也可通过。",
+      "answer": "d",
+      "answer_text": "同じ向きへ4回回すと元の画素配置へ戻る",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-106",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "注入时钟仅控制时间仍执行业务判定；不是固定伪成功或24h sleep。",
+      "answer": "b",
+      "answer_text": "現在時刻の取得を差し替え可能にし試験では時刻を制御する"
+    },
+    {
+      "id": "fe-ai-20261202-tech-107",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "同步屏障在两读后放行写操作可稳定重现已知交错；不是覆盖所有并发时序。",
+      "answer": "d",
+      "answer_text": "両処理の読取終了を同期点で待ち合わせてから書込ませる"
+    },
+    {
+      "id": "fe-ai-20261202-tech-108",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "偶然重跑成功不等价根因消失，重试可诊断但不抹掉失败证据。",
+      "answer": "d",
+      "answer_text": "再実行は診断を助けても、失敗原因が解消した証拠にはならない"
+    },
+    {
+      "id": "fe-ai-20261202-tech-109",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": ">=变>的差在阈值等值，未杀变异提示输入/断言缺口；容许不可达等别因。",
+      "answer": "c",
+      "answer_text": "閾値ちょうどの振る舞いを検証していない可能性",
+      "executable_status": "passed"
+    },
+    {
+      "id": "fe-ai-20261202-tech-110",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "冷热缓存是因果混杂，改次数/单位或只挑最快值不能隔离代码效果。",
+      "answer": "a",
+      "answer_text": "キャッシュ状態が異なるので変更の効果だけを分離できない"
+    },
+    {
+      "id": "fe-ai-20261202-tech-111",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "反复同一环境并追踪引用与订阅能查寿命问题；内存增长本身不直接证明泄漏。",
+      "answer": "c",
+      "answer_text": "同じ開閉を反復し、保持され続けるオブジェクトや購読を追跡する"
+    },
+    {
+      "id": "fe-ai-20261202-tech-112",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "最小架空数据、初始状态与随机/时钟条件可复现；无需实际个人全集。",
+      "answer": "c",
+      "answer_text": "必要な条件を保つ架空データと初期状態を用意する"
+    },
+    {
+      "id": "fe-ai-20261202-tech-113",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "依赖OFF切回须测旧路径及共享数据兼容，功能开关不自动逆转DB。",
+      "answer": "c",
+      "answer_text": "緊急にOFFへ戻した際の旧経路が壊れていても検出できない"
+    },
+    {
+      "id": "fe-ai-20261202-tech-114",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "扩展、迁移、再收缩保持新旧共存契约；不是仅新增列就自动迁移完成。",
+      "answer": "b",
+      "answer_text": "新列を追加し移行期間を設け、旧版利用がなくなってから旧列を整理する"
+    },
+    {
+      "id": "fe-ai-20261202-tech-115",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "锁定并记录依赖和工具链回应已观测构建漂移；不声称列齐所有位级重现条件。",
+      "answer": "c",
+      "answer_text": "依存の解決結果と実行環境の版を固定・記録する"
+    },
+    {
+      "id": "fe-ai-20261202-tech-116",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "稳定显式接口减少暗含全局格式耦合；复制转换或藏依赖不减少影响面。",
+      "answer": "b",
+      "answer_text": "必要な情報を明示した安定したインタフェースを介してやり取りする"
+    },
+    {
+      "id": "fe-ai-20261202-tech-117",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "按目的和共同变更理由聚合职责；不是按等行数切割或强制所有函数一行。",
+      "answer": "c",
+      "answer_text": "一緒に変わる理由や目的ごとに処理を分ける"
+    },
+    {
+      "id": "fe-ai-20261202-tech-118",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "业务依赖通知契约、产品实现隔离，减少产品切换波及计算；仍测试契约。",
+      "answer": "a",
+      "answer_text": "請求側は通知インタフェースに依存し、製品別処理を別実装へ分ける"
+    },
+    {
+      "id": "fe-ai-20261202-tech-119",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "保存接口承诺有效数据可保存，常拒的只读实现不可替换；区分偶发合法失败。",
+      "answer": "b",
+      "answer_text": "約束した保存能力を満たさず、呼出し側が同じ契約で置換できない"
+    },
+    {
+      "id": "fe-ai-20261202-tech-120",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "共同调用下交换运费算法属策略分离；不等于统一结果或通知列表。",
+      "answer": "c",
+      "answer_text": "配送料を求めるアルゴリズムの違い"
+    },
+    {
+      "id": "fe-ai-20261202-tech-121",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "发布订阅减少显示组件直接依赖，同时仍需退订、错误和频率管理。",
+      "answer": "b",
+      "answer_text": "通知先を追加・解除しても進捗計算本体への変更を抑えられる"
+    },
+    {
+      "id": "fe-ai-20261202-tech-122",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "工厂集中初始化不等于单例或免寿命管理；必需配置可统一校验。",
+      "answer": "c",
+      "answer_text": "生成時に満たすべき条件を一箇所でそろえやすくする"
+    },
+    {
+      "id": "fe-ai-20261202-tech-123",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "独立共同契约减少双向内部依赖；拷贝契约或让契约再反依赖实现不解决循环。",
+      "answer": "b",
+      "answer_text": "双方向の内部依存を減らし境界を明確にする"
+    },
+    {
+      "id": "fe-ai-20261202-tech-124",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "输入约束固定且同参时重发不修正验证错误；与临时网络故障区别。",
+      "answer": "c",
+      "answer_text": "入力を直さなければ同じ検証失敗を繰り返す"
+    },
+    {
+      "id": "fe-ai-20261202-tech-125",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "超时仅响应不明，不证明远端失败；稳定操作ID查状态/幂等重试消解不确定。",
+      "answer": "b",
+      "answer_text": "未確定として同じ操作識別子で状態確認や安全な再試行を行う"
+    },
+    {
+      "id": "fe-ai-20261202-tech-126",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "同步重试需抖动加退避分散；仅相同固定时长变长仍可能同步。",
+      "answer": "a",
+      "answer_text": "待ち時間を段階的に増やし適切なランダムな揺らぎも加える"
+    },
+    {
+      "id": "fe-ai-20261202-tech-127",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "用户依赖结果必须分主体范围；URL哈希和短TTL本身不提供用户隔离。",
+      "answer": "c",
+      "answer_text": "データが誰に属するかを含めたキャッシュ範囲と無効化"
+    },
+    {
+      "id": "fe-ai-20261202-tech-128",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "异步响应乱序需反映前核对当前请求；发送前一次校验不阻止旧结果覆盖。",
+      "answer": "d",
+      "answer_text": "応答が現在の検索要求に対応するか識別してから表示へ反映する"
+    },
+    {
+      "id": "fe-ai-20261202-tech-129",
+      "result": "reviewed-with-refinement",
+      "changes": [
+        "more_relevant_distractors"
+      ],
+      "judgment": "贯穿请求的关联ID补跨服务归属，保时刻/区间且不塞个人秘密；不同ID需关联。",
+      "answer": "b",
+      "answer_text": "同じ要求に相関IDを付け、必要なログへ引き継ぐ"
+    },
+    {
+      "id": "fe-ai-20261202-tech-130",
+      "result": "reviewed-no-issue-found",
+      "changes": [],
+      "judgment": "事务发件箱持久保存需送事实，与订单原子提交；配送仍可重复不声称exactly-once。",
+      "answer": "a",
+      "answer_text": "確定した注文に対応する送信すべき事実を永続化する"
+    }
+  ],
+  "executable_validation": {
+    "command": "python scripts/verify_fe_original_20261202_tech.py",
+    "status": "passed",
+    "checked_question_count": 37,
+    "evidence": [
+      {
+        "id": "fe-ai-20261202-tech-001",
+        "method": "SQLite COUNT over 80, NULL and 0",
+        "result": "passed",
+        "observed": [
+          3,
+          2
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-002",
+        "method": "SQLite ON versus WHERE with customers lacking current-month orders",
+        "result": "passed",
+        "observed": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-003",
+        "method": "SQLite NULL three-valued logic",
+        "result": "passed",
+        "observed": [
+          null,
+          0
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-004",
+        "method": "SQLite pre-aggregation and post-aggregation predicates",
+        "result": "passed",
+        "observed": [
+          [
+            "A",
+            120000
+          ]
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-005",
+        "method": "SQLite multiset versus duplicate elimination",
+        "result": "passed",
+        "observed": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-006",
+        "method": "SQLite attendance conditional aggregate; complement gives 3",
+        "result": "passed",
+        "observed": 1
+      },
+      {
+        "id": "fe-ai-20261202-tech-007",
+        "method": "SQLite explicit tie-breaker on equal scores",
+        "result": "passed",
+        "observed": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-008",
+        "method": "SQLite correlated EXISTS with multiple orders for one customer",
+        "result": "passed",
+        "observed": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-009",
+        "method": "SQLite MAX equality preserves both top-score ties",
+        "result": "passed",
+        "observed": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-010",
+        "method": "SQLite composite unique accepts either-column difference and rejects identical pair",
+        "result": "passed",
+        "observed": [
+          3,
+          true
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-012",
+        "method": "SQLite many-to-many pair uniqueness",
+        "result": "passed",
+        "observed": [
+          3,
+          true
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-014",
+        "method": "Two concurrent SQLite connections, barrier before atomic conditional decrement",
+        "result": "passed",
+        "observed": [
+          [
+            0,
+            1
+          ],
+          0
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-015",
+        "method": "SQLite empty and nonempty NOT NULL amount aggregates",
+        "result": "passed",
+        "observed": [
+          0,
+          70000
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-023",
+        "method": "SQLite savepoint rollback preserves A and removes B",
+        "result": "passed",
+        "observed": [
+          "A"
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-024",
+        "method": "SQLite duplicate stable notification ID and transactionally coupled balance update",
+        "result": "passed",
+        "observed": [
+          1,
+          7
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-025",
+        "method": "SQLite foreign key alone accepts NULL; NOT NULL rejects it",
+        "result": "passed",
+        "observed": [
+          1,
+          true
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-026",
+        "method": "SQLite CHECK accepts UNKNOWN but rejects FALSE",
+        "result": "passed",
+        "observed": [
+          1,
+          true
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-028",
+        "method": "SQLite three-by-two Cartesian product",
+        "result": "passed",
+        "observed": 6
+      },
+      {
+        "id": "fe-ai-20261202-tech-033",
+        "method": "4096 byte positions require 12 binary bits",
+        "result": "passed",
+        "observed": 12
+      },
+      {
+        "id": "fe-ai-20261202-tech-035",
+        "method": "Independent LRU OrderedDict simulation of A,B,C,A,D",
+        "result": "passed",
+        "observed": [
+          "B"
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-036",
+        "method": "Allocated block minus used portion",
+        "result": "passed",
+        "observed": 3
+      },
+      {
+        "id": "fe-ai-20261202-tech-038",
+        "method": "Explicit read/read/write/write schedule, no language data-race assumptions",
+        "result": "passed",
+        "observed": 1
+      },
+      {
+        "id": "fe-ai-20261202-tech-049",
+        "method": "Reciprocal of the nonparallelizable half after the parallel part tends to zero",
+        "result": "passed",
+        "observed": 2.0
+      },
+      {
+        "id": "fe-ai-20261202-tech-050",
+        "method": "Six-item independent three-stage pipeline simulation",
+        "result": "passed",
+        "observed": [
+          10,
+          [
+            5,
+            5,
+            5,
+            5,
+            5
+          ]
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-056",
+        "method": "Integer conversion to actual little-endian bytes",
+        "result": "passed",
+        "observed": [
+          "78",
+          "56",
+          "34",
+          "12"
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-066",
+        "method": "Full mirror capacity constrained by each physical disk",
+        "result": "passed",
+        "observed": 4
+      },
+      {
+        "id": "fe-ai-20261202-tech-068",
+        "method": "Defined input interval divided by 16 bins",
+        "result": "passed",
+        "observed": 0.25
+      },
+      {
+        "id": "fe-ai-20261202-tech-086",
+        "method": "RGBA width times height times four bytes",
+        "result": "passed",
+        "observed": 4800
+      },
+      {
+        "id": "fe-ai-20261202-tech-087",
+        "method": "Specified linear alpha-composition formula",
+        "result": "passed",
+        "observed": 125.0
+      },
+      {
+        "id": "fe-ai-20261202-tech-090",
+        "method": "Physical width and height computed for 300 and 150 ppi",
+        "result": "passed",
+        "observed": [
+          2.0,
+          2.0
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-091",
+        "method": "Buffered bits divided by bits consumed per second",
+        "result": "passed",
+        "observed": 5.0
+      },
+      {
+        "id": "fe-ai-20261202-tech-094",
+        "method": "Python Unicode NFC applied to precomposed and combining forms",
+        "result": "passed",
+        "observed": [
+          false,
+          true
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-097",
+        "method": "Instrumented short-circuit AND confirms B=false never evaluated",
+        "result": "passed",
+        "observed": [
+          true
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-100",
+        "method": "Enumerate independent Boolean condition combinations",
+        "result": "passed",
+        "observed": 4
+      },
+      {
+        "id": "fe-ai-20261202-tech-104",
+        "method": "Construct counterexamples to length-only and min/max-only invariants",
+        "result": "passed",
+        "observed": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-105",
+        "method": "Four 90-degree pixel permutations of a non-square asymmetric image",
+        "result": "passed",
+        "observed": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ]
+      },
+      {
+        "id": "fe-ai-20261202-tech-109",
+        "method": "Boundary evaluation before, at and after the mutated comparison",
+        "result": "passed",
+        "observed": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      }
+    ]
+  }
+}
