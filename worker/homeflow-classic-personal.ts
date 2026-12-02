@@ -132,9 +132,15 @@ async function reviewQuestions(env:Env,actor:Actor,url:URL){
   where+=' AND q.id IN (SELECT canonical_question_id FROM fe_exemption_occurrences)'
  }
  if(year){
-  if(t==='exam-fe'&&(source==='exemption'||source==='all')){
+  if(t==='exam-fe'&&source==='exemption'){
+   // A repeated official question belongs to each *occurrence* fiscal year.
    where+=' AND q.id IN (SELECT canonical_question_id FROM fe_exemption_occurrences WHERE fiscal_year=?)'
    bind.push(Number(year))
+  }else if(t==='exam-fe'&&source==='all'){
+   // The previous SSO filter omitted ordinary FE practice and official samples
+   // when a year was selected; keep canonical identity and actor scope intact.
+   where+=" AND ((q.id LIKE ? AND q.exam_origin <> 'fe_exemption') OR q.id IN (SELECT canonical_question_id FROM fe_exemption_occurrences WHERE fiscal_year=?))"
+   bind.push('%-'+year+'-%',Number(year))
   }else{
    where+=' AND q.id LIKE ?'
    bind.push(t==='exam-sg'?'sg-official-%'+year+'%':'%-'+year+'-%')
