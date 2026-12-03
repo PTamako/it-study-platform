@@ -798,6 +798,13 @@ const tracksLoading = ref(false)
 const tracksError = ref('')
 const questionSourceFilter = ref<'all' | 'official' | 'generated' | 'licensed' | 'sample' | 'exemption'>('all')
 const activeReviewMode = ref<'all' | 'unlearned' | 'mastered' | 'due' | 'wrong'>('all')
+const practiceFilterSheet=ref<HTMLDialogElement|null>(null)
+const questionImageSheet=ref<HTMLDialogElement|null>(null)
+const zoomImage=ref<{src:string;alt:string;caption?:string}|null>(null)
+function openQuestionImage(media:{src:string;alt:string;caption?:string}){
+  zoomImage.value=media
+  questionImageSheet.value?.showModal()
+}
 const questionSourceFilters = [
   { id: 'all', label: '全部题目' },
   { id: 'official', label: '历年真题' },
@@ -3670,6 +3677,12 @@ function speakDictionaryChinese(entry: DictionaryEntry) {
                 答题待同步。
                 <button type="button" class="text-link" :disabled="practiceSaving" @click="syncPendingPracticeAttempt">{{ practiceSaving ? '同步中…' : '重试同步' }}</button>
               </p>
+              <button type="button" class="secondary-button practice-filter-trigger" @click="practiceFilterSheet?.showModal()">
+                筛选 · {{ practiceSection==='all'?'全部科目':'科目 '+practiceSection }} · {{ questionSourceFilter==='official' && selectedTrackId==='exam-fe'?'IPA 原卷及改编':questionSourceFilters.find(f=>f.id===questionSourceFilter)?.label }}
+                <span v-if="quizQuestions.length"> · {{ questionBankTotal }} 题</span><span v-else-if="selectedTrack"> · 题库 {{ selectedTrack.question_count }} 题</span>
+              </button>
+              <dialog ref="practiceFilterSheet" class="study-sheet" aria-label="练习筛选">
+                <header><strong>练习筛选</strong><button class="secondary-button" @click="practiceFilterSheet?.close()">完成</button></header>
               <div class="question-source-filters" role="group" aria-label="题目来源筛选">
                 <button v-for="filter in questionSourceFilters.filter(item => (item.id !== 'licensed' && item.id !== 'sample' && item.id !== 'exemption') || selectedTrackId === 'exam-fe')" :key="filter.id" type="button" class="source-filter-button" :class="{ active: questionSourceFilter === filter.id }" :aria-pressed="questionSourceFilter === filter.id" :disabled="selectedTrackId === 'exam-fe' && feBankLoading" @click="selectQuestionSource(filter.id)">{{ filter.id === 'official' && selectedTrackId === 'exam-fe' ? 'IPA 原卷及改编' : filter.label }}（{{ filter.id === 'all' ? (selectedTrack?.question_count || 0) : filter.id === 'official' ? (selectedTrack?.official_question_count || 0) : filter.id === 'licensed' ? (selectedTrack?.adapted_question_count || 0) : filter.id === 'sample' ? (selectedTrack?.sample_question_count || 0) : filter.id === 'exemption' ? (selectedTrack?.exemption_question_count || 0) : (selectedTrack?.prediction_question_count || 0) }}）</button>
               </div>
@@ -3721,6 +3734,12 @@ function speakDictionaryChinese(entry: DictionaryEntry) {
                   <button type="button" class="question-category-button" :class="{ active: activeReviewMode === 'wrong' }" :aria-pressed="activeReviewMode === 'wrong'" :disabled="selectedTrackId === 'exam-fe' && feBankLoading" @click="selectReviewMode('wrong')">错题集</button>
                 </div>
               </div>
+              </dialog>
+              <dialog ref="questionImageSheet" class="study-sheet study-zoom" aria-label="查看题图" @close="zoomImage=null">
+                <header><strong>题图</strong><button class="secondary-button" @click="questionImageSheet?.close()">关闭</button></header>
+                <div v-if="zoomImage" class="study-zoom-scroll"><img :src="zoomImage.src" :alt="zoomImage.alt" /></div>
+                <p v-if="zoomImage?.caption">{{ zoomImage.caption }}</p>
+              </dialog>
               <div v-if="!quizQuestions.length || quizFinished" class="panel practice-start-card">
                 <template v-if="quizFinished">
                   <div class="practice-result-icon"><CheckCircle2 :size="28" /></div>
@@ -3761,7 +3780,7 @@ function speakDictionaryChinese(entry: DictionaryEntry) {
                   <button type="button" class="question-speak-button" @click="speakQuestion(currentQuestion)" aria-label="日语朗读题目" title="日语朗读题目"><Volume2 :size="14" /> 听题</button>
                 </div>
                 <figure v-for="media in currentQuestion.media || []" :key="media.src" class="question-source-figure">
-                  <img :src="media.src" :alt="media.alt" loading="lazy" decoding="async" />
+                  <button type="button" class="question-zoom-trigger" :aria-label="'放大题图：'+media.alt" @click="openQuestionImage(media)"><img :src="media.src" :alt="media.alt" loading="lazy" decoding="async" /><span>放大题图</span></button>
                   <figcaption v-if="media.caption">{{ media.caption }}</figcaption>
                 </figure>
                 <div v-if="speechStatus && speechStatusTarget === 'exam:' + currentQuestion.id" class="dictionary-speech-controls" role="status" aria-live="polite"><p class="dictionary-status">{{ speechStatus }}</p><button v-if="speechPlaying || speechPaused" type="button" class="text-link" @click="toggleSpeechPause">{{ speechPaused ? '继续播放' : '暂停' }}</button><button v-if="speechPlaying || speechPaused" type="button" class="text-link" @click="stopSpeech">停止</button></div>

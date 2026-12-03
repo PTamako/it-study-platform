@@ -14,7 +14,7 @@ const trackRows = ['sg', 'fe'].map(code => ({ id: 'exam-' + code, kind: 'exam', 
 const question = (i, track = 'exam-fe', section = 'B') => ({
   id: `browser-${track}-${i}`, track_id: track, exam_section: section,
   topic: section === 'B' ? 'FE算法与程序设计' : '基礎理論', question_type: 'single_choice', difficulty: 2,
-  source_type: 'generated', prompt: `配列の要素番号は1から始まる。次の処理を実行した後のtotalを答えよ。\nA ← {2, 4, 6}\ntotal ← 0\nfor (i を 1 から 3 まで 1 ずつ増やす)\n    total ← total + A[i]\nendfor\n（画面表示テスト ${i + 1}）`,
+  source_type: 'generated', media:[{src:'/icon.svg',alt:'示例题图'}], prompt: `配列の要素番号は1から始まる。次の処理を実行した後のtotalを答えよ。\nA ← {2, 4, 6}\ntotal ← 0\nfor (i を 1 から 3 まで 1 ずつ増やす)\n    total ← total + A[i]\nendfor\n（画面表示テスト ${i + 1}）`,
   options: [{ id: 'a', text: '12' }, { id: 'b', text: '10' }, { id: 'c', text: '6' }, { id: 'd', text: '0' }],
   answer: 'a', explanation: '2＋4＋6＝12。中文：将三个元素相加得到12。',
 })
@@ -97,9 +97,21 @@ try {
         await page.screenshot({ path: `${out}/${engine}-${name}-home.png`, fullPage: true })
         await page.getByRole('button', { name: '开始练习', exact: true }).click()
         await page.locator('.exam-card').filter({ hasText: 'FE' }).click()
+        const filters=page.getByRole('button',{name:/^筛选 ·/})
+        await filters.click()
+        const filterSheet=page.getByRole('dialog',{name:'练习筛选'})
+        await filterSheet.getByRole('combobox',{name:'FE 年度'}).waitFor()
+        await filterSheet.getByRole('button',{name:'完成'}).click()
+        assert.equal(await filters.evaluate(el=>el===document.activeElement),true)
         await page.getByRole('button', { name: '开始练习（10 题）', exact: true }).click()
         await page.locator('.question-prompt').first().waitFor()
         assert.ok((await page.locator('.question-prompt').first().innerText()).includes('\n'), 'pseudocode line breaks preserved')
+        const enlarge=page.getByRole('button',{name:'放大题图：示例题图'})
+        await enlarge.click()
+        const imageSheet=page.getByRole('dialog',{name:'查看题图'})
+        await imageSheet.getByRole('img',{name:'示例题图'}).waitFor()
+        await imageSheet.getByRole('button',{name:'关闭'}).click()
+        assert.equal(await enlarge.evaluate(el=>el===document.activeElement),true)
         await assertWidth('pseudocode')
         await page.screenshot({ path: `${out}/${engine}-${name}-exam.png`, fullPage: true })
         // The production UI persists an in-progress paper under the verified
