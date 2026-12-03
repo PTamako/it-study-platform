@@ -1,4 +1,4 @@
-# One-time release authorization after mobile PWA PR #210 passes CI and merges.
+# One-time release authorization after FE source PR #211 passes CI and merges.
 # Existing gated deploy workflow handles backup, D1 migration and production QA.
 name: One-time Zhixue mobile PWA-reviewed production release
 on:
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Verify exactly PR 210 merged into main
+      - name: Verify exactly PR 211 merged into main
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -27,7 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           test "${{ github.ref }}" = "refs/heads/main"
-          gh api "repos/$REPO/pulls/210" | jq -e --arg expected "$MERGED_SHA" \
+          gh api "repos/$REPO/pulls/211" | jq -e --arg expected "$MERGED_SHA" \
             '.merged == true and .base.ref == "main" and .merge_commit_sha == $expected'
       - name: Dispatch existing controlled Cloudflare release
         env:
