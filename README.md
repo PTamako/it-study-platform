@@ -27,6 +27,18 @@
 ### 技術スタック
 Vue 3 / TypeScript / Vite / Cloudflare Workers / D1 / Workers AI（任意）
 
+
+### AI モデル・翻訳・外部データ
+- **Cloudflare Workers AI：** `@cf/meta/llama-3.1-8b-instruct-fp8` はユーザーが明示的に要求した辞書 AI 解説に使用します（アプリ側で日本時間 1 日 20 回に制限）。
+- **Cloudflare Workers AI：** `@cf/meta/m2m100-1.2b` は辞書の三言語翻訳と解説翻訳のフォールバックに使用します。
+- **翻訳サービス：** 設定済みの場合は Google Apps Script `LanguageApp.translate` を優先し、利用できない場合は MyMemory / Google の公開翻訳エンドポイントを順に試し、最後に M2M100 を利用します。外部翻訳へ送信される文章の範囲と各サービスの規約を確認してください。
+- **辞書・学習データ：** 萌典（中国語の読み・品詞メタデータ）、Tatoeba（例文）、Kanjium（日本語アクセント情報）などを利用します。各データのライセンスはソースコードの MIT と別です。
+
+### 認証・シングルサインオン（SSO）
+- HomeFlow を中央 ID として OAuth 2.0 Authorization Code + PKCE（S256）で連携します。サーバー側 Service Binding を通じて HomeFlow のユーザー ID・家庭 ID・role を検証します。
+- 既存の単一ユーザー用パスワードログインも残っています。SSO は個人の学習履歴や保存データを無条件に共有する仕組みではなく、エンドポイントごとに actor と権限を検証します。
+- HomeFlow の SSO status API は identity-only の状態を返します。**SSO だけで全学習データへの包括的アクセスが付与されるわけではありません。**
+
 ### ローカル開発
 必要環境: Node.js 22.x、Python 3.8 以上
 
@@ -67,6 +79,18 @@ npm run dev
 ### Tech stack
 Vue 3, TypeScript, Vite, Cloudflare Workers, D1, and optional Workers AI.
 
+
+### AI models, translation, and external data
+- **Cloudflare Workers AI:** `@cf/meta/llama-3.1-8b-instruct-fp8` generates dictionary explanations only when explicitly requested by the user. The application enforces a limit of 20 requests per Japan-calendar day.
+- **Cloudflare Workers AI:** `@cf/meta/m2m100-1.2b` provides multilingual dictionary translation and a fallback for explanation translation.
+- **Translation services:** When configured, Google Apps Script `LanguageApp.translate` is preferred. If unavailable, the app tries MyMemory and a public Google translation endpoint, then falls back to M2M100. Review each provider's terms and the text sent to external services.
+- **Dictionary and learning data:** Moedict (Chinese pronunciation/part-of-speech metadata), Tatoeba (example sentences), and Kanjium (Japanese pitch-accent data), among others. Their licenses are separate from this repository's MIT license.
+
+### Authentication and single sign-on (SSO)
+- HomeFlow is used as the central identity provider through OAuth 2.0 Authorization Code + PKCE (S256). The server verifies the HomeFlow user ID, household ID, and role through a Service Binding.
+- The existing single-user password login remains available. SSO does not automatically merge or share personal learning history; each endpoint verifies the actor and its permitted scope.
+- The HomeFlow SSO status endpoint describes an identity-only integration. **SSO alone does not grant blanket access to all learning data.**
+
 ### Local development
 Requirements: Node.js 22.x and Python 3.8+.
 
@@ -106,6 +130,18 @@ The current Wrangler configuration includes the author's D1 database and Service
 
 ### 技术栈
 Vue 3、TypeScript、Vite、Cloudflare Workers、D1，以及可选的 Workers AI。
+
+
+### AI 模型、翻译服务与外部数据
+- **Cloudflare Workers AI：** `@cf/meta/llama-3.1-8b-instruct-fp8` 用于用户主动请求的词典 AI 解释；应用层限制为日本时间每天最多 20 次。
+- **Cloudflare Workers AI：** `@cf/meta/m2m100-1.2b` 用于多语言词典翻译，以及解析翻译的备用方案。
+- **翻译服务：** 完成配置时优先使用 Google Apps Script 的 `LanguageApp.translate`；不可用时依次尝试 MyMemory、Google 公开翻译接口，最后回退到 M2M100。使用前应确认各服务条款及发送的文本范围。
+- **词典和学习数据：** 使用萌典（中文读音/词性元数据）、Tatoeba（例句语料）、Kanjium（日语音调数据）等。它们各自的授权与本仓库 MIT 许可证相互独立。
+
+### 身份认证与单点登录（SSO）
+- 通过 OAuth 2.0 Authorization Code + PKCE（S256）将 HomeFlow 作为中央身份提供方；服务器经 Service Binding 验证 HomeFlow 用户 ID、家庭 ID 和角色。
+- 原有的单用户密码登录仍然保留。SSO 不会自动合并或共享个人学习历史；每个 API 端点仍需独立验证用户身份和权限范围。
+- HomeFlow SSO 状态接口描述的是身份层联动。**仅完成 SSO 不代表自动获得全部学习数据的访问权限。**
 
 ### 本地开发
 需要 Node.js 22.x 和 Python 3.8 以上。
