@@ -25,8 +25,13 @@
 - 発音、ブックマーク、学習進捗の同期（設定時）
 
 ### 技術スタック
-Vue 3 / TypeScript / Vite / Cloudflare Workers / D1 / Workers AI（任意）
-
+- **フロントエンド：** Vue 3、TypeScript、Vite。
+- **静的ファイル配信：Cloudflare Workers Static Assets。** `dist/` の HTML / CSS / JavaScript などを配信します。Static Assets は API を実行するバックエンドではありません。
+- **バックエンド：Cloudflare Workers。** `worker/index.ts` が API、認証、学習データ処理を実行します。API リクエスト（`/api/*`）は Worker に渡し、それ以外の静的ファイルは Assets binding から配信します。
+- **データ：** Cloudflare D1（学習履歴、問題、語彙など）。現在の Wrangler 設定では、このアプリに R2 binding はありません。
+- **AI：** Cloudflare Workers AI binding。モデル名と翻訳プロバイダーは下記を参照してください。
+- **アプリ間通信：** HomeFlow と文書助手への Cloudflare Service Bindings。
+- **ビルド・型検査：** Vite、TypeScript、Vue TypeScript Checker、Wrangler。
 
 ### AI モデル・翻訳・外部データ
 - **Cloudflare Workers AI：** `@cf/meta/llama-3.1-8b-instruct-fp8` はユーザーが明示的に要求した辞書 AI 解説に使用します（アプリ側で日本時間 1 日 20 回に制限）。
@@ -77,8 +82,13 @@ npm run dev
 - Pronunciation, bookmarks, and synchronized learning progress when configured
 
 ### Tech stack
-Vue 3, TypeScript, Vite, Cloudflare Workers, D1, and optional Workers AI.
-
+- **Frontend:** Vue 3, TypeScript, and Vite.
+- **Static file delivery — Cloudflare Workers Static Assets:** serves the built HTML, CSS, JavaScript, and other files from `dist/`. Static Assets is not the backend API runtime.
+- **Backend — Cloudflare Workers:** `worker/index.ts` handles APIs, authentication, and study-data operations. API requests (`/api/*`) are routed to the Worker; other static files are served through the Assets binding.
+- **Data:** Cloudflare D1 for learning history, questions, vocabulary, and related records. The current Wrangler configuration does not bind R2 to this app.
+- **AI:** Cloudflare Workers AI binding. See the model and translation-provider section below.
+- **App-to-app communication:** Cloudflare Service Bindings to HomeFlow and the document assistant.
+- **Build and type checking:** Vite, TypeScript, Vue TypeScript Checker, and Wrangler.
 
 ### AI models, translation, and external data
 - **Cloudflare Workers AI:** `@cf/meta/llama-3.1-8b-instruct-fp8` generates dictionary explanations only when explicitly requested by the user. The application enforces a limit of 20 requests per Japan-calendar day.
@@ -129,8 +139,13 @@ The current Wrangler configuration includes the author's D1 database and Service
 - 发音、收藏和学习进度同步（完成配置后）
 
 ### 技术栈
-Vue 3、TypeScript、Vite、Cloudflare Workers、D1，以及可选的 Workers AI。
-
+- **前端：** Vue 3、TypeScript、Vite。
+- **静态文件托管：Cloudflare Workers Static Assets。** 提供 `dist/` 中构建好的 HTML、CSS、JavaScript 等文件；Static Assets 本身不是后端 API 运行环境。
+- **后端：Cloudflare Workers。** `worker/index.ts` 负责 API、身份认证和学习数据处理。请求路径为 `/api/*` 时交给 Worker，其余静态文件由 Assets binding 提供。
+- **数据存储：** Cloudflare D1，用于学习记录、题库、词汇等。当前 Wrangler 配置没有为该应用绑定 R2。
+- **AI：** Cloudflare Workers AI binding；具体模型和翻译服务见下方章节。
+- **平台间通信：** 通过 Cloudflare Service Bindings 连接 HomeFlow 和文书助手。
+- **构建与类型检查：** Vite、TypeScript、Vue TypeScript Checker、Wrangler。
 
 ### AI 模型、翻译服务与外部数据
 - **Cloudflare Workers AI：** `@cf/meta/llama-3.1-8b-instruct-fp8` 用于用户主动请求的词典 AI 解释；应用层限制为日本时间每天最多 20 次。
