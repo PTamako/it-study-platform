@@ -127,4 +127,9 @@ npm run dev
 - 使用外部翻译或 AI 服务前，确认发送的数据范围和服务条款。
 
 ### 许可证
-目前尚未确定代码再利用授权。在正式添加 LICENSE 文件之前，不应默认项目采用 MIT 等开源许可证。题库和第三方语料可能有独立于源代码的使用条件。
+
+本ソフトウェアは MIT License の下で公開されています。詳細はリポジトリの LICENSE を参照してください。第三者の素材・データには別途ライセンスが適用される場合があります。
+
+This software is released under the MIT License. See LICENSE for details. Third-party assets and datasets may be subject to separate terms.
+
+本项目采用 MIT License，详情请查看仓库中的 LICENSE 文件。第三方素材和数据可能适用独立的授权条件。
